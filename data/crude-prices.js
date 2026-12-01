@@ -2,7 +2,7 @@
 window.BESFUEL_CRUDE_DATA = {
   "version": 1,
   "usage": "third-party-reference",
-  "updatedAt": "2026-12-01T01:29:00.960Z",
+  "updatedAt": "2026-12-01T18:54:14.563Z",
   "series": {
     "wti": {
       "name": "WTI 原油",
@@ -12,7 +12,7 @@ window.BESFUEL_CRUDE_DATA = {
       "currency": "USD",
       "unit": "barrel",
       "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-12-01T01:29:00.960Z",
+      "fetchedAt": "2026-12-01T18:54:14.563Z",
       "history": [
         {
           "date": "2026-02-24",
@@ -813,7 +813,7 @@ window.BESFUEL_CRUDE_DATA = {
       ],
       "intraday": {
         "date": "2026-12-01",
-        "price": 82.54
+        "price": 86.14
       }
     },
     "brent": {
@@ -824,7 +824,7 @@ window.BESFUEL_CRUDE_DATA = {
       "currency": "USD",
       "unit": "barrel",
       "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-12-01T01:29:00.960Z",
+      "fetchedAt": "2026-12-01T18:54:14.563Z",
       "history": [
         {
           "date": "2026-02-24",
@@ -1625,14 +1625,14 @@ window.BESFUEL_CRUDE_DATA = {
       ],
       "intraday": {
         "date": "2026-12-01",
-        "price": 90.67
+        "price": 94.38
       }
     }
   },
   "collection": {
     "mode": "auto",
     "outcome": "updated",
-    "checkedAt": "2026-12-01T01:29:00.960Z",
+    "checkedAt": "2026-12-01T18:54:14.563Z",
     "activeProvider": "eastmoney",
     "attempts": [
       {
