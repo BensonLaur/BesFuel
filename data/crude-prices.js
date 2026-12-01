@@ -2,7 +2,7 @@
 window.BESFUEL_CRUDE_DATA = {
   "version": 1,
   "usage": "third-party-reference",
-  "updatedAt": "2026-11-30T11:17:55.382Z",
+  "updatedAt": "2026-12-01T01:29:00.960Z",
   "series": {
     "wti": {
       "name": "WTI 原油",
@@ -12,12 +12,8 @@ window.BESFUEL_CRUDE_DATA = {
       "currency": "USD",
       "unit": "barrel",
       "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-11-30T11:17:55.382Z",
+      "fetchedAt": "2026-12-01T01:29:00.960Z",
       "history": [
-        {
-          "date": "2026-02-23",
-          "price": 66.29
-        },
         {
           "date": "2026-02-24",
           "price": 66.08
@@ -809,11 +805,15 @@ window.BESFUEL_CRUDE_DATA = {
         {
           "date": "2026-11-27",
           "price": 83.33
+        },
+        {
+          "date": "2026-11-30",
+          "price": 82.51
         }
       ],
       "intraday": {
-        "date": "2026-11-30",
-        "price": 83.82
+        "date": "2026-12-01",
+        "price": 82.54
       }
     },
     "brent": {
@@ -824,12 +824,8 @@ window.BESFUEL_CRUDE_DATA = {
       "currency": "USD",
       "unit": "barrel",
       "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-11-30T11:17:55.382Z",
+      "fetchedAt": "2026-12-01T01:29:00.960Z",
       "history": [
-        {
-          "date": "2026-02-23",
-          "price": 71.13
-        },
         {
           "date": "2026-02-24",
           "price": 71.01
@@ -1621,18 +1617,22 @@ window.BESFUEL_CRUDE_DATA = {
         {
           "date": "2026-11-27",
           "price": 90.79
+        },
+        {
+          "date": "2026-11-30",
+          "price": 90.64
         }
       ],
       "intraday": {
-        "date": "2026-11-30",
-        "price": 91.59
+        "date": "2026-12-01",
+        "price": 90.67
       }
     }
   },
   "collection": {
     "mode": "auto",
     "outcome": "updated",
-    "checkedAt": "2026-11-30T11:17:55.382Z",
+    "checkedAt": "2026-12-01T01:29:00.960Z",
     "activeProvider": "eastmoney",
     "attempts": [
       {
