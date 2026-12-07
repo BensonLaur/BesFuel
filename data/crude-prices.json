@@ -1,7 +1,7 @@
 {
   "version": 1,
   "usage": "third-party-reference",
-  "updatedAt": "2026-12-06T20:04:47.218Z",
+  "updatedAt": "2026-12-07T11:11:39.190Z",
   "series": {
     "wti": {
       "name": "WTI 原油",
@@ -11,12 +11,8 @@
       "currency": "USD",
       "unit": "barrel",
       "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-12-06T20:04:47.218Z",
+      "fetchedAt": "2026-12-07T11:11:39.190Z",
       "history": [
-        {
-          "date": "2026-02-27",
-          "price": 67.29
-        },
         {
           "date": "2026-03-02",
           "price": 71.03
@@ -814,7 +810,10 @@
           "price": 83.07
         }
       ],
-      "intraday": null
+      "intraday": {
+        "date": "2026-12-07",
+        "price": 83.48
+      }
     },
     "brent": {
       "name": "布伦特原油",
@@ -824,12 +823,8 @@
       "currency": "USD",
       "unit": "barrel",
       "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-12-06T20:04:47.218Z",
+      "fetchedAt": "2026-12-07T11:11:39.190Z",
       "history": [
-        {
-          "date": "2026-02-27",
-          "price": 73.21
-        },
         {
           "date": "2026-03-02",
           "price": 78.07
@@ -1627,13 +1622,16 @@
           "price": 90.86
         }
       ],
-      "intraday": null
+      "intraday": {
+        "date": "2026-12-07",
+        "price": 92.16
+      }
     }
   },
   "collection": {
     "mode": "auto",
     "outcome": "updated",
-    "checkedAt": "2026-12-06T20:04:47.218Z",
+    "checkedAt": "2026-12-07T11:11:39.190Z",
     "activeProvider": "eastmoney",
     "attempts": [
       {
