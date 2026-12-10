@@ -2,113 +2,109 @@
 window.BESFUEL_CRUDE_DATA = {
   "version": 1,
   "usage": "third-party-reference",
-  "updatedAt": "2026-12-09T14:30:13.633Z",
+  "updatedAt": "2026-12-10T16:35:34.667Z",
   "series": {
     "wti": {
       "name": "WTI 原油",
-      "symbol": "CL00Y",
-      "sourceName": "东方财富",
-      "sourceUrl": "https://quote.eastmoney.com/globalfuture/CL00Y.html",
+      "symbol": "CL",
+      "sourceName": "新浪财经",
+      "sourceUrl": "https://finance.sina.com.cn/futures/quotes/CL.shtml",
       "currency": "USD",
       "unit": "barrel",
-      "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-12-09T14:30:13.633Z",
+      "basis": "cfd-daily",
+      "fetchedAt": "2026-12-10T16:35:34.667Z",
       "history": [
         {
-          "date": "2026-03-04",
-          "price": 76.11
-        },
-        {
           "date": "2026-03-05",
-          "price": 78.87
+          "price": 78.89
         },
         {
           "date": "2026-03-06",
-          "price": 91.27
+          "price": 91.3
         },
         {
           "date": "2026-03-09",
-          "price": 85.08
+          "price": 85.03
         },
         {
           "date": "2026-03-10",
-          "price": 86.39
+          "price": 84.82
         },
         {
           "date": "2026-03-11",
-          "price": 88.41
+          "price": 87.07
         },
         {
           "date": "2026-03-12",
-          "price": 96.39
+          "price": 95.1
         },
         {
           "date": "2026-03-13",
-          "price": 99.31
+          "price": 97.2
         },
         {
           "date": "2026-03-16",
-          "price": 94.22
+          "price": 93.19
         },
         {
           "date": "2026-03-17",
-          "price": 96.02
+          "price": 95.27
         },
         {
           "date": "2026-03-18",
-          "price": 99.05
+          "price": 99
         },
         {
           "date": "2026-03-19",
-          "price": 94.59
+          "price": 94.56
         },
         {
           "date": "2026-03-20",
-          "price": 98.09
+          "price": 98.01
         },
         {
           "date": "2026-03-23",
-          "price": 88.87
+          "price": 88.88
         },
         {
           "date": "2026-03-24",
-          "price": 88.39
+          "price": 88.37
         },
         {
           "date": "2026-03-25",
-          "price": 91.29
+          "price": 91.28
         },
         {
           "date": "2026-03-26",
-          "price": 93.79
+          "price": 93.76
         },
         {
           "date": "2026-03-27",
-          "price": 101.18
+          "price": 101.15
         },
         {
           "date": "2026-03-30",
-          "price": 105.01
+          "price": 104.98
         },
         {
           "date": "2026-03-31",
-          "price": 101.56
+          "price": 101.52
         },
         {
           "date": "2026-04-01",
-          "price": 98.91
+          "price": 98.85
         },
         {
           "date": "2026-04-02",
-          "price": 112.06
+          "price": 112.04
         },
         {
           "date": "2026-04-06",
-          "price": 112.61
+          "price": 112.56
         },
         {
           "date": "2026-04-07",
-          "price": 110.34
+          "price": 110.32
         },
         {
           "date": "2026-04-08",
@@ -116,19 +112,19 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-04-09",
-          "price": 97.98
+          "price": 97.93
         },
         {
           "date": "2026-04-10",
-          "price": 95.63
+          "price": 95.62
         },
         {
           "date": "2026-04-13",
-          "price": 98.01
+          "price": 97.96
         },
         {
           "date": "2026-04-14",
-          "price": 92.07
+          "price": 92.02
         },
         {
           "date": "2026-04-15",
@@ -136,31 +132,31 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-04-16",
-          "price": 89.65
+          "price": 93.18
         },
         {
           "date": "2026-04-17",
-          "price": 84
+          "price": 85.56
         },
         {
           "date": "2026-04-20",
-          "price": 85.89
+          "price": 87.61
         },
         {
           "date": "2026-04-21",
-          "price": 90.22
+          "price": 90.21
         },
         {
           "date": "2026-04-22",
-          "price": 92.87
+          "price": 92.86
         },
         {
           "date": "2026-04-23",
-          "price": 97
+          "price": 96.98
         },
         {
           "date": "2026-04-24",
-          "price": 94.88
+          "price": 94.86
         },
         {
           "date": "2026-04-27",
@@ -172,23 +168,23 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-04-29",
-          "price": 108.49
+          "price": 108.46
         },
         {
           "date": "2026-04-30",
-          "price": 105.41
+          "price": 105.39
         },
         {
           "date": "2026-05-01",
-          "price": 102.5
+          "price": 102.47
         },
         {
           "date": "2026-05-04",
-          "price": 105.14
+          "price": 105.11
         },
         {
           "date": "2026-05-05",
-          "price": 102.68
+          "price": 102.64
         },
         {
           "date": "2026-05-06",
@@ -196,7 +192,7 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-05-07",
-          "price": 97.66
+          "price": 97.53
         },
         {
           "date": "2026-05-08",
@@ -208,23 +204,23 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-05-12",
-          "price": 102.05
+          "price": 102.04
         },
         {
           "date": "2026-05-13",
-          "price": 101
+          "price": 100.99
         },
         {
           "date": "2026-05-14",
-          "price": 102.02
+          "price": 102
         },
         {
           "date": "2026-05-15",
-          "price": 105.66
+          "price": 101.16
         },
         {
           "date": "2026-05-18",
-          "price": 102.49
+          "price": 102.48
         },
         {
           "date": "2026-05-19",
@@ -232,15 +228,15 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-05-20",
-          "price": 99.08
+          "price": 99.05
         },
         {
           "date": "2026-05-21",
-          "price": 98
+          "price": 97.98
         },
         {
           "date": "2026-05-22",
-          "price": 97
+          "price": 97.01
         },
         {
           "date": "2026-05-25",
@@ -260,23 +256,23 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-05-29",
-          "price": 87.76
+          "price": 87.78
         },
         {
           "date": "2026-06-01",
-          "price": 92.47
+          "price": 92.46
         },
         {
           "date": "2026-06-02",
-          "price": 93.39
+          "price": 93.38
         },
         {
           "date": "2026-06-03",
-          "price": 96.2
+          "price": 96.18
         },
         {
           "date": "2026-06-04",
-          "price": 92.91
+          "price": 92.9
         },
         {
           "date": "2026-06-05",
@@ -284,11 +280,11 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-06-08",
-          "price": 91.28
+          "price": 91.26
         },
         {
           "date": "2026-06-09",
-          "price": 88.7
+          "price": 88.68
         },
         {
           "date": "2026-06-10",
@@ -300,19 +296,19 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-06-12",
-          "price": 84.29
+          "price": 84.26
         },
         {
           "date": "2026-06-15",
-          "price": 81.16
+          "price": 81.15
         },
         {
           "date": "2026-06-16",
-          "price": 76.62
+          "price": 75.83
         },
         {
           "date": "2026-06-17",
-          "price": 75.01
+          "price": 74.99
         },
         {
           "date": "2026-06-18",
@@ -320,15 +316,15 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-06-19",
-          "price": 76.54
+          "price": 76.53
         },
         {
           "date": "2026-06-22",
-          "price": 74.08
+          "price": 74.04
         },
         {
           "date": "2026-06-23",
-          "price": 73.05
+          "price": 73.03
         },
         {
           "date": "2026-06-24",
@@ -336,7 +332,7 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-06-25",
-          "price": 71.47
+          "price": 71.45
         },
         {
           "date": "2026-06-26",
@@ -348,27 +344,27 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-06-30",
-          "price": 70.03
+          "price": 70.04
         },
         {
           "date": "2026-07-01",
-          "price": 68.09
+          "price": 68.08
         },
         {
           "date": "2026-07-02",
-          "price": 68.46
+          "price": 68.45
         },
         {
           "date": "2026-07-03",
-          "price": 68.78
+          "price": 68.76
         },
         {
           "date": "2026-07-06",
-          "price": 68.6
+          "price": 68.59
         },
         {
           "date": "2026-07-07",
-          "price": 72.2
+          "price": 72.19
         },
         {
           "date": "2026-07-08",
@@ -380,23 +376,23 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-07-10",
-          "price": 71.51
+          "price": 71.5
         },
         {
           "date": "2026-07-13",
-          "price": 78
+          "price": 77.99
         },
         {
           "date": "2026-07-14",
-          "price": 79.83
+          "price": 79.81
         },
         {
           "date": "2026-07-15",
-          "price": 80.24
+          "price": 79.7
         },
         {
           "date": "2026-07-16",
-          "price": 79.58
+          "price": 78.88
         },
         {
           "date": "2026-07-17",
@@ -412,7 +408,7 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-07-22",
-          "price": 86.48
+          "price": 86.47
         },
         {
           "date": "2026-07-23",
@@ -424,35 +420,35 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-07-27",
-          "price": 81.91
+          "price": 81.9
         },
         {
           "date": "2026-07-28",
-          "price": 79.13
+          "price": 79.09
         },
         {
           "date": "2026-07-29",
-          "price": 84.6
+          "price": 84.61
         },
         {
           "date": "2026-07-30",
-          "price": 83.96
+          "price": 83.94
         },
         {
           "date": "2026-07-31",
-          "price": 86.8
+          "price": 86.76
         },
         {
           "date": "2026-08-03",
-          "price": 80.06
+          "price": 80.05
         },
         {
           "date": "2026-08-04",
-          "price": 75.14
+          "price": 75.12
         },
         {
           "date": "2026-08-05",
-          "price": 75.08
+          "price": 75.07
         },
         {
           "date": "2026-08-06",
@@ -464,79 +460,79 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-08-10",
-          "price": 82.3
+          "price": 82.28
         },
         {
           "date": "2026-08-11",
-          "price": 83.23
+          "price": 83.22
         },
         {
           "date": "2026-08-12",
-          "price": 82.58
+          "price": 82.57
         },
         {
           "date": "2026-08-13",
-          "price": 81.21
+          "price": 81.17
         },
         {
           "date": "2026-08-14",
-          "price": 82.4
+          "price": 81.5
         },
         {
           "date": "2026-08-17",
-          "price": 84.95
+          "price": 84.1
         },
         {
           "date": "2026-08-18",
-          "price": 84.42
+          "price": 84.38
         },
         {
           "date": "2026-08-19",
-          "price": 84.4
+          "price": 84.39
         },
         {
           "date": "2026-08-20",
-          "price": 86.21
+          "price": 86.2
         },
         {
           "date": "2026-08-21",
-          "price": 86.64
+          "price": 86.65
         },
         {
           "date": "2026-08-24",
-          "price": 84.98
+          "price": 84.96
         },
         {
           "date": "2026-08-25",
-          "price": 81.11
+          "price": 81.09
         },
         {
           "date": "2026-08-26",
-          "price": 81.91
+          "price": 81.89
         },
         {
           "date": "2026-08-27",
-          "price": 83.54
+          "price": 83.55
         },
         {
           "date": "2026-08-28",
-          "price": 83.44
+          "price": 83.43
         },
         {
           "date": "2026-08-31",
-          "price": 86.31
+          "price": 86.29
         },
         {
           "date": "2026-09-01",
-          "price": 90.68
+          "price": 90.67
         },
         {
           "date": "2026-09-02",
-          "price": 90.63
+          "price": 90.62
         },
         {
           "date": "2026-09-03",
-          "price": 91.67
+          "price": 91.66
         },
         {
           "date": "2026-09-04",
@@ -544,7 +540,7 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-09-07",
-          "price": 92.7
+          "price": 92.67
         },
         {
           "date": "2026-09-08",
@@ -564,7 +560,7 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-09-14",
-          "price": 101.89
+          "price": 101.86
         },
         {
           "date": "2026-09-15",
@@ -572,11 +568,11 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-09-16",
-          "price": 102.02
+          "price": 97.29
         },
         {
           "date": "2026-09-17",
-          "price": 101.09
+          "price": 96.53
         },
         {
           "date": "2026-09-18",
@@ -584,11 +580,11 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-09-21",
-          "price": 91.97
+          "price": 91.96
         },
         {
           "date": "2026-09-22",
-          "price": 89.85
+          "price": 89.86
         },
         {
           "date": "2026-09-23",
@@ -600,15 +596,15 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-09-25",
-          "price": 92.44
+          "price": 92.43
         },
         {
           "date": "2026-09-28",
-          "price": 93.29
+          "price": 93.28
         },
         {
           "date": "2026-09-29",
-          "price": 88.94
+          "price": 88.93
         },
         {
           "date": "2026-09-30",
@@ -616,31 +612,31 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-10-01",
-          "price": 92.91
+          "price": 92.9
         },
         {
           "date": "2026-10-02",
-          "price": 91.26
+          "price": 91.25
         },
         {
           "date": "2026-10-05",
-          "price": 89.3
+          "price": 89.28
         },
         {
           "date": "2026-10-06",
-          "price": 89.91
+          "price": 89.89
         },
         {
           "date": "2026-10-07",
-          "price": 88.94
+          "price": 88.92
         },
         {
           "date": "2026-10-08",
-          "price": 91.18
+          "price": 91.17
         },
         {
           "date": "2026-10-09",
-          "price": 91.66
+          "price": 91.64
         },
         {
           "date": "2026-10-12",
@@ -648,11 +644,11 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-10-13",
-          "price": 94.79
+          "price": 94.77
         },
         {
           "date": "2026-10-14",
-          "price": 95.17
+          "price": 95.15
         },
         {
           "date": "2026-10-15",
@@ -660,27 +656,27 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-10-16",
-          "price": 99.04
+          "price": 99.03
         },
         {
           "date": "2026-10-19",
-          "price": 98.24
+          "price": 98.23
         },
         {
           "date": "2026-10-20",
-          "price": 98.18
+          "price": 98.16
         },
         {
           "date": "2026-10-21",
-          "price": 97.71
+          "price": 97.69
         },
         {
           "date": "2026-10-22",
-          "price": 99.1
+          "price": 99.08
         },
         {
           "date": "2026-10-23",
-          "price": 103.44
+          "price": 103.43
         },
         {
           "date": "2026-10-26",
@@ -688,31 +684,31 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-10-27",
-          "price": 100.2
+          "price": 100.19
         },
         {
           "date": "2026-10-28",
-          "price": 101.94
+          "price": 101.93
         },
         {
           "date": "2026-10-29",
-          "price": 102.86
+          "price": 102.87
         },
         {
           "date": "2026-10-30",
-          "price": 102.95
+          "price": 102.94
         },
         {
           "date": "2026-11-02",
-          "price": 96.26
+          "price": 96.25
         },
         {
           "date": "2026-11-03",
-          "price": 96.76
+          "price": 96.75
         },
         {
           "date": "2026-11-04",
-          "price": 88.04
+          "price": 88.03
         },
         {
           "date": "2026-11-05",
@@ -724,11 +720,11 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-11-09",
-          "price": 86.38
+          "price": 86.37
         },
         {
           "date": "2026-11-10",
-          "price": 86.44
+          "price": 86.43
         },
         {
           "date": "2026-11-11",
@@ -736,7 +732,7 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-11-12",
-          "price": 88.7
+          "price": 88.69
         },
         {
           "date": "2026-11-13",
@@ -748,11 +744,11 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-11-17",
-          "price": 85.61
+          "price": 84.38
         },
         {
           "date": "2026-11-18",
-          "price": 82.87
+          "price": 81.86
         },
         {
           "date": "2026-11-19",
@@ -760,7 +756,7 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-11-20",
-          "price": 83.62
+          "price": 83.6
         },
         {
           "date": "2026-11-23",
@@ -768,7 +764,7 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-11-24",
-          "price": 81.69
+          "price": 81.67
         },
         {
           "date": "2026-11-25",
@@ -776,11 +772,11 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-11-26",
-          "price": 84.91
+          "price": 84.9
         },
         {
           "date": "2026-11-27",
-          "price": 83.33
+          "price": 83.32
         },
         {
           "date": "2026-11-30",
@@ -788,11 +784,11 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-12-01",
-          "price": 86.33
+          "price": 86.32
         },
         {
           "date": "2026-12-02",
-          "price": 87.44
+          "price": 87.42
         },
         {
           "date": "2026-12-03",
@@ -800,39 +796,39 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-12-04",
-          "price": 83.07
+          "price": 83.06
         },
         {
           "date": "2026-12-07",
-          "price": 81.23
+          "price": 81.22
         },
         {
           "date": "2026-12-08",
-          "price": 82.28
+          "price": 82.27
+        },
+        {
+          "date": "2026-12-09",
+          "price": 82.33
         }
       ],
       "intraday": {
-        "date": "2026-12-09",
-        "price": 82.9
+        "date": "2026-12-10",
+        "price": 81.82
       }
     },
     "brent": {
       "name": "布伦特原油",
-      "symbol": "B00Y",
-      "sourceName": "东方财富",
-      "sourceUrl": "https://quote.eastmoney.com/globalfuture/B00Y.html",
+      "symbol": "OIL",
+      "sourceName": "新浪财经",
+      "sourceUrl": "https://finance.sina.com.cn/futures/quotes/OIL.shtml",
       "currency": "USD",
       "unit": "barrel",
-      "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-12-09T14:30:13.633Z",
+      "basis": "cfd-daily",
+      "fetchedAt": "2026-12-10T16:35:34.667Z",
       "history": [
         {
-          "date": "2026-03-04",
-          "price": 82.58
-        },
-        {
           "date": "2026-03-05",
-          "price": 84.31
+          "price": 84.28
         },
         {
           "date": "2026-03-06",
@@ -840,51 +836,51 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-03-09",
-          "price": 89.79
+          "price": 89.8
         },
         {
           "date": "2026-03-10",
-          "price": 91.4
+          "price": 91.37
         },
         {
           "date": "2026-03-11",
-          "price": 93.63
+          "price": 93.66
         },
         {
           "date": "2026-03-12",
-          "price": 101.75
+          "price": 101.71
         },
         {
           "date": "2026-03-13",
-          "price": 103.89
+          "price": 103.83
         },
         {
           "date": "2026-03-16",
-          "price": 101.02
+          "price": 100.81
         },
         {
           "date": "2026-03-17",
-          "price": 103.5
+          "price": 99.49
         },
         {
           "date": "2026-03-18",
-          "price": 105.06
+          "price": 104.66
         },
         {
           "date": "2026-03-19",
-          "price": 103.07
+          "price": 102.6
         },
         {
           "date": "2026-03-20",
-          "price": 104.41
+          "price": 104.31
         },
         {
           "date": "2026-03-23",
-          "price": 96.07
+          "price": 96.15
         },
         {
           "date": "2026-03-24",
-          "price": 95.96
+          "price": 95.85
         },
         {
           "date": "2026-03-25",
@@ -892,23 +888,23 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-03-26",
-          "price": 100.1
+          "price": 100.76
         },
         {
           "date": "2026-03-27",
-          "price": 106.29
+          "price": 106.59
         },
         {
           "date": "2026-03-30",
-          "price": 108.89
+          "price": 108.8
         },
         {
           "date": "2026-03-31",
-          "price": 103.53
+          "price": 103.51
         },
         {
           "date": "2026-04-01",
-          "price": 100.24
+          "price": 100.12
         },
         {
           "date": "2026-04-02",
@@ -916,15 +912,15 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-04-06",
-          "price": 109.7
+          "price": 109.57
         },
         {
           "date": "2026-04-07",
-          "price": 103.42
+          "price": 103.68
         },
         {
           "date": "2026-04-08",
-          "price": 96.7
+          "price": 96.65
         },
         {
           "date": "2026-04-09",
@@ -936,35 +932,35 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-04-13",
-          "price": 98
+          "price": 97.95
         },
         {
           "date": "2026-04-14",
-          "price": 95.34
+          "price": 95.22
         },
         {
           "date": "2026-04-15",
-          "price": 94.87
+          "price": 94.84
         },
         {
           "date": "2026-04-16",
-          "price": 98.21
+          "price": 98.24
         },
         {
           "date": "2026-04-17",
-          "price": 92.42
+          "price": 92.45
         },
         {
           "date": "2026-04-20",
-          "price": 93.8
+          "price": 93.95
         },
         {
           "date": "2026-04-21",
-          "price": 99.06
+          "price": 99
         },
         {
           "date": "2026-04-22",
-          "price": 101.55
+          "price": 101.54
         },
         {
           "date": "2026-04-23",
@@ -972,43 +968,43 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-04-24",
-          "price": 105.88
+          "price": 99.78
         },
         {
           "date": "2026-04-27",
-          "price": 101.97
-        },
-        {
-          "date": "2026-04-28",
-          "price": 104.48
-        },
-        {
-          "date": "2026-04-29",
-          "price": 112.49
-        },
-        {
-          "date": "2026-04-30",
-          "price": 110.86
-        },
-        {
-          "date": "2026-05-01",
-          "price": 109.2
-        },
-        {
-          "date": "2026-05-04",
-          "price": 114.06
-        },
-        {
-          "date": "2026-05-05",
-          "price": 110.31
-        },
-        {
-          "date": "2026-05-06",
           "price": 101.96
         },
         {
+          "date": "2026-04-28",
+          "price": 104.24
+        },
+        {
+          "date": "2026-04-29",
+          "price": 112.47
+        },
+        {
+          "date": "2026-04-30",
+          "price": 110.76
+        },
+        {
+          "date": "2026-05-01",
+          "price": 109.14
+        },
+        {
+          "date": "2026-05-04",
+          "price": 113.86
+        },
+        {
+          "date": "2026-05-05",
+          "price": 110.25
+        },
+        {
+          "date": "2026-05-06",
+          "price": 101.85
+        },
+        {
           "date": "2026-05-07",
-          "price": 103.37
+          "price": 103.48
         },
         {
           "date": "2026-05-08",
@@ -1016,11 +1012,11 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-05-11",
-          "price": 104.58
+          "price": 104.51
         },
         {
           "date": "2026-05-12",
-          "price": 107.69
+          "price": 107.61
         },
         {
           "date": "2026-05-13",
@@ -1028,11 +1024,11 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-05-14",
-          "price": 106.59
+          "price": 106.53
         },
         {
           "date": "2026-05-15",
-          "price": 109.47
+          "price": 109.3
         },
         {
           "date": "2026-05-18",
@@ -1040,39 +1036,39 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-05-19",
-          "price": 110.92
+          "price": 110.95
         },
         {
           "date": "2026-05-20",
-          "price": 105.16
+          "price": 105.12
         },
         {
           "date": "2026-05-21",
-          "price": 104.92
+          "price": 104.81
         },
         {
           "date": "2026-05-22",
-          "price": 104.25
+          "price": 100.75
         },
         {
           "date": "2026-05-25",
-          "price": 93.64
+          "price": 93.6
         },
         {
           "date": "2026-05-26",
-          "price": 96.28
+          "price": 96.33
         },
         {
           "date": "2026-05-27",
-          "price": 92.88
+          "price": 92.85
         },
         {
           "date": "2026-05-28",
-          "price": 92.4
+          "price": 92.38
         },
         {
           "date": "2026-05-29",
-          "price": 91.89
+          "price": 91.1
         },
         {
           "date": "2026-06-01",
@@ -1080,39 +1076,39 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-06-02",
-          "price": 95.94
+          "price": 95.85
         },
         {
           "date": "2026-06-03",
-          "price": 97.39
+          "price": 97.32
         },
         {
           "date": "2026-06-04",
-          "price": 95.36
+          "price": 95.24
         },
         {
           "date": "2026-06-05",
-          "price": 92.78
+          "price": 92.84
         },
         {
           "date": "2026-06-08",
-          "price": 94.11
+          "price": 94.08
         },
         {
           "date": "2026-06-09",
-          "price": 92.34
+          "price": 92.32
         },
         {
           "date": "2026-06-10",
-          "price": 95
+          "price": 94.94
         },
         {
           "date": "2026-06-11",
-          "price": 89.13
+          "price": 89.15
         },
         {
           "date": "2026-06-12",
-          "price": 86.8
+          "price": 86.72
         },
         {
           "date": "2026-06-15",
@@ -1120,51 +1116,51 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-06-16",
-          "price": 79.34
+          "price": 79.32
         },
         {
           "date": "2026-06-17",
-          "price": 78.66
+          "price": 78.39
         },
         {
           "date": "2026-06-18",
-          "price": 79
+          "price": 78.94
         },
         {
           "date": "2026-06-19",
-          "price": 79.88
+          "price": 79.86
         },
         {
           "date": "2026-06-22",
-          "price": 77.81
+          "price": 77.8
         },
         {
           "date": "2026-06-23",
-          "price": 76.73
+          "price": 76.78
         },
         {
           "date": "2026-06-24",
-          "price": 73.38
+          "price": 73.34
         },
         {
           "date": "2026-06-25",
-          "price": 75.09
+          "price": 75.07
         },
         {
           "date": "2026-06-26",
-          "price": 73.6
+          "price": 73.5
         },
         {
           "date": "2026-06-29",
-          "price": 73.57
+          "price": 73.55
         },
         {
           "date": "2026-06-30",
-          "price": 73.43
+          "price": 73.38
         },
         {
           "date": "2026-07-01",
-          "price": 71.19
+          "price": 71.13
         },
         {
           "date": "2026-07-02",
@@ -1172,47 +1168,47 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-07-03",
-          "price": 71.94
+          "price": 71.93
         },
         {
           "date": "2026-07-06",
-          "price": 72.01
+          "price": 71.98
         },
         {
           "date": "2026-07-07",
-          "price": 75.94
+          "price": 75.91
         },
         {
           "date": "2026-07-08",
-          "price": 79.48
+          "price": 79.42
         },
         {
           "date": "2026-07-09",
-          "price": 75.9
+          "price": 75.92
         },
         {
           "date": "2026-07-10",
-          "price": 75.22
+          "price": 75.25
         },
         {
           "date": "2026-07-13",
-          "price": 83.32
+          "price": 83.16
         },
         {
           "date": "2026-07-14",
-          "price": 85.14
+          "price": 85.09
         },
         {
           "date": "2026-07-15",
-          "price": 85.06
+          "price": 84.97
         },
         {
           "date": "2026-07-16",
-          "price": 84.86
+          "price": 84.83
         },
         {
           "date": "2026-07-17",
-          "price": 88.26
+          "price": 88.33
         },
         {
           "date": "2026-07-20",
@@ -1220,35 +1216,35 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-07-21",
-          "price": 91.64
+          "price": 91.53
         },
         {
           "date": "2026-07-22",
-          "price": 95.5
+          "price": 90.9
         },
         {
           "date": "2026-07-23",
-          "price": 94.61
+          "price": 94.24
         },
         {
           "date": "2026-07-24",
-          "price": 92.82
+          "price": 92.85
         },
         {
           "date": "2026-07-27",
-          "price": 85.35
+          "price": 85.34
         },
         {
           "date": "2026-07-28",
-          "price": 83.01
+          "price": 83.04
         },
         {
           "date": "2026-07-29",
-          "price": 88.11
+          "price": 88.01
         },
         {
           "date": "2026-07-30",
-          "price": 87.01
+          "price": 86.82
         },
         {
           "date": "2026-07-31",
@@ -1256,15 +1252,15 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-08-03",
-          "price": 83.7
+          "price": 83.58
         },
         {
           "date": "2026-08-04",
-          "price": 78.68
+          "price": 78.72
         },
         {
           "date": "2026-08-05",
-          "price": 79.42
+          "price": 79.47
         },
         {
           "date": "2026-08-06",
@@ -1272,7 +1268,7 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-08-07",
-          "price": 82.38
+          "price": 82.31
         },
         {
           "date": "2026-08-10",
@@ -1284,19 +1280,19 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-08-12",
-          "price": 88.55
+          "price": 88.46
         },
         {
           "date": "2026-08-13",
-          "price": 87
+          "price": 86.95
         },
         {
           "date": "2026-08-14",
-          "price": 88.82
+          "price": 88.66
         },
         {
           "date": "2026-08-17",
-          "price": 91.1
+          "price": 91.07
         },
         {
           "date": "2026-08-18",
@@ -1304,35 +1300,35 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-08-19",
-          "price": 91.65
+          "price": 91.58
         },
         {
           "date": "2026-08-20",
-          "price": 93.24
+          "price": 93.2
         },
         {
           "date": "2026-08-21",
-          "price": 93.6
+          "price": 91.94
         },
         {
           "date": "2026-08-24",
-          "price": 90.37
+          "price": 90.29
         },
         {
           "date": "2026-08-25",
-          "price": 85.96
+          "price": 85.79
         },
         {
           "date": "2026-08-26",
-          "price": 86.7
+          "price": 86.62
         },
         {
           "date": "2026-08-27",
-          "price": 88.47
+          "price": 88.44
         },
         {
           "date": "2026-08-28",
-          "price": 88.29
+          "price": 88.27
         },
         {
           "date": "2026-08-31",
@@ -1340,15 +1336,15 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-09-01",
-          "price": 95.19
+          "price": 95.11
         },
         {
           "date": "2026-09-02",
-          "price": 95.38
+          "price": 95.25
         },
         {
           "date": "2026-09-03",
-          "price": 95.92
+          "price": 95.86
         },
         {
           "date": "2026-09-04",
@@ -1356,27 +1352,27 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-09-07",
-          "price": 97.31
+          "price": 97.26
         },
         {
           "date": "2026-09-08",
-          "price": 99.39
+          "price": 99.33
         },
         {
           "date": "2026-09-09",
-          "price": 101.75
+          "price": 101.74
         },
         {
           "date": "2026-09-10",
-          "price": 109.29
+          "price": 109.27
         },
         {
           "date": "2026-09-11",
-          "price": 104.32
+          "price": 103.78
         },
         {
           "date": "2026-09-14",
-          "price": 106.48
+          "price": 106.39
         },
         {
           "date": "2026-09-15",
@@ -1384,15 +1380,15 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-09-16",
-          "price": 105.6
+          "price": 105.42
         },
         {
           "date": "2026-09-17",
-          "price": 104.09
+          "price": 99.46
         },
         {
           "date": "2026-09-18",
-          "price": 98.85
+          "price": 99.03
         },
         {
           "date": "2026-09-21",
@@ -1400,11 +1396,11 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-09-22",
-          "price": 94.71
+          "price": 94.72
         },
         {
           "date": "2026-09-23",
-          "price": 98.31
+          "price": 98.36
         },
         {
           "date": "2026-09-24",
@@ -1412,23 +1408,23 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-09-25",
-          "price": 97.62
+          "price": 97.43
         },
         {
           "date": "2026-09-28",
-          "price": 98.77
+          "price": 98.63
         },
         {
           "date": "2026-09-29",
-          "price": 95.71
+          "price": 95.69
         },
         {
           "date": "2026-09-30",
-          "price": 97.88
+          "price": 97.86
         },
         {
           "date": "2026-10-01",
-          "price": 103
+          "price": 103.05
         },
         {
           "date": "2026-10-02",
@@ -1436,79 +1432,79 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-10-05",
-          "price": 100.22
+          "price": 100.23
         },
         {
           "date": "2026-10-06",
-          "price": 101.08
+          "price": 101.03
         },
         {
           "date": "2026-10-07",
-          "price": 101.2
+          "price": 101.1
         },
         {
           "date": "2026-10-08",
-          "price": 104.13
+          "price": 104.04
         },
         {
           "date": "2026-10-09",
-          "price": 104.54
+          "price": 104.42
         },
         {
           "date": "2026-10-12",
-          "price": 106.12
+          "price": 106.13
         },
         {
           "date": "2026-10-13",
-          "price": 106.29
+          "price": 106.2
         },
         {
           "date": "2026-10-14",
-          "price": 106.11
+          "price": 106.1
         },
         {
           "date": "2026-10-15",
-          "price": 105.69
+          "price": 105.64
         },
         {
           "date": "2026-10-16",
-          "price": 109.95
+          "price": 109.64
         },
         {
           "date": "2026-10-19",
-          "price": 109.18
+          "price": 109.15
         },
         {
           "date": "2026-10-20",
-          "price": 109.16
+          "price": 109.01
         },
         {
           "date": "2026-10-21",
-          "price": 110.02
+          "price": 109.9
         },
         {
           "date": "2026-10-22",
-          "price": 112.92
+          "price": 112.96
         },
         {
           "date": "2026-10-23",
-          "price": 117.38
+          "price": 112.08
         },
         {
           "date": "2026-10-26",
-          "price": 110.15
+          "price": 110.17
         },
         {
           "date": "2026-10-27",
-          "price": 109.74
+          "price": 109.67
         },
         {
           "date": "2026-10-28",
-          "price": 110.74
+          "price": 110.66
         },
         {
           "date": "2026-10-29",
-          "price": 111.6
+          "price": 111.51
         },
         {
           "date": "2026-10-30",
@@ -1516,15 +1512,15 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-11-02",
-          "price": 104.32
+          "price": 104.17
         },
         {
           "date": "2026-11-03",
-          "price": 104.27
+          "price": 104.23
         },
         {
           "date": "2026-11-04",
-          "price": 94.62
+          "price": 94.55
         },
         {
           "date": "2026-11-05",
@@ -1532,19 +1528,19 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-11-06",
-          "price": 97.97
+          "price": 97.92
         },
         {
           "date": "2026-11-09",
-          "price": 92.2
+          "price": 92.26
         },
         {
           "date": "2026-11-10",
-          "price": 92.02
+          "price": 91.96
         },
         {
           "date": "2026-11-11",
-          "price": 92.46
+          "price": 92.58
         },
         {
           "date": "2026-11-12",
@@ -1556,11 +1552,11 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-11-16",
-          "price": 91.75
+          "price": 91.74
         },
         {
           "date": "2026-11-17",
-          "price": 93.49
+          "price": 93.43
         },
         {
           "date": "2026-11-18",
@@ -1568,23 +1564,23 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-11-19",
-          "price": 92.6
+          "price": 92.58
         },
         {
           "date": "2026-11-20",
-          "price": 92.59
+          "price": 92.48
         },
         {
           "date": "2026-11-23",
-          "price": 89.33
+          "price": 86.7
         },
         {
           "date": "2026-11-24",
-          "price": 88.38
+          "price": 88.35
         },
         {
           "date": "2026-11-25",
-          "price": 90.64
+          "price": 90.7
         },
         {
           "date": "2026-11-26",
@@ -1592,11 +1588,11 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-11-27",
-          "price": 90.79
+          "price": 90.74
         },
         {
           "date": "2026-11-30",
-          "price": 90.64
+          "price": 90.62
         },
         {
           "date": "2026-12-01",
@@ -1604,43 +1600,57 @@ window.BESFUEL_CRUDE_DATA = {
         },
         {
           "date": "2026-12-02",
-          "price": 95.82
+          "price": 95.76
         },
         {
           "date": "2026-12-03",
-          "price": 92.95
+          "price": 92.89
         },
         {
           "date": "2026-12-04",
-          "price": 90.86
+          "price": 90.75
         },
         {
           "date": "2026-12-07",
-          "price": 89.47
+          "price": 89.55
         },
         {
           "date": "2026-12-08",
-          "price": 90.76
+          "price": 90.75
+        },
+        {
+          "date": "2026-12-09",
+          "price": 90
         }
       ],
       "intraday": {
-        "date": "2026-12-09",
-        "price": 91.01
+        "date": "2026-12-10",
+        "price": 89.67
       }
     }
   },
   "collection": {
     "mode": "auto",
     "outcome": "updated",
-    "checkedAt": "2026-12-09T14:30:13.633Z",
-    "activeProvider": "eastmoney",
+    "checkedAt": "2026-12-10T16:35:34.667Z",
+    "activeProvider": "sina",
     "attempts": [
       {
         "provider": "eastmoney",
+        "ok": false,
+        "reason": "fetch failed；fetch failed"
+      },
+      {
+        "provider": "yahoo",
+        "ok": false,
+        "reason": "brent: Yahoo 日线开高低收无效"
+      },
+      {
+        "provider": "sina",
         "ok": true,
         "reason": ""
       }
     ],
-    "switchedFrom": null
+    "switchedFrom": "eastmoney"
   }
 };
