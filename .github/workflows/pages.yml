@@ -186,8 +186,34 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/configure-pages@v6.0.0
       - uses: actions/upload-pages-artifact@v5.0.0
+        id: pages_upload
         with:
           path: public
+      - name: 等待本次上传的 Pages 产物可见
+        shell: pwsh
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.pages_upload.outputs.artifact_id }}
+        run: |
+          # Upload finalization can precede list visibility. Retry reads, never deployments.
+          if ($env:ARTIFACT_ID -notmatch '^[1-9][0-9]*$') { throw 'Missing Pages artifact ID' }
+          $endpoint = "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID/artifacts?name=github-pages"
+          foreach ($delay in 10, 5, 10, 15, 20) {
+            Start-Sleep -Seconds $delay
+            $response = gh api $endpoint
+            if ($LASTEXITCODE -ne 0) { continue }
+            $result = $response | ConvertFrom-Json
+            if ($result.total_count -gt 1) { throw 'Ambiguous Pages artifacts in this run' }
+            if ($result.total_count -ne 1) { continue }
+            $artifact = $result.artifacts[0]
+            if ($artifact.name -ceq 'github-pages' -and [string]$artifact.id -eq $env:ARTIFACT_ID -and
+                $artifact.expired -eq $false -and $artifact.size_in_bytes -gt 0) {
+              Write-Host "Pages artifact $env:ARTIFACT_ID is ready"
+              return
+            }
+          }
+          throw 'Uploaded Pages artifact not visible in this run before timeout'
       - name: 发布 GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5.0.1
