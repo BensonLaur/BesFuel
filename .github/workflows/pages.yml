@@ -102,8 +102,6 @@ jobs:
         run: node scripts/ci-checks.cjs unit "${{ runner.temp }}/ci-diagnostics/before"
       - name: 核对广东官方油价
         shell: pwsh
-        env:
-          BESFUEL_FORECAST_REPORT: ${{ runner.temp }}/market-forecast.json
         run: |
           powershell -NoProfile -File .\scripts\update-guangdong.ps1
           if ($LASTEXITCODE -ne 0) {
@@ -120,7 +118,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npm run check:monitors
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: 自动核价并校验官方正文与附件
+      - name: 自动核价，并独立核对全国调价窗口和市场估算
         id: automatic-review
         shell: pwsh
         env:

@@ -30,8 +30,6 @@ function node {
     param([string]$ScriptPath, [string]$First, [string]$Second)
     $global:LASTEXITCODE = 0
     switch (Split-Path -Leaf $ScriptPath) {
-        'next-window.cjs' { $captured.windowAnchor = $First; return '' }
-        'read-market-forecast.cjs' { throw 'No forecast should be fetched without a supported window.' }
         'format-snapshot.cjs' { & $nodeExecutable (Join-Path $root 'scripts/format-snapshot.cjs') $First $Second }
         'validate-data.cjs' { & $nodeExecutable (Join-Path $root 'scripts/validate-data.cjs') $First $Second }
         default { throw "Unexpected script: $ScriptPath" }
@@ -85,7 +83,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Notice fixture formatting failed.' }
     $originalPrices = $region.grades | ConvertTo-Json -Depth 10 -Compress
     $pages = @{ $baseUrl = (New-PricePage $baseTitle) }
-    $captured = @{}
+    $nationalBefore = $fixture.nationalAdjustment | ConvertTo-Json -Depth 10 -Compress
     $indexHtml = '<a href="' + $baseUrl + '">' + $baseTitle + '</a>'
     foreach ($day in @('15', '29')) {
         $title = '2020年1月' + $day + '日成品油价格不作调整'
@@ -104,8 +102,11 @@ try {
             throw 'An unchanged announcement modified price data or its effective date/source.'
         }
         if ($region.latestNotice.kind -ne 'unchanged' -or $region.latestNotice.sourceUrl -ne $url -or
-            $region.latestNotice.date -ne ('2020-01-' + $day) -or $captured.windowAnchor -ne ('2020-01-' + $day)) {
-            throw 'Latest unchanged announcement or next-window anchor was not updated.'
+            $region.latestNotice.date -ne ('2020-01-' + $day)) {
+            throw 'Latest unchanged announcement was not updated.'
+        }
+        if (($result.nationalAdjustment | ConvertTo-Json -Depth 10 -Compress) -ne $nationalBefore) {
+            throw 'A Guangdong notice modified the national adjustment.'
         }
     }
     $before = Fixture-Hashes

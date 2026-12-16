@@ -42,7 +42,7 @@ try {
     }
     Write-Output 'Malformed official notice rejected; both trusted files stayed byte-identical.'
 
-    # Exercise forecast updates with official and market responses controlled locally.
+    # Even a successful regional update must not refresh or replace the national forecast.
     # Keep the real snapshot formatter and validator so both published files are checked.
     $data.regions.guangdong.PSObject.Properties.Remove('latestNotice')
     $marketWindow = '2026-10-15'
@@ -76,46 +76,18 @@ try {
         param([string]$ScriptPath, [string]$First, [string]$Second)
         $global:LASTEXITCODE = 0
         switch (Split-Path -Leaf $ScriptPath) {
-            'next-window.cjs' { return $marketWindow }
-            'read-market-forecast.cjs' { return $marketResponse }
             'format-snapshot.cjs' { & $nodeExecutable (Join-Path $root 'scripts/format-snapshot.cjs') $First $Second }
             'validate-data.cjs' { & $nodeExecutable (Join-Path $root 'scripts/validate-data.cjs') $First $Second }
             default { throw "Unexpected script: $ScriptPath" }
         }
     }
-    $candidate = $data.nationalAdjustment.forecast | ConvertTo-Json | ConvertFrom-Json
-    $candidate.updatedAt = '2026-09-30'
-    $candidate.workday = 3
-    $candidate.amountPerLiter = 0.19
-    $candidate.description = '预计下调约 0.19 元/升'
-    $candidate.direction = 'down'
-    $candidate.sourceUrl = 'https://www.tuanyou.net/yuanyou/bianhualv/816.html'
-    $marketResponse = @{ forecast = $candidate } | ConvertTo-Json -Depth 10 -Compress
+    $nationalBefore = $data.nationalAdjustment | ConvertTo-Json -Depth 10 -Compress
     & (Join-Path $fixtureRoot 'scripts/update-guangdong.ps1') -MaxNotices 1
     $accepted = Get-Content -LiteralPath $jsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    if ($accepted.nationalAdjustment.forecast.updatedAt -ne '2026-09-30' -or
-        $accepted.nationalAdjustment.forecast.amountPerLiter -ne 0.19) {
-        throw '本轮已核实的旧估算未被收录，或计算日期被刷新。'
+    if (($accepted.nationalAdjustment | ConvertTo-Json -Depth 10 -Compress) -ne $nationalBefore) {
+        throw 'Guangdong updater changed the independent national cycle or forecast.'
     }
-    $acceptedForecast = $accepted.nationalAdjustment.forecast | ConvertTo-Json -Compress
-    foreach ($response in @(
-        (@{ forecast = $data.nationalAdjustment.forecast } | ConvertTo-Json -Depth 10 -Compress),
-        '{"error":"forecast source unavailable"}'
-    )) {
-        $marketResponse = $response
-        & (Join-Path $fixtureRoot 'scripts/update-guangdong.ps1') -MaxNotices 1
-        $retained = Get-Content -LiteralPath $jsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
-        if (($retained.nationalAdjustment.forecast | ConvertTo-Json -Compress) -ne $acceptedForecast) {
-            throw '来源回退或读取失败时，未保留已有的本轮可信估算。'
-        }
-    }
-    $marketWindow = '2026-10-29'
-    & (Join-Path $fixtureRoot 'scripts/update-guangdong.ps1') -MaxNotices 1
-    $newCycle = Get-Content -LiteralPath $jsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    if ($newCycle.nationalAdjustment.forecast.description -or $newCycle.nationalAdjustment.forecast.updatedAt) {
-        throw '进入新周期后仍保留上一轮预测。'
-    }
-    Write-Output 'Forecast updates passed: dated reference accepted, rollback and failure retained, new cycle cleared.'
+    Write-Output 'Guangdong update left the national forecast unchanged.'
 } finally {
     if (Test-Path -LiteralPath $fixtureRoot) {
         $resolved = (Resolve-Path -LiteralPath $fixtureRoot).Path

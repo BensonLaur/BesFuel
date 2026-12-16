@@ -171,46 +171,7 @@ $region | Add-Member -NotePropertyName latestNotice -NotePropertyValue ([pscusto
 $region.checkedAt = $chinaToday.ToString('yyyy-MM-dd', $culture)
 $data.checkedAt = $region.checkedAt
 
-$publishedDate = $noticeDate
-$nextWindowDate = & node (Join-Path $PSScriptRoot 'next-window.cjs') $publishedDate $region.checkedAt
-if ($LASTEXITCODE -ne 0) { throw '调价窗口计算失败，现有数据保持不变。' }
-$data.nationalAdjustment.nextAdjustment = [pscustomobject]@{
-    date = if ($nextWindowDate) { $nextWindowDate } else { $null }
-    dateLabel = if ($nextWindowDate) { "预计 $nextWindowDate 24:00" } else { $null }
-    sourceName = if ($nextWindowDate) { '国家发展改革委调价规则与国务院放假安排' } else { $null }
-    sourceUrl = if ($nextWindowDate) { 'https://www.ndrc.gov.cn/xxgk/zcfb/tz/201601/W020190905506573420251.pdf' } else { $null }
-    holidaySourceUrl = if ($nextWindowDate) { 'https://www.beijing.gov.cn/cs/gncs/zcwj/202603/t20260327_4568275.html' } else { $null }
-}
-if ($data.nationalAdjustment.forecast.windowDate -ne $nextWindowDate) {
-    $data.nationalAdjustment.forecast = [pscustomobject]@{
-        direction = $null; amountPerLiter = $null; description = $null; sourceName = $null
-        sourceUrl = $null; updatedAt = $null; windowDate = $null; workday = $null
-    }
-}
-if ($nextWindowDate) {
-    $marketResult = & node (Join-Path $PSScriptRoot 'read-market-forecast.cjs') $nextWindowDate $region.checkedAt
-    if ($LASTEXITCODE -eq 0 -and $marketResult) {
-        try {
-            $market = $marketResult | ConvertFrom-Json
-            if ($market.forecast) {
-                # A cached source must not replace a newer estimate from the same cycle.
-                if ($data.nationalAdjustment.forecast.updatedAt -and
-                    $market.forecast.updatedAt -lt $data.nationalAdjustment.forecast.updatedAt) {
-                    Write-Warning '来源返回了更早的市场估算，保留本轮较新的可信预测。'
-                } else {
-                    $data.nationalAdjustment.forecast = $market.forecast
-                    Write-Output ("市场估算已核对，计算日期：" + $market.forecast.updatedAt + '；页面按计算日期标注时效。')
-                }
-            }
-            else { Write-Warning "市场预测获取或校验失败：$($market.error)；保留本轮可信预测及原计算日期。" }
-        } catch {
-            Write-Warning '市场预测格式异常；原预测保留并由页面按日期判断是否过期。'
-        }
-    } else {
-        Write-Warning '市场预测读取失败；原预测保留并由页面按日期判断是否过期。'
-    }
-}
-
+# National windows and forecasts are checked independently by automatic-review.cjs.
 $jsonText = $data | ConvertTo-Json -Depth 30
 $jsonTemporary = Join-Path $dataDirectory '.prices.json.tmp'
 $jsTemporary = Join-Path $dataDirectory '.prices.js.tmp'

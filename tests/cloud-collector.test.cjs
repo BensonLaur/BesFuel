@@ -89,6 +89,18 @@ test("FC import refuses stale, future, mismatched, incomplete and conflicting ev
   assert.throws(() => applyBundle(conflicting, initial, options), /冲突/);
 });
 
+test("calendar migration only accepts the audited production FC pair and still checks age and origin", async () => {
+  const { bundle, options } = await fixture();
+  bundle.revision = "b6574c0837a720f6b98276fa89e3cffb0fb7f8a7";
+  bundle.adapterDigest = "7829b5e8185c0189d1e26015b214cdcc3f6f57d105d7a961f5fce45d425713ae";
+  assert.doesNotThrow(() => validateBundle(bundle, options));
+  assert.throws(() => validateBundle({ ...bundle, revision }, options), /采集代码/);
+  assert.throws(() => validateBundle({ ...bundle, adapterDigest: "a".repeat(64) }, options), /采集代码/);
+  assert.throws(() => validateBundle(bundle, { ...options, now: new Date(+now + 19 * 3600000) }), /过期/);
+  bundle.sources[0].notices[0].url = "https://example.org/not-official";
+  assert.throws(() => validateBundle(bundle, options), /official notice URL/);
+});
+
 test("unchanged notices survive JSON transport and price history is not duplicated", async () => {
   const nmg = require("../scripts/sources/inner-mongolia-east.cjs");
   const snapshot = structuredClone(initial), old = snapshot.regions[nmg.id];

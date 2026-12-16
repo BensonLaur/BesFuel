@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const { holidaySource, nextWindowAfter } = require("./next-window.cjs");
 
 const root = path.resolve(__dirname, "..");
 const officialNotice = /^https:\/\/drc\.gd\.gov\.cn\/ywgg\/content\/post_\d+\.html$/;
@@ -45,10 +46,21 @@ function validateSnapshot(data, hostOverrides = {}) {
   if (national.nextAdjustment?.date || national.nextAdjustment?.dateLabel) {
     const next = national.nextAdjustment;
     assert.ok(validDate(next.date) && next.dateLabel === `预计 ${next.date} 24:00`, "national adjustment date");
-    assert.ok(next.sourceName &&
+    const legacy2026 = next.date.startsWith("2026-") &&
+      next.holidaySourceUrl === "https://www.beijing.gov.cn/cs/gncs/zcwj/202603/t20260327_4568275.html";
+    assert.ok(next.sourceName && holidaySource(next.date) &&
       next.sourceUrl === "https://www.ndrc.gov.cn/xxgk/zcfb/tz/201601/W020190905506573420251.pdf" &&
-      next.holidaySourceUrl === "https://www.beijing.gov.cn/cs/gncs/zcwj/202603/t20260327_4568275.html",
+      (legacy2026 || next.holidaySourceUrl === holidaySource(next.date)),
     "national adjustment sources");
+    if (!legacy2026 || next.notice) {
+      const notice = next.notice;
+      assert.ok(validDate(notice?.date) && notice.date <= data.checkedAt &&
+        nextWindowAfter(notice.date, notice.date) === next.date && ["adjusted", "unchanged"].includes(notice.kind),
+      "national notice and window chronology");
+      const stamp = notice.date.replaceAll("-", "");
+      const match = /^https:\/\/www\.ndrc\.gov\.cn\/xwdt\/xwfb\/(\d{6})\/t(\d{8})_\d+\.html$/.exec(notice.url);
+      assert.ok(match && match[1] === stamp.slice(0, 6) && match[2] === stamp, "national notice URL");
+    }
   }
   if (national.forecast?.description) {
     const forecast = national.forecast;

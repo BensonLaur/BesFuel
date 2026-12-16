@@ -110,6 +110,24 @@ test("adjustment rules need their own sources even without a forecast", () => {
   }
 });
 
+test("the published window must cite the calendar for its target year, including across New Year", () => {
+  const snapshot = clone(), next = snapshot.nationalAdjustment.nextAdjustment;
+  next.date = "2027-01-08";
+  next.dateLabel = "预计 2027-01-08 24:00";
+  assert.throws(() => validateSnapshot(snapshot), /national adjustment sources/);
+  next.holidaySourceUrl = "https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm";
+  assert.throws(() => validateSnapshot(snapshot), /national notice/);
+  snapshot.checkedAt = "2026-12-24";
+  next.notice = { date: "2026-12-24", url: "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261224_100.html", kind: "adjusted" };
+  assert.doesNotThrow(() => validateSnapshot(snapshot));
+  next.notice.url = next.notice.url.replace("20261224", "20261223");
+  assert.throws(() => validateSnapshot(snapshot), /national notice URL/);
+  next.date = "2028-01-08";
+  next.dateLabel = "预计 2028-01-08 24:00";
+  delete next.holidaySourceUrl;
+  assert.throws(() => validateSnapshot(snapshot), /national adjustment sources/);
+});
+
 test("rejects national adjustment data duplicated in a region", () => {
   const snapshot = snapshotWithForecast();
   snapshot.regions.guangdong.forecast = snapshot.nationalAdjustment.forecast;
