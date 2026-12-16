@@ -11,6 +11,7 @@ const { importVerified } = require('../scripts/import-verified.cjs');
 const listUrl = 'https://yndrc.yn.gov.cn/fgsj/jggb/cpyjg/';
 const articleUrl = 'https://yndrc.yn.gov.cn/html/2026/meidianyouqi_1015/29999.html';
 const pdfUrl = 'https://yndrc.yn.gov.cn/uploadfile/s2/2026/1015/20261015012345678.pdf';
+const today = '2026-10-20';
 
 function listing(title = '云南省成品油价格按机制调整', href = '/html/2026/meidianyouqi_1015/29999.html') {
   return `<meta name="ColumnName" content="成品油价格"><div class="list-content"><ul><li><a href="/html/2026/jiageyushoufei_1016/30000.html">云南省重要民生商品零售价格情况</a><span>2026-10-16</span></li>
@@ -28,11 +29,15 @@ function article(attachment = '/uploadfile/s2/2026/1015/20261015012345678.pdf') 
 }
 
 function readers({ title, href, attachment } = {}) {
-  return { getBuffer: async () => ({ buffer: Buffer.concat([Buffer.from('%PDF-'), Buffer.alloc(2048), Buffer.from('%%EOF')]) }), async getText(url) {
-    if (url === listUrl) return listing(title, href);
-    if (url === articleUrl) return article(attachment);
-    throw new Error(`unexpected URL: ${url}`);
-  } };
+  return {
+    today,
+    getBuffer: async () => ({ buffer: Buffer.concat([Buffer.from('%PDF-'), Buffer.alloc(2048), Buffer.from('%%EOF')]) }),
+    async getText(url) {
+      if (url === listUrl) return listing(title, href);
+      if (url === articleUrl) return article(attachment);
+      throw new Error(`unexpected URL: ${url}`);
+    },
+  };
 }
 
 test('discovers the latest official notice and PDF for manual yuan-per-litre review', async () => {
@@ -45,6 +50,12 @@ test('discovers the latest official notice and PDF for manual yuan-per-litre rev
   });
 });
 
+test('accepts a notice 60 days after publication but rejects it after 61 days', async () => {
+  const entry = await monitor.collect({ ...readers(), today: '2026-12-14' });
+  assert.equal(entry.publishedDate, '2026-10-15');
+  await assert.rejects(monitor.collect({ ...readers(), today: '2026-12-15' }), /官网列表过旧/);
+});
+
 test('rejects changed title, off-host links and PDF date mismatch', async () => {
   await assert.rejects(monitor.collect(readers({ title: '云南省成品油价格预测' })), /未知.*公告标题/);
   await assert.rejects(monitor.collect(readers({ href: 'https://example.org/notice.html' })), /不是预期/);
@@ -54,6 +65,7 @@ test('rejects changed title, off-host links and PDF date mismatch', async () => 
 
 test('a new PDF notice is flagged for review while the verified snapshot stays available', async () => {
   const results = await checkMonitors({
+    today,
     modules: [monitor],
     data: { regions: { 'yunnan-zone2': { source: { url: verified.notices.at(-1).url } } } },
     reader: () => readers(),
