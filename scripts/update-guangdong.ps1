@@ -64,7 +64,7 @@ function Assert-UnchangedNotice([string]$html, $link) {
     $body = [regex]::Replace($body, '\s+', '')
     $dateText = '{0}年{1}月{2}日' -f $link.published.Year, $link.published.Month, $link.published.Day
     if (-not $bodyMatch.Success -or $body -notmatch ('广东省发展改革委(?:员会)?' + [regex]::Escape($dateText)) -or
-        $body -notmatch '(?:本次|我省)(?:汽[、，,]?柴油|汽油[、，,和及]+柴油|成品油)价格(?:不[作做]调整|不调整|暂不调整)[。；]' -or
+        $body -notmatch '(?:本次|我省)(?:汽[、，,]?柴油|汽油[、，,和及]+柴油|成品油)价格(?:不[作做]调整|不调整|暂不调整)(?:，未调金额纳入下次调价时累加或冲抵)?[。；]' -or
         $body -match '(?:本次|我省)[^。；]{0,80}(?:上调|下调)') {
         throw "不调整公告正文未通过核实：$($link.title)"
     }

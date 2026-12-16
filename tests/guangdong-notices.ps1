@@ -91,6 +91,10 @@ try {
         $title = '2020年1月' + $day + '日成品油价格不作调整'
         $url = 'https://drc.gd.gov.cn/ywgg/content/post_90000' + $day + '.html'
         $pages[$url] = New-UnchangedPage $title ('2020年1月' + $day + '日')
+        if ($day -eq '29') {
+            # Wording from the 2026-12-10 notice, post_4992289.
+            $pages[$url] = New-UnchangedPage $title '2020年1月29日' '不作调整，未调金额纳入下次调价时累加或冲抵'
+        }
         $indexHtml = '<a href="' + $url + '">' + $title + '</a>' + $indexHtml
         Update-Fixture
         $result = Read-Fixture
@@ -132,6 +136,8 @@ try {
         (New-UnchangedPage '标题与列表不一致' '2020年2月26日'),
         (New-UnchangedPage $badTitle '2020年2月25日'),
         (New-UnchangedPage $badTitle '2020年2月26日' '待核实'),
+        (New-UnchangedPage $badTitle '2020年2月26日' '不作调整，具体方案另行通知'),
+        (New-UnchangedPage $badTitle '2020年2月26日' '不作调整，未调金额纳入下次调价时累加或冲抵。本次汽油价格上调'),
         ((New-UnchangedPage $badTitle '2020年2月26日') -replace '本次汽、柴油价格', '仅供参考的汽、柴油价格'),
         ((New-UnchangedPage $badTitle '2020年2月26日') -replace '</p><p>广东', '本次汽油价格上调。</p><p>广东')
     )) {
