@@ -1,7 +1,7 @@
 {
   "version": 1,
   "usage": "third-party-reference",
-  "updatedAt": "2026-12-13T15:44:08.676Z",
+  "updatedAt": "2026-12-16T19:02:24.537Z",
   "series": {
     "wti": {
       "name": "WTI 原油",
@@ -11,20 +11,8 @@
       "currency": "USD",
       "unit": "barrel",
       "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-12-13T15:44:08.676Z",
+      "fetchedAt": "2026-12-16T19:02:24.537Z",
       "history": [
-        {
-          "date": "2026-03-06",
-          "price": 91.27
-        },
-        {
-          "date": "2026-03-09",
-          "price": 85.08
-        },
-        {
-          "date": "2026-03-10",
-          "price": 86.39
-        },
         {
           "date": "2026-03-11",
           "price": 88.41
@@ -812,9 +800,20 @@
         {
           "date": "2026-12-11",
           "price": 76.95
+        },
+        {
+          "date": "2026-12-14",
+          "price": 77.31
+        },
+        {
+          "date": "2026-12-15",
+          "price": 76.12
         }
       ],
-      "intraday": null
+      "intraday": {
+        "date": "2026-12-16",
+        "price": 78.49
+      }
     },
     "brent": {
       "name": "布伦特原油",
@@ -824,20 +823,8 @@
       "currency": "USD",
       "unit": "barrel",
       "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-12-13T15:44:08.676Z",
+      "fetchedAt": "2026-12-16T19:02:24.537Z",
       "history": [
-        {
-          "date": "2026-03-06",
-          "price": 93.32
-        },
-        {
-          "date": "2026-03-09",
-          "price": 89.79
-        },
-        {
-          "date": "2026-03-10",
-          "price": 91.4
-        },
         {
           "date": "2026-03-11",
           "price": 93.63
@@ -1625,15 +1612,26 @@
         {
           "date": "2026-12-11",
           "price": 84.51
+        },
+        {
+          "date": "2026-12-14",
+          "price": 84.52
+        },
+        {
+          "date": "2026-12-15",
+          "price": 83.36
         }
       ],
-      "intraday": null
+      "intraday": {
+        "date": "2026-12-16",
+        "price": 86.35
+      }
     }
   },
   "collection": {
     "mode": "auto",
     "outcome": "updated",
-    "checkedAt": "2026-12-13T15:44:08.676Z",
+    "checkedAt": "2026-12-16T19:02:24.537Z",
     "activeProvider": "eastmoney",
     "attempts": [
       {
