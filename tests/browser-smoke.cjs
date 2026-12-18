@@ -454,6 +454,21 @@ async function main() {
   await evaluate("window.BESFUEL_DATA.nationalAdjustment.forecast = {}; document.getElementById('region').dispatchEvent(new Event('change', { bubbles: true }))");
   assert.equal(await evaluate("document.getElementById('prediction-text').textContent"), "暂无本轮可靠预估");
   assert.equal(await evaluate("document.getElementById('prediction-source').hidden"), true);
+  // The date is independent of the price estimate. Reproduce the mobile card
+  // with no estimate, on the window day, and after the Beijing midnight cutoff.
+  await evaluate(`Object.assign(window.BESFUEL_DATA.nationalAdjustment.nextAdjustment, {
+    date: '2026-12-24', dateLabel: '预计 2026-12-24 24:00',
+    notice: { url: 'https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261210_1410525.html' }
+  })`);
+  await send("Emulation.setDeviceMetricsOverride", { width: 320, height: 1000, deviceScaleFactor: 1, mobile: true });
+  for (const [day, detail] of [['18', '还有 6 天'], ['23', '明天'], ['24', '今天'], ['25', '窗口已过']]) {
+    await evaluate(`window.forecastTestDay = '2026-12-${day}'; document.getElementById('region').dispatchEvent(new Event('change', { bubbles: true }))`);
+    assert.equal(await evaluate("document.getElementById('next-window').textContent"), day === '25' ? '待重新核实' : '预计 2026-12-24 24:00');
+    assert.ok(await evaluate(`document.getElementById('window-detail').textContent.includes(${JSON.stringify(detail)})`));
+    assert.equal(await evaluate("document.getElementById('window-notice-source').hidden"), day === '25');
+    assert.equal(await evaluate("document.getElementById('prediction-text').textContent"), '暂无本轮可靠预估');
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
+  }
   assert.equal(await evaluate("document.getElementById('trip-total').textContent"), expectedTotal(7.77));
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 1500, deviceScaleFactor: 1, mobile: true });
   let crudeResponseMode = "valid";

@@ -11,7 +11,7 @@
     freshness: $("freshness"), source: $("price-source"), conversionSource: $("conversion-source"),
     sourceNote: $("source-note"), syncNote: $("sync-note"),
     latestNotice: $("latest-notice"), latestNoticeSource: $("latest-notice-source"),
-    nextWindow: $("next-window"), windowDetail: $("window-detail"),
+    nextWindow: $("next-window"), windowDetail: $("window-detail"), windowNotice: $("window-notice-source"),
     windowRuleSource: $("window-rule-source"), windowHolidaySource: $("window-holiday-source"),
     prediction: $("prediction-text"), predictionArrow: $("prediction-arrow"),
     predictionLabel: $("prediction-label"), predictionValue: $("prediction"), predictionStatus: $("prediction-status"),
@@ -102,11 +102,21 @@
     const windowData = national.nextAdjustment || {};
     const forecast = national.forecast || {};
     const todayIso = chinaDate();
-    const windowReady = /^\d{4}-\d{2}-\d{2}$/.test(windowData.date || "") && windowData.date >= todayIso;
-    ui.nextWindow.textContent = windowReady ? windowData.dateLabel : windowData.date ? "待重新核实" : "待核实";
+    // A verified window is useful even when there is no estimate for this cycle.
+    const windowTime = Date.parse(`${windowData.date}T00:00:00Z`);
+    const validWindow = Number.isFinite(windowTime) && new Date(windowTime).toISOString().slice(0, 10) === windowData.date;
+    const windowReady = validWindow && windowData.date >= todayIso;
+    const days = (windowTime - Date.parse(`${todayIso}T00:00:00Z`)) / 86400000;
+    ui.nextWindow.textContent = windowReady ? `预计 ${windowData.date} 24:00` : validWindow ? "待重新核实" : "待核实";
     ui.windowDetail.textContent = windowReady
-      ? "按每 10 个工作日及调休安排推算，并非正式调价公告"
-      : windowData.date ? "上轮预计窗口已过，请等待新一期公告" : "以主管部门公告为准";
+      ? `${days === 0 ? "今天" : days === 1 ? "明天" : `距调价日还有 ${days} 天`} · 北京时间`
+      : validWindow ? `${windowData.date} 窗口已过，等待核实下一轮日期` : "尚无可核实的调价日期";
+    if (ui.windowNotice) {
+      const url = windowData.notice?.url;
+      ui.windowNotice.hidden = !windowReady || !/^https:\/\/www\.ndrc\.gov\.cn\/xwdt\/xwfb\/\d{6}\/t\d{8}_\d+\.html$/.test(url || "");
+      if (ui.windowNotice.hidden) ui.windowNotice.removeAttribute("href");
+      else ui.windowNotice.href = url;
+    }
     for (const [link, url] of [[ui.windowRuleSource, windowData.sourceUrl], [ui.windowHolidaySource, windowData.holidaySourceUrl]]) {
       link.hidden = !windowReady || !/^https:\/\//.test(url || "");
       if (!link.hidden) link.href = url;
