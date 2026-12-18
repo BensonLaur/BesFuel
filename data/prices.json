@@ -11577,7 +11577,13 @@
       "dateLabel": "预计 2026-12-24 24:00",
       "sourceName": "国家发展改革委调价规则与国务院放假安排",
       "sourceUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/201601/W020190905506573420251.pdf",
-      "holidaySourceUrl": "https://www.beijing.gov.cn/cs/gncs/zcwj/202603/t20260327_4568275.html"
+      "holidaySourceUrl": "https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm",
+      "notice": {
+        "date": "2026-12-10",
+        "title": "2026年12月10日国内成品油价格不作调整",
+        "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261210_1410525.html",
+        "kind": "unchanged"
+      }
     },
     "forecast": {
       "direction": "down",
