@@ -60,7 +60,7 @@ function verifyArticle(html, forecast) {
   const window = chineseDate(forecast.windowDate);
   // The source uses both 上涨/上调 and the legacy unit 元升. Compare their
   // meaning and numeric value while keeping tonne prices out of this check.
-  const amounts = [...description.matchAll(/(上调|上涨|下调|下跌|下降)(\d+(?:\.\d{1,2})?)元\/?升/g)];
+  const amounts = [...description.matchAll(/(上调|上涨|下调|下跌|下降)约?(\d+(?:\.\d{1,2})?)元\/?升/g)];
   const mismatch = [];
   if (!title.includes(date) || !description.startsWith(shortDate + "，")) mismatch.push("计算日期");
   if (!description.includes(window + "24时")) mismatch.push("调价窗口");

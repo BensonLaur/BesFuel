@@ -75,6 +75,19 @@ test("rising source wording and metadata formatting preserve direction, cents an
   assert.deepEqual(verifyArticle(risingArticle.replace("0.29", "0.2"), decimal), decimal);
 });
 
+test("December's approximate per-litre wording must still match the exact summary and unit", () => {
+  // Key fields from /yuanyou/bianhualv/867.html, 2026-12-16.
+  const forecast = parseHome(home.replace('降0.18', '降0.27').replace('<td>1</td>', '<td>4</td>')
+    .replace('814.html', '867.html').replace('2026年9月28日', '2026年12月16日').replace('2026-10-15', '2026-12-24'),
+  '2026-12-24', '2026-12-17');
+  const detail = `<title>2026年12月16日最新三地原油变化率</title>
+    <meta name="description" content="12月16日，国内第4个工作日综合原油品种变化率为-7.25%，国内汽、柴油油价下跌340元/吨，折合成油价下调约0.27元/升，调价详细时间为2026年12月24日24时开启。">`;
+  assert.deepEqual(verifyArticle(detail, forecast), forecast);
+  for (const invalid of ["下调约0.28元/升", "上调约0.27元/升", "下调约0.27元/吨", "下调约0.27元/升或下调0.28元/升"]) {
+    assert.throws(() => verifyArticle(detail.replace("下调约0.27元/升", invalid), forecast), /disagrees/);
+  }
+});
+
 test("semantic comparison still rejects conflicting dates, workdays, direction, amount and tonne units", () => {
   const up = parseHome(risingHome, "2026-10-29", "2026-10-28");
   for (const [from, to, reason] of [
