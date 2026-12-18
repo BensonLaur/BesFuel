@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "checkedAt": "2026-12-17",
+  "checkedAt": "2026-12-18",
   "regions": {
     "guangdong": {
       "name": "广东",
       "priceScope": "广东省公布的全省最高销售价格；加油站实际成交价可能不同。",
-      "checkedAt": "2026-12-09",
+      "checkedAt": "2026-12-18",
       "source": {
         "name": "广东省发展和改革委员会",
         "url": "https://drc.gd.gov.cn/ywgg/content/post_4985529.html"
@@ -258,10 +258,10 @@
         }
       },
       "latestNotice": {
-        "date": "2026-11-26",
-        "kind": "adjusted",
-        "title": "2026年11月26日24时起成品油价格调整",
-        "sourceUrl": "https://drc.gd.gov.cn/ywgg/content/post_4985529.html"
+        "date": "2026-12-10",
+        "kind": "unchanged",
+        "title": "2026年12月10日成品油价格不作调整",
+        "sourceUrl": "https://drc.gd.gov.cn/ywgg/content/post_4992289.html"
       }
     },
     "hebei": {
@@ -11573,21 +11573,21 @@
   },
   "nationalAdjustment": {
     "nextAdjustment": {
-      "date": "2026-12-10",
-      "dateLabel": "预计 2026-12-10 24:00",
+      "date": "2026-12-24",
+      "dateLabel": "预计 2026-12-24 24:00",
       "sourceName": "国家发展改革委调价规则与国务院放假安排",
       "sourceUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/201601/W020190905506573420251.pdf",
       "holidaySourceUrl": "https://www.beijing.gov.cn/cs/gncs/zcwj/202603/t20260327_4568275.html"
     },
     "forecast": {
-      "direction": "up",
-      "amountPerLiter": 0.05,
-      "description": "预计上调约 0.05 元/升",
+      "direction": "down",
+      "amountPerLiter": 0.28,
+      "description": "预计下调约 0.28 元/升",
       "sourceName": "团友网",
-      "sourceUrl": "https://www.tuanyou.net/yuanyou/bianhualv/855.html",
-      "updatedAt": "2026-11-30",
-      "windowDate": "2026-12-10",
-      "workday": 2
+      "sourceUrl": "https://www.tuanyou.net/yuanyou/bianhualv/868.html",
+      "updatedAt": "2026-12-17",
+      "windowDate": "2026-12-24",
+      "workday": 5
     }
   }
 }
