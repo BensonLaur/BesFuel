@@ -12,7 +12,26 @@ test("2026 holiday and makeup day move the ten-workday window to October 15", ()
   assert.equal(isWorkday("2026-10-10"), true);
   assert.equal(nextWindowAfter("2026-09-24", "2026-09-28"), "2026-10-15");
   assert.equal(nextWindowAfter("2026-09-24", "2026-10-16"), "2026-10-29");
-  assert.equal(nextWindowAfter("2026-12-31", "2026-12-31"), null);
+  assert.equal(nextWindowAfter("2026-12-31", "2026-12-31"), "2027-01-15");
+});
+
+test("the 2027 calendar includes all holiday periods and makeup weekends and stops before 2028", () => {
+  for (const day of ["01-31", "02-14", "05-08", "09-26", "10-09"]) assert.ok(isWorkday(`2027-${day}`));
+  for (const day of ["01-01", "02-05", "02-12", "04-05", "05-05", "06-09", "09-15", "10-07"]) {
+    assert.equal(isWorkday(`2027-${day}`), false);
+  }
+  assert.equal(Array.from({ length: 365 }, (_, i) => new Date(Date.UTC(2027, 0, i + 1)).toISOString().slice(0, 10))
+    .filter(isWorkday).length, 248);
+  let anchor = "2026-12-24";
+  for (const day of ["01-08", "01-22", "02-04", "02-25", "03-11", "03-25", "04-09", "04-23", "05-11", "05-25",
+    "06-08", "06-23", "07-07", "07-21", "08-04", "08-18", "09-01", "09-16", "09-29", "10-19", "11-02", "11-16",
+    "11-30", "12-14", "12-28"]) {
+    assert.equal(nextWindowAfter(anchor, anchor), `2027-${day}`);
+    anchor = `2027-${day}`;
+  }
+  assert.equal(nextWindowAfter(anchor, anchor), null);
+  assert.equal(nextWindowAfter("2026-12-24", "2028-01-01"), null);
+  assert.equal(nextWindowAfter("2027-02-29", "2027-03-01"), null);
 });
 
 test("unchanged official rounds provide the next-window anchor just like price changes", () => {

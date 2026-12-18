@@ -54,6 +54,7 @@ function sourceLink(item) {
   return `[${item.id === "market-forecast" ? "第三方来源" : "官方依据"}](${target})`;
 }
 function nextStep(item) {
+  if (item.id === "national-window") return "核对国家发改委价格司公告、发布日期和国务院调休日历。";
   if (item.id === "market-forecast") return "Codex 核对估算来源、周期和时效；地区官方价独立更新。";
   if (item.type === "review") return item.detail.includes("系数") ?
     "Codex 查找有效官方系数或直接升价；依据不足时再请你决定来源或覆盖范围。" :
@@ -62,7 +63,8 @@ function nextStep(item) {
   return "等待后续采集；持续失败时由 Codex 检查来源及传输，无需逐次人工核价。";
 }
 function renderSummary(summary, { runUrl, names = {}, legacy = [] } = {}) {
-  const label = item => safeText(item.id === "market-forecast" ? "全国市场估算" : names[item.id] || item.id);
+  const national = { "market-forecast": "全国市场估算", "national-window": "全国调价窗口" };
+  const label = item => safeText(national[item.id] || names[item.id] || item.id);
   function section(title, items, recovered = false) {
     if (!items.length) return `## ${title}\n\n暂无。`;
     return `## ${title}\n\n| 项目 | 原因与证据 | ${recovered ? "恢复日期" : "建议下一步"} |\n| --- | --- | --- |\n` +

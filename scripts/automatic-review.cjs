@@ -13,7 +13,7 @@ const { readHunan } = require("./automatic-hunan.cjs");
 const { validateExtras } = require("./cloud-extra.cjs");
 const { applyDocuments } = require("./automatic-documents.cjs");
 const { GROUPS } = require("./cloud-evidence.cjs");
-const { readCheckReport } = require("./read-market-forecast.cjs");
+const { updateNational } = require("./national-adjustment.cjs");
 const root = path.resolve(__dirname, "..");
 
 // Only these audited adapters already enforce the retail/litre column and all
@@ -157,9 +157,12 @@ async function main() {
   }
   const initial = JSON.parse(fs.readFileSync(path.join(root, "data/prices.json"), "utf8"));
   const result = await runAutomatic({ bundle, initial });
-  const forecastChecks = process.env.BESFUEL_FORECAST_REPORT ?
-    (result.data.nationalAdjustment.nextAdjustment.date ? readCheckReport(process.env.BESFUEL_FORECAST_REPORT, chinaDate()) :
-      [{ id: "market-forecast", ok: true }]) : [];
+  const today = chinaDate();
+  const { windowResult, result: market } = await updateNational(result.data, { today });
+  if (process.env.BESFUEL_FORECAST_REPORT) {
+    fs.writeFileSync(process.env.BESFUEL_FORECAST_REPORT, JSON.stringify({ version: 1, checkedAt: today,
+      window: windowResult, results: [market] }, null, 2) + "\n");
+  }
   writeSnapshot(result.data);
   if (bundle) console.log(`采用 FC 地区快照：${bundle.generatedAt}；采集代码：${bundle.revision}`);
   reportHealth("FC 地区自动采集", result.sources);
@@ -167,15 +170,15 @@ async function main() {
   const hunan = result.monitors.find(item => item.id === "hunan");
   if (hunan?.recovery) console.log(`湖南 FC 附件恢复：${hunan.ok ? "发布端重新下载并完整核验通过" : "恢复未通过，保留旧价格和核对日期"}。`);
   reportHealth("海南、江西官方价表自动采集", result.direct);
-  if (forecastChecks.length) reportHealth("全国市场估算", forecastChecks);
+  reportHealth("全国调价窗口和市场估算", [windowResult, market]);
   const documentIds = Object.values(GROUPS).flat();
   const automaticDocumentCount = result.monitors.filter(item => documentIds.includes(item.id) && item.automatic && item.ok).length;
   console.log(bundle?.evidence ? `正文及附件自动核价：${automaticDocumentCount}/${documentIds.length} 个价区通过` :
     "当前 FC 未提供第二轮原始附件；相关价区维持原公告监测，尚未启用新增自动核价。");
   const reportFile = process.env.BESFUEL_REVIEW_REPORT || path.join(root, ".automatic-review.json");
-  fs.writeFileSync(reportFile, JSON.stringify({ version: 1, checkedAt: chinaDate(),
+  fs.writeFileSync(reportFile, JSON.stringify({ version: 1, checkedAt: today,
     documentEvidenceReceived: Boolean(bundle?.evidence), automaticDocumentCount,
-    results: [...result.sources, ...result.monitors, ...result.direct, ...forecastChecks] }, null, 2));
+    results: [...result.sources, ...result.monitors, ...result.direct, windowResult, market] }, null, 2));
 }
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });
 module.exports = { AUTOMATIC_MONITORS, acceptMonitor, acceptParsedMonitors, runAutomatic, recoverableRelayFailure };
