@@ -2,7 +2,7 @@
 window.BESFUEL_CRUDE_DATA = {
   "version": 1,
   "usage": "third-party-reference",
-  "updatedAt": "2026-12-18T17:32:52.152Z",
+  "updatedAt": "2026-12-19T07:37:18.400Z",
   "series": {
     "wti": {
       "name": "WTI 原油",
@@ -12,7 +12,7 @@ window.BESFUEL_CRUDE_DATA = {
       "currency": "USD",
       "unit": "barrel",
       "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-12-18T17:32:52.152Z",
+      "fetchedAt": "2026-12-19T07:37:18.400Z",
       "history": [
         {
           "date": "2026-03-13",
@@ -809,12 +809,13 @@ window.BESFUEL_CRUDE_DATA = {
         {
           "date": "2026-12-17",
           "price": 81.17
+        },
+        {
+          "date": "2026-12-18",
+          "price": 81.05
         }
       ],
-      "intraday": {
-        "date": "2026-12-18",
-        "price": 80.94
-      }
+      "intraday": null
     },
     "brent": {
       "name": "布伦特原油",
@@ -824,7 +825,7 @@ window.BESFUEL_CRUDE_DATA = {
       "currency": "USD",
       "unit": "barrel",
       "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-12-18T17:32:52.152Z",
+      "fetchedAt": "2026-12-19T07:37:18.400Z",
       "history": [
         {
           "date": "2026-03-13",
@@ -1621,18 +1622,19 @@ window.BESFUEL_CRUDE_DATA = {
         {
           "date": "2026-12-17",
           "price": 89.48
+        },
+        {
+          "date": "2026-12-18",
+          "price": 88.3
         }
       ],
-      "intraday": {
-        "date": "2026-12-18",
-        "price": 87.93
-      }
+      "intraday": null
     }
   },
   "collection": {
     "mode": "auto",
     "outcome": "updated",
-    "checkedAt": "2026-12-18T17:32:52.152Z",
+    "checkedAt": "2026-12-19T07:37:18.400Z",
     "activeProvider": "eastmoney",
     "attempts": [
       {
@@ -1641,6 +1643,6 @@ window.BESFUEL_CRUDE_DATA = {
         "reason": ""
       }
     ],
-    "switchedFrom": "sina"
+    "switchedFrom": null
   }
 };
