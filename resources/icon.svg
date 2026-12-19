@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="BesFuel">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2=".25" y2="1">
+      <stop stop-color="#bb3604"/>
+      <stop offset="1" stop-color="#891e00"/>
+    </linearGradient>
+    <linearGradient id="fuel" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ff971c"/>
+      <stop offset="1" stop-color="#ff8214"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="25" fill="url(#tile)"/>
+
+  <!-- Pump body and display. The two halves meet at the waist of the B. -->
+  <path fill="#fff" d="M21.5 47.5V21a6.5 6.5 0 0 1 6.5-6.5h32
+    C71.2 14.5 80 22.1 80 32c0 7-4.1 12.6-11 15.5Z"/>
+  <rect x="39" y="25" width="26" height="13" rx="3" fill="#871e00"/>
+  <!-- Cut the hose into the lower curve so it meets the tile without a seam. -->
+  <path fill="url(#fuel)" d="M21.5 47H68c11.1 0 19 8 19 18.8
+    0 7.3-3.6 12.8-10 16.6C84.9 73.1 81.1 55.8 66 55.8V61.5
+    C81 61.5 77 85.5 60.5 85.5H28a6.5 6.5 0 0 1-6.5-6.5Z"/>
+
+  <!-- Nozzle, open grip and pivot. -->
+  <g fill="#842000">
+    <path fill-rule="evenodd" d="M27 56.3c-1.1-.5-.1-5.8 2.3-5l18 6.6
+      Q51 54 55.3 54h6.9a5 5 0 0 1 0 10h-1.4c-1.2 3.4-5.6 1.4-7.1 4.1
+      l-5.8 9.5q-1.1 1.9-3.4 1.9H32c-3 0-4.4-2.6-2.8-5.2l6.1-10
+      q-1.2-2.8 1.9-4.5Z
+      M39.5 66h9q1.9 0 1 1.7l-4.3 7.1q-.3.5-1 .5H34.7q-1.2 0-.6-1.1
+      l4.3-7.4q.4-.8 1.1-.8Z"/>
+    <circle cx="62.5" cy="58.5" r="5.8"/>
+  </g>
+  <circle cx="62.5" cy="58.5" r="3.9" fill="#ffed28"/>
+</svg>

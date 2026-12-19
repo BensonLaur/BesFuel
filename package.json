@@ -19,6 +19,7 @@
     "import:fc": "node scripts/import-cloud.cjs",
     "smoke": "node tests/browser-smoke.cjs",
     "build": "node scripts/build-site.cjs",
+    "render:brand": "node scripts/render-brand.cjs",
     "preview": "node scripts/serve-local.cjs"
   },
   "engines": {
@@ -26,5 +27,11 @@
   },
   "dependencies": {
     "ali-oss": "6.23.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-wasm": "2.6.2",
+    "jsqr": "1.4.0",
+    "pngjs": "7.0.0",
+    "uqr": "0.1.2"
   }
 }
