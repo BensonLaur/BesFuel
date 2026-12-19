@@ -7,7 +7,7 @@
   const $ = id => document.getElementById(id);
   const ui = {
     region: $("region"), grade: $("grade"), regionLabel: $("region-label"), gradeLabel: $("grade-label"),
-    price: $("current-price"), priceDetail: $("price-detail"), effective: $("effective-time"),
+    price: $("current-price"), priceKind: $("price-kind"), priceDetail: $("price-detail"), effective: $("effective-time"),
     freshness: $("freshness"), source: $("price-source"), conversionSource: $("conversion-source"),
     sourceNote: $("source-note"), syncNote: $("sync-note"),
     latestNotice: $("latest-notice"), latestNoticeSource: $("latest-notice-source"),
@@ -53,10 +53,23 @@
     return typeof price === "number" && Number.isFinite(price) && price >= 0 ? price : null;
   }
 
-  function snapshotAgeDays() {
-    const checked = new Date((selectedRegion().checkedAt || data.checkedAt) + "T00:00:00");
-    if (Number.isNaN(checked.getTime())) return null;
-    return Math.floor((Date.now() - checked.getTime()) / 86400000);
+  // Compare calendar days in China, regardless of the device time zone.
+  function daysBetween(start, end) {
+    return (Date.parse(end) - Date.parse(start)) / 86400000;
+  }
+
+  function isCalendarDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(value);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  }
+
+  // A new site snapshot can still carry an older price for this region.
+  function regionalPriceCheck() {
+    const checkedAt = selectedRegion().checkedAt || data.checkedAt;
+    const age = daysBetween(checkedAt, chinaDate());
+    if (!isCalendarDate(checkedAt) || age < 0) return { checkedAt: null, stale: true };
+    return { checkedAt, stale: age > 3 };
   }
 
   function showPrice() {
@@ -75,26 +88,66 @@
     ui.source.textContent = region.source.name + " ↗";
     ui.conversionSource.hidden = !region.conversionSource;
     if (region.conversionSource) ui.conversionSource.href = region.conversionSource.url;
-    const checkedAt = region.checkedAt || data.checkedAt;
-    ui.sourceNote.textContent = `${region.source.name}，数据核对日期：${checkedAt}。${region.priceScope}本站不会将历史快照称为实时价格。`;
+    const { checkedAt, stale } = regionalPriceCheck();
+    const checkNote = checkedAt ? `上次核对日期为 ${checkedAt}` : "核对日期待确认";
+    ui.sourceNote.textContent = `价格来源为${region.source.name}，${checkNote}。${region.priceScope}`;
     const notice = region.latestNotice;
     ui.latestNotice.hidden = !notice;
     ui.latestNoticeSource.textContent = "";
     ui.latestNoticeSource.removeAttribute("href");
     ui.latestNoticeSource.removeAttribute("title");
     if (notice) {
-      const summary = notice.kind === "unchanged"
-        ? `本轮不作调整${price !== null ? "，继续执行当前价格" : expired ? "；折算系数仍待复核" : "；该油号暂无已核实报价"}`
-        : "本轮价格调整";
+      let summary = stale ? "当期价格调整" : "本轮价格调整";
+      if (notice.kind === "unchanged") {
+        summary = stale ? "当期不作调整" : "本轮不作调整";
+        if (expired) summary += "，折算系数仍待复核";
+        else if (price === null) summary += "，该油号暂无已核实报价";
+        else if (!stale) summary += "，继续执行当前价格";
+      }
       ui.latestNoticeSource.textContent = `${notice.date} · ${summary} ↗`;
       ui.latestNoticeSource.href = notice.sourceUrl;
       ui.latestNoticeSource.title = notice.title;
     }
 
-    const age = snapshotAgeDays();
-    ui.freshness.classList.toggle("stale", age === null || age > 3);
-    ui.freshness.textContent = expired ? "待复核" : price === null ? "待补充" :
-      age === null || age > 3 ? "请核对价格" : `${checkedAt} 已核对`;
+    ui.priceKind.textContent = price !== null && stale ? "历史参考油价" : "当地参考油价";
+    ui.freshness.classList.toggle("stale", stale || price === null);
+    if (price === null) {
+      ui.freshness.textContent = expired ? "待复核" : "待补充";
+    } else if (!checkedAt) {
+      ui.freshness.textContent = "请核对价格";
+    } else {
+      ui.freshness.textContent = stale ? `上次核对 ${checkedAt}` : `${checkedAt} 已核对`;
+    }
+  }
+
+  function showWindow(windowData, today) {
+    const date = windowData.date;
+    const valid = isCalendarDate(date);
+    const ready = valid && date >= today;
+    ui.windowDetail.classList.toggle("countdown", ready);
+    if (ready) {
+      const daysLeft = daysBetween(today, date);
+      const [year, month, day] = date.split("-");
+      const yearLabel = year === today.slice(0, 4) ? "" : `${year}年`;
+      ui.windowDetail.textContent = daysLeft === 0 ? "今天" : daysLeft === 1 ? "明天" : `还有 ${daysLeft} 天`;
+      ui.nextWindow.textContent = `${yearLabel}${Number(month)}月${Number(day)}日 24:00`;
+      ui.nextWindow.title = `预计 ${date} 24:00`;
+    } else {
+      ui.windowDetail.textContent = date ? "待重新核实" : "待核实";
+      ui.nextWindow.textContent = valid ? "上轮窗口已过" : "等待新一期公告";
+      ui.nextWindow.removeAttribute("title");
+    }
+    if (ui.windowNotice) {
+      const url = windowData.notice?.url;
+      ui.windowNotice.hidden = !ready || !/^https:\/\/www\.ndrc\.gov\.cn\/xwdt\/xwfb\/\d{6}\/t\d{8}_\d+\.html$/.test(url || "");
+      if (ui.windowNotice.hidden) ui.windowNotice.removeAttribute("href");
+      else ui.windowNotice.href = url;
+    }
+    for (const [link, url] of [[ui.windowRuleSource, windowData.sourceUrl], [ui.windowHolidaySource, windowData.holidaySourceUrl]]) {
+      link.hidden = !ready || !/^https:\/\//.test(url || "");
+      if (!link.hidden) link.href = url;
+    }
+    return ready;
   }
 
   function showAdjustment() {
@@ -102,31 +155,25 @@
     const windowData = national.nextAdjustment || {};
     const forecast = national.forecast || {};
     const todayIso = chinaDate();
-    // A verified window is useful even when there is no estimate for this cycle.
-    const windowTime = Date.parse(`${windowData.date}T00:00:00Z`);
-    const validWindow = Number.isFinite(windowTime) && new Date(windowTime).toISOString().slice(0, 10) === windowData.date;
-    const windowReady = validWindow && windowData.date >= todayIso;
-    const days = (windowTime - Date.parse(`${todayIso}T00:00:00Z`)) / 86400000;
-    ui.nextWindow.textContent = windowReady ? `预计 ${windowData.date} 24:00` : validWindow ? "待重新核实" : "待核实";
-    ui.windowDetail.textContent = windowReady
-      ? `${days === 0 ? "今天" : days === 1 ? "明天" : `距调价日还有 ${days} 天`} · 北京时间`
-      : validWindow ? `${windowData.date} 窗口已过，等待核实下一轮日期` : "尚无可核实的调价日期";
-    if (ui.windowNotice) {
-      const url = windowData.notice?.url;
-      ui.windowNotice.hidden = !windowReady || !/^https:\/\/www\.ndrc\.gov\.cn\/xwdt\/xwfb\/\d{6}\/t\d{8}_\d+\.html$/.test(url || "");
-      if (ui.windowNotice.hidden) ui.windowNotice.removeAttribute("href");
-      else ui.windowNotice.href = url;
-    }
-    for (const [link, url] of [[ui.windowRuleSource, windowData.sourceUrl], [ui.windowHolidaySource, windowData.holidaySourceUrl]]) {
-      link.hidden = !windowReady || !/^https:\/\//.test(url || "");
-      if (!link.hidden) link.href = url;
-    }
-    const age = (Date.parse(`${todayIso}T00:00:00Z`) - Date.parse(`${forecast.updatedAt}T00:00:00Z`)) / 86400000;
+    // The window remains useful even when the market estimate is unavailable.
+    const windowReady = showWindow(windowData, todayIso);
+    const age = daysBetween(forecast.updatedAt, todayIso);
     // Keep a dated reference within its cycle; freshness only controls its emphasis.
-    const forecastReady = Boolean(windowReady && forecast.description && forecast.windowDate === windowData.date && age >= 0);
+    const forecastReady = Boolean(windowReady && forecast.description && forecast.windowDate === windowData.date &&
+      isCalendarDate(forecast.updatedAt) && age >= 0);
     const forecastStale = forecastReady && age > 2;
     ui.predictionLabel.textContent = forecastStale ? "本轮最近估算 · 全国参考" : "市场估算 · 全国参考";
-    ui.prediction.textContent = forecastReady ? forecast.description : "暂无本轮可靠预估";
+    // Keep the amount and unit together on the second line of a narrow column.
+    const parts = forecastReady && forecast.description.match(/^(预计[上下]调)(约 .+)$/);
+    if (parts) {
+      const amount = document.createElement("span");
+      amount.className = "prediction-amount";
+      amount.textContent = parts[2];
+      ui.prediction.replaceChildren(parts[1], amount);
+    } else {
+      ui.prediction.textContent = forecastReady ? forecast.description : "暂无本轮可靠预估";
+    }
+    ui.predictionValue.classList.toggle("unavailable", !forecastReady);
     ui.predictionValue.classList.toggle("stale", forecastStale);
     ui.predictionStatus.hidden = !forecastStale;
     ui.predictionArrow.hidden = !forecastReady || forecastStale || !["up", "down"].includes(forecast.direction);
@@ -135,8 +182,8 @@
       ui.predictionArrow.className = `prediction-arrow ${forecast.direction}`;
     }
     ui.predictionDetail.textContent = forecastReady
-      ? `${forecast.sourceName} · ${forecast.updatedAt} 计算 · 第 ${forecast.workday} 个工作日${forecastStale ? "" : "；仅供参考"}`
-      : "等待本轮市场估算，正式价格以官方公告为准";
+      ? `${forecast.sourceName} · ${forecast.updatedAt} 计算 · 第 ${forecast.workday} 个工作日`
+      : "";
     ui.predictionSource.hidden = !forecastReady || !/^https:\/\//.test(forecast.sourceUrl || "");
     if (!ui.predictionSource.hidden) ui.predictionSource.href = forecast.sourceUrl;
   }
@@ -146,9 +193,13 @@
     manualTripPrice = false;
     ui.tripPrice.value = price === null ? "" : price.toFixed(2);
     ui.restorePrice.hidden = true;
-    ui.priceMode.textContent = price === null
-      ? "暂无这一油号的已核实参考价，请输入实际加油价。"
-      : "默认采用本地收录的参考价，可改成加油站实际价格。";
+    if (price === null) {
+      ui.priceMode.textContent = "暂无这一油号的已核实参考价，请输入实际加油价。";
+    } else if (regionalPriceCheck().stale) {
+      ui.priceMode.textContent = "当前按历史参考价估算，建议改成实际加油价。";
+    } else {
+      ui.priceMode.textContent = "默认采用当地参考价，可改成实际加油价。";
+    }
     showCalculation();
   }
 
@@ -324,7 +375,6 @@
       ui.syncNote.textContent = "本地模式：运行数据更新脚本后重新打开页面即可更新。";
       return;
     }
-    ui.syncNote.textContent = "正在后台检查站点数据文件…";
     try {
       const response = await fetch("data/prices.json", { cache: "no-store" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -334,13 +384,12 @@
         ui.syncNote.textContent = "站点数据文件较旧，继续显示已加载的快照。";
         return;
       }
-      const changed = JSON.stringify(fresh) !== JSON.stringify(data);
-      if (changed) {
+      ui.syncNote.textContent = "";
+      if (JSON.stringify(fresh) !== JSON.stringify(data)) {
         data = fresh;
         populateRegions();
         refresh(true);
       }
-      ui.syncNote.textContent = changed ? "已更新页面数据，来源与核对日期见下方。" : "已读取站点最新数据文件。";
     } catch (_) {
       ui.syncNote.textContent = "检查更新失败，继续显示已加载的价格快照。";
     }
@@ -382,12 +431,17 @@
   refresh();
   checkPublishedSnapshot();
   let renderedDay = chinaDate();
-  setInterval(() => {
+  // Mobile browsers can suspend timers while the user is away. Recheck on
+  // return as well as at midnight, without resetting a manually entered price.
+  function refreshOnNewDay() {
+    if (document.hidden) return;
     const today = chinaDate();
-    if (today !== renderedDay) {
-      renderedDay = today;
-      // Seasonal prices and forecasts can expire while a tab stays open.
-      refresh(true);
-    }
-  }, 60_000);
+    if (today === renderedDay) return;
+    renderedDay = today;
+    refresh(true);
+    checkPublishedSnapshot();
+  }
+  document.addEventListener("visibilitychange", refreshOnNewDay);
+  window.addEventListener("pageshow", refreshOnNewDay);
+  setInterval(refreshOnNewDay, 60_000);
 })();

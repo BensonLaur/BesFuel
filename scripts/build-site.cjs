@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, "..");
 const siteFiles = [
   "index.html", "styles.css", "app.js", "trip-records.js", "crude-ui.js", "lib/calc.js", "lib/trip-records.js", "lib/history.js", "lib/crude.js",
   "data/prices.json", "data/prices.js", "data/crude-prices.json", "data/crude-prices.js",
-  "resources/support/wechat.png", "resources/support/alipay.png"
+  "resources/icon.png", "resources/share.png", "resources/support/wechat.png", "resources/support/alipay.png"
 ];
 
 function validateSiteData(directory) {

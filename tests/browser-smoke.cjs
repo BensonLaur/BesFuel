@@ -101,8 +101,28 @@ async function main() {
     if (await evaluate("document.getElementById('current-price')?.textContent") === guangdong.grades["92"].price.toFixed(2)) break;
     await delay(100);
   }
+  async function checkFirstScreen(widths) {
+    for (const width of widths) {
+      await send("Emulation.setDeviceMetricsOverride", { width, height: 740, deviceScaleFactor: 1, mobile: width <= 800 });
+      assert.ok(await evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"), "horizontal overflow at " + width);
+      for (const id of ["current-price", "window-detail", "next-window", "prediction"]) {
+        const rect = await evaluate(`document.getElementById('${id}').getBoundingClientRect().toJSON()`);
+        assert.ok(rect.height > 0 && rect.top >= 0 && rect.bottom <= 740, id + " outside the first screen at " + width);
+      }
+    }
+  }
+  // Verify the three answers before any scrolling or interaction.
+  await checkFirstScreen([320, 360, 390, 430, 480, 640, 800, 801, 1024]);
+  await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 1500, deviceScaleFactor: 1, mobile: true });
   assert.equal(await evaluate("document.getElementById('current-price').textContent"), guangdong.grades["92"].price.toFixed(2));
-  assert.equal(await evaluate("document.getElementById('next-window').textContent"), windowFresh ? national.nextAdjustment.dateLabel : national.nextAdjustment.date ? "待重新核实" : "待核实");
+  const windowLabel = await evaluate("document.getElementById('next-window').textContent");
+  if (windowFresh) {
+    assert.equal(await evaluate("document.getElementById('next-window').title"), national.nextAdjustment.dateLabel);
+    assert.match(windowLabel, /月\d+日 24:00$/);
+  } else {
+    assert.equal(windowLabel, national.nextAdjustment.date ? "上轮窗口已过" : "等待新一期公告");
+    assert.equal(await evaluate("document.getElementById('window-detail').classList.contains('countdown')"), false);
+  }
   assert.equal(await evaluate("document.getElementById('prediction-text').textContent"), forecastVisible ? national.forecast.description : "暂无本轮可靠预估");
   assert.equal(await evaluate("document.getElementById('prediction-arrow').hidden"), !forecastFresh);
   if (forecastFresh) assert.equal(await evaluate("document.getElementById('prediction-arrow').textContent"), national.forecast.direction === "up" ? "↑" : "↓");
@@ -189,7 +209,7 @@ async function main() {
     const available = region.grades["92"].price !== null && (!region.priceValidThrough || region.priceValidThrough >= todayIso);
     assert.equal(await evaluate("document.getElementById('current-price').textContent"), available ? region.grades["92"].price.toFixed(2) : "—");
     assert.equal(await evaluate("document.querySelectorAll('.chart-point').length"), buildHistory(region, "92", todayIso).points.length);
-    assert.equal(await evaluate("document.getElementById('next-window').textContent"), windowFresh ? national.nextAdjustment.dateLabel : national.nextAdjustment.date ? "待重新核实" : "待核实");
+    assert.equal(await evaluate("document.getElementById('next-window').textContent"), windowLabel);
   }
   await setValue("region", "guangdong", "change");
   await setValue("distance", "9", "input");
@@ -270,7 +290,14 @@ async function main() {
       document.getElementById('region').dispatchEvent(new Event('change', { bubbles: true }));
     })()`);
   }
+  // A new site snapshot can still carry an older regional price.
+  await installScenario(noticeSnapshot, '2026-10-26');
+  assert.equal(await evaluate("document.getElementById('price-kind').textContent"), "历史参考油价");
+  assert.equal(await evaluate("document.getElementById('freshness').textContent"), "上次核对 2026-10-22");
+  assert.match(await evaluate("document.getElementById('price-mode').textContent"), /历史参考价/);
   await installScenario(noticeSnapshot, '2026-10-22');
+  assert.equal(await evaluate("document.getElementById('price-kind').textContent"), "当地参考油价");
+  assert.equal(await evaluate("document.getElementById('freshness').textContent"), "2026-10-22 已核对");
   if (noticeSnapshot.regions["shaanxi-xian"]) {
     await setValue("region", "shaanxi-xian", "change");
     assert.equal(await evaluate("(document.querySelector('.chart-path').getAttribute('d').match(/\\bM\\b/g) || []).length"), 3);
@@ -404,6 +431,16 @@ async function main() {
   assert.equal(await evaluate("document.getElementById('prediction-arrow').hidden"), false);
   assert.equal(await evaluate("document.getElementById('prediction-status').hidden"), true);
   assert.equal(await evaluate("document.getElementById('prediction-label').textContent"), "市场估算 · 全国参考");
+  assert.equal(await evaluate("document.getElementById('window-detail').textContent"), "还有 13 天");
+  assert.equal(await evaluate("document.getElementById('next-window').textContent"), "10月15日 24:00");
+  assert.equal(await evaluate("document.querySelector('.prediction-amount').textContent"), "约 0.19 元/升");
+  // Exercise a fresh forecast and a long region name even on an old branch snapshot.
+  await evaluate(`(() => {
+    window.BESFUEL_DATA.regions.example.name = '新疆·克拉玛依（克拉玛依、白碱滩、乌尔禾）';
+    document.getElementById('region').dispatchEvent(new Event('change'));
+    window.scrollTo(0, 0);
+  })()`);
+  await checkFirstScreen([320, 360, 390, 430, 480, 640, 800, 801, 1024]);
   for (const day of ['2026-10-03', '2026-10-06', '2026-10-15']) {
     await evaluate(`window.forecastTestDay = ${JSON.stringify(day)}; document.getElementById('region').dispatchEvent(new Event('change', { bubbles: true }))`);
     assert.equal(await evaluate("document.getElementById('prediction-text').textContent"), "预计下调约 0.19 元/升");
@@ -415,6 +452,7 @@ async function main() {
     assert.equal(await evaluate("document.getElementById('prediction-source').hidden"), false);
     assert.equal(await evaluate("document.getElementById('prediction-source').href"), "https://www.tuanyou.net/yuanyou/bianhualv/816.html");
   }
+  assert.equal(await evaluate("document.getElementById('window-detail').textContent"), "今天");
   await evaluate("window.forecastTestDay = '2026-10-06'; document.getElementById('region').dispatchEvent(new Event('change', { bubbles: true }))");
   for (const width of [320, 750, 1280]) {
     await send("Emulation.setDeviceMetricsOverride", { width, height: 1000, deviceScaleFactor: 1, mobile: width < 600 });
@@ -461,15 +499,34 @@ async function main() {
     notice: { url: 'https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261210_1410525.html' }
   })`);
   await send("Emulation.setDeviceMetricsOverride", { width: 320, height: 1000, deviceScaleFactor: 1, mobile: true });
-  for (const [day, detail] of [['18', '还有 6 天'], ['23', '明天'], ['24', '今天'], ['25', '窗口已过']]) {
+  for (const [day, detail] of [['18', '还有 6 天'], ['23', '明天'], ['24', '今天'], ['25', '待重新核实']]) {
     await evaluate(`window.forecastTestDay = '2026-12-${day}'; document.getElementById('region').dispatchEvent(new Event('change', { bubbles: true }))`);
-    assert.equal(await evaluate("document.getElementById('next-window').textContent"), day === '25' ? '待重新核实' : '预计 2026-12-24 24:00');
-    assert.ok(await evaluate(`document.getElementById('window-detail').textContent.includes(${JSON.stringify(detail)})`));
+    assert.equal(await evaluate("document.getElementById('next-window').textContent"), day === '25' ? '上轮窗口已过' : '12月24日 24:00');
+    assert.equal(await evaluate("document.getElementById('window-detail').textContent"), detail);
     assert.equal(await evaluate("document.getElementById('window-notice-source').hidden"), day === '25');
+    assert.equal(await evaluate("document.getElementById('window-notice-source').getAttribute('href')"),
+      day === '25' ? null : 'https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261210_1410525.html');
     assert.equal(await evaluate("document.getElementById('prediction-text').textContent"), '暂无本轮可靠预估');
     assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
   }
   assert.equal(await evaluate("document.getElementById('trip-total').textContent"), expectedTotal(7.77));
+  await evaluate(`(() => {
+    window.forecastTestDay = '2026-12-30';
+    const next = window.BESFUEL_DATA.nationalAdjustment.nextAdjustment;
+    next.date = '2027-01-04';
+    next.dateLabel = '预计 2027-01-04 24:00';
+    document.getElementById('region').dispatchEvent(new Event('change'));
+    window.dispatchEvent(new Event('pageshow'));
+  })()`);
+  assert.equal(await evaluate("document.getElementById('window-detail').textContent"), "还有 5 天");
+  assert.equal(await evaluate("document.getElementById('next-window').textContent"), "2027年1月4日 24:00");
+  await setValue("trip-price", "9.45", "input");
+  await evaluate("window.forecastTestDay = '2027-01-05'; document.dispatchEvent(new Event('visibilitychange'))");
+  assert.equal(await evaluate("document.getElementById('next-window').textContent"), "上轮窗口已过");
+  assert.equal(await evaluate("document.getElementById('trip-price').value"), "9.45");
+  await evaluate("window.BESFUEL_DATA.nationalAdjustment.nextAdjustment.date = '2027-02-30'; document.getElementById('region').dispatchEvent(new Event('change'))");
+  assert.equal(await evaluate("document.getElementById('window-detail').textContent"), "待重新核实");
+  assert.equal(await evaluate("document.getElementById('next-window').title"), "");
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 1500, deviceScaleFactor: 1, mobile: true });
   let crudeResponseMode = "valid";
   server = http.createServer((request, response) => {
@@ -555,6 +612,7 @@ async function main() {
     await delay(50);
   }
   assert.equal(await evaluate("document.getElementById('current-price').textContent"), (guangdong.grades["92"].price + .07).toFixed(2));
+  assert.equal(await evaluate("document.getElementById('sync-note').textContent"), "");
   assert.equal(await evaluate("document.getElementById('trip-price').value"), "10");
   assert.equal(await evaluate("document.getElementById('trip-total').textContent"), "8.10");
   await evaluate("document.getElementById('open-crude').click()");
