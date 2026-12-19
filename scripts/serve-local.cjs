@@ -5,7 +5,7 @@ const http = require("node:http");
 const root = path.resolve(__dirname, "..");
 const port = Number(process.env.BESFUEL_PREVIEW_PORT || 4173);
 const files = new Set(require("./build-site.cjs").siteFiles);
-const types = { ".html": "text/html", ".js": "application/javascript", ".json": "application/json", ".css": "text/css", ".png": "image/png" };
+const types = { ".html": "text/html", ".js": "application/javascript", ".json": "application/json", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml" };
 const server = http.createServer((request, response) => {
   if (!["GET", "HEAD"].includes(request.method)) { response.writeHead(405).end(); return; }
   let file;

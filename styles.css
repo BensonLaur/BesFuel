@@ -1,4 +1,5 @@
 :root {
+  --brand-accent: #c2410c;
   color-scheme: light;
   font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
   color: #18362e;
@@ -14,13 +15,14 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid #80bf9b; outline-offset: 3px; }
 
 .page-shell { max-width: 1160px; margin: 0 auto; padding: 26px 32px 28px; }
-.site-header { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; white-space: nowrap; }
-.brand-mark { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: #0e5841; color: #fff; font-size: 26px; font-weight: 800; letter-spacing: -3px; padding-right: 3px; }
-.brand-drop { position: absolute; width: 5px; height: 8px; right: 8px; bottom: 7px; background: #bfe7ce; border-radius: 50% 50% 50% 0; transform: rotate(-30deg); }
-.brand-name { display: flex; flex-direction: column; font-size: 22px; line-height: 1.05; font-weight: 760; letter-spacing: -.04em; }
+.brand-icon { flex: none; }
+.brand-name { display: flex; flex-direction: column; color: #142b35; font-size: 22px; line-height: 1.05; font-weight: 500; letter-spacing: -.035em; }
+.brand-name strong { color: var(--brand-accent); font-weight: 800; }
 .brand-name small { margin-top: 4px; color: #688073; font-size: 11px; font-weight: 500; letter-spacing: .13em; }
-.header-controls { display: flex; gap: 10px; min-width: 0; }
+/* Reserve room for both selectors as text grows, wrapping them as one unit. */
+.header-controls { display: flex; justify-content: flex-end; flex: 1 1 13em; gap: 10px; min-width: 0; }
 .location-select { min-width: 0; }
 .location-select select { width: 100%; max-width: 280px; text-overflow: ellipsis; }
 .select-wrap { display: flex; flex-direction: column; gap: 4px; color: #698074; font-size: 11px; }
@@ -30,7 +32,7 @@ a { color: inherit; }
 .benefits { font-size: 13px; color: #337454; font-weight: 600; }
 .eyebrow, .card-kicker { margin: 0; color: #54846b; font-size: 12px; font-weight: 700; letter-spacing: .13em; }
 .page-intro h1 { margin: 0 0 8px; font-size: clamp(32px, 4vw, 46px); line-height: 1.18; letter-spacing: -.065em; }
-.page-intro h1 span { color: #458667; }
+.page-intro h1 span { color: var(--brand-accent); }
 .page-intro p { margin: 0; color: #697d70; font-size: 14px; line-height: 1.7; }
 .dashboard-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; align-items: stretch; }
 .card, .price-card { min-width: 0; border-radius: 20px; box-shadow: 0 10px 30px rgba(27, 68, 43, .035); }
@@ -326,18 +328,18 @@ a { color: inherit; }
 }
 @media (max-width: 440px) {
   .site-header { gap: 8px; }
-  .brand-mark { width: 35px; height: 35px; border-radius: 11px; font-size: 22px; }
+  .brand { gap: 9px; }
+  .brand-icon { width: 35px; height: 35px; }
   .brand-name { font-size: 19px; }
-  .header-controls { gap: 6px; }
+  .header-controls { flex-basis: 11em; gap: 6px; }
   .select-wrap select { min-height: 38px; padding: 5px 8px; font-size: 12px; }
-  .location-select select { max-width: 108px; }
+  .location-select select { max-width: 9em; }
   .price-card h2 { font-size: 16px; }
   #grade-label { font-size: 13px; }
   .site-footer { flex-direction: column; gap: 5px; }
 }
 @media (max-width: 350px) {
-  .site-header { flex-wrap: wrap; }
-  .header-controls { flex: 1 0 100%; }
+  .header-controls { flex-basis: 100%; }
   .location-select { flex: 1; }
   .location-select select { max-width: 100%; }
   .price-card, .adjustment-card { padding: 14px; }

@@ -111,7 +111,34 @@ async function main() {
       }
     }
   }
+  async function checkLargeText(width) {
+    await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: true });
+    // Simulate text-only enlargement without scaling the viewport or icon.
+    const layout = await evaluate(`(() => {
+      const nodes = [...document.querySelectorAll("header, header *, main, main *, footer, footer *")]
+        .filter(node => node instanceof HTMLElement);
+      const sizes = nodes.map(node => parseFloat(getComputedStyle(node).fontSize));
+      const saved = nodes.map(node => node.style.fontSize);
+      try {
+        nodes.forEach((node, index) => { node.style.fontSize = sizes[index] * 1.5 + "px"; });
+        const brand = document.querySelector(".brand").getBoundingClientRect();
+        const region = document.getElementById("region").getBoundingClientRect();
+        const grade = document.getElementById("grade").getBoundingClientRect();
+        return {
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          clear: brand.bottom <= region.top || brand.right <= region.left,
+          regionWidth: region.width, gradeWidth: grade.width
+        };
+      } finally {
+        nodes.forEach((node, index) => { node.style.fontSize = saved[index]; });
+      }
+    })()`);
+    assert.ok(layout.overflow <= 0 && layout.clear && layout.regionWidth >= 80 && layout.gradeWidth >= 90,
+      `large text at ${width}px: ${JSON.stringify(layout)}`);
+  }
   // Verify the three answers before any scrolling or interaction.
+  await evaluate("document.querySelector('.brand-icon').decode()");
+  assert.equal(await evaluate("document.querySelector('.brand-name > span').textContent"), "BesFuel");
   await checkFirstScreen([320, 360, 390, 430, 480, 640, 800, 801, 1024]);
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 1500, deviceScaleFactor: 1, mobile: true });
   assert.equal(await evaluate("document.getElementById('current-price').textContent"), guangdong.grades["92"].price.toFixed(2));
@@ -441,6 +468,7 @@ async function main() {
     window.scrollTo(0, 0);
   })()`);
   await checkFirstScreen([320, 360, 390, 430, 480, 640, 800, 801, 1024]);
+  for (const width of [320, 360, 390, 430, 480, 640, 800]) await checkLargeText(width);
   for (const day of ['2026-10-03', '2026-10-06', '2026-10-15']) {
     await evaluate(`window.forecastTestDay = ${JSON.stringify(day)}; document.getElementById('region').dispatchEvent(new Event('change', { bubbles: true }))`);
     assert.equal(await evaluate("document.getElementById('prediction-text').textContent"), "预计下调约 0.19 元/升");
@@ -532,6 +560,7 @@ async function main() {
   server = http.createServer((request, response) => {
     const pathname = new URL(request.url, "http://localhost").pathname;
     const allowed = new Map([["/", "index.html"], ["/index.html", "index.html"], ["/styles.css", "styles.css"],
+      ["/resources/icon.svg", "resources/icon.svg"], ["/resources/icon.png", "resources/icon.png"],
       ["/app.js", "app.js"], ["/trip-records.js", "trip-records.js"], ["/lib/trip-records.js", "lib/trip-records.js"],
       ["/data/prices.js", "data/prices.js"], ["/lib/calc.js", "lib/calc.js"], ["/lib/history.js", "lib/history.js"],
       ["/crude-ui.js", "crude-ui.js"], ["/lib/crude.js", "lib/crude.js"], ["/data/crude-prices.js", "data/crude-prices.js"]]);
@@ -594,7 +623,8 @@ async function main() {
     }
     if (!allowed.has(pathname)) { response.writeHead(404).end(); return; }
     const file = allowed.get(pathname);
-    response.setHeader("Content-Type", file.endsWith(".css") ? "text/css" : file.endsWith(".js") ? "application/javascript" : "text/html");
+    const mime = { ".css": "text/css", ".js": "application/javascript", ".svg": "image/svg+xml", ".png": "image/png" };
+    response.setHeader("Content-Type", mime[path.extname(file)] || "text/html");
     response.end(fs.readFileSync(path.join(root, file)));
   });
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
