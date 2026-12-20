@@ -108,8 +108,8 @@
         </section>
 
         <aside class="revisit">
-          <span>微信右上角「···」可收藏此页</span>
-          <a href="resources/share.png" target="_blank" rel="noopener">打开分享图，长按保存 ↗</a>
+          <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1Z"/></svg>微信右上角「···」收藏</span>
+          <a href="resources/share.png" id="poster-link" aria-haspopup="dialog"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>分享图 · 长按保存</a>
         </aside>
 
         <section class="trip-card card" aria-labelledby="trip-heading">
@@ -161,7 +161,7 @@
           <a href="https://bensonlaur.github.io/BesSoftware/">更多 Bes 软件 ↗</a>
           <a href="https://github.com/BensonLaur/BesFuel/issues">反馈问题 ↗</a>
         </div>
-        <button class="support-trigger" id="open-support" type="button" aria-haspopup="dialog">⛽ 给 BesFuel 加点油 <span aria-hidden="true">↗</span></button>
+        <button class="support-trigger" id="open-support" type="button" aria-haspopup="dialog"><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21h12M5 21V4q0-2 2-2h5q2 0 2 2v17M5 9h9m0 3h2q2 0 2 2v3a2 2 0 004 0V8l-4-4m1 1v4h3"/></svg>给 BesFuel 加点油</span> <span aria-hidden="true">↗</span></button>
       </section>
       <section class="data-notes" id="data-notes" aria-labelledby="notes-heading">
         <h2 id="notes-heading">关于这些数字</h2>
@@ -169,6 +169,11 @@
         <p>油费按“百公里油耗 × 每升油价 ÷ 100”计算每公里成本，再乘以行程里程；结果仅含燃油，不含停车费、过路费。</p>
       </section>
     </main>
+
+    <dialog id="poster" aria-label="BesFuel 分享图">
+      <img src="resources/share.png" loading="lazy" alt="BesFuel 油价随行，长按保存图片或识别网站二维码">
+      <form method="dialog"><button type="submit">关闭</button></form>
+    </dialog>
     <footer class="site-footer"><span>BesFuel · 油价随行</span><span>加油之前，先看一眼。</span></footer>
   </div>
   <dialog class="record-dialog" id="trip-record-dialog" aria-labelledby="trip-record-title" aria-describedby="trip-record-description">

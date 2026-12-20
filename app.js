@@ -164,12 +164,15 @@
     const forecastStale = forecastReady && age > 2;
     ui.predictionLabel.textContent = forecastStale ? "本轮最近估算 · 全国参考" : "市场估算 · 全国参考";
     // Keep the amount and unit together on the second line of a narrow column.
-    const parts = forecastReady && forecast.description.match(/^(预计[上下]调)(约 .+)$/);
+    const parts = forecastReady && forecast.description.match(/^预计([上下]调)(约 .+)$/);
     if (parts) {
+      const direction = document.createElement("span");
+      direction.className = "prediction-direction";
+      direction.textContent = parts[1];
       const amount = document.createElement("span");
       amount.className = "prediction-amount";
       amount.textContent = parts[2];
-      ui.prediction.replaceChildren(parts[1], amount);
+      ui.prediction.replaceChildren("预计", direction, amount);
     } else {
       ui.prediction.textContent = forecastReady ? forecast.description : "暂无本轮可靠预估";
     }
@@ -419,6 +422,13 @@
   });
   ui.restorePrice.addEventListener("click", syncTripPrice);
   document.addEventListener("pointerdown", event => { if (!ui.chart.contains(event.target)) hideHistoryPoint(); });
+  $("poster-link").addEventListener("click", event => {
+    const poster = $("poster");
+    if (!poster.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    poster.showModal();
+  });
+
   $("open-support").addEventListener("click", () => {
     selectSupportMethod("wechat");
     ui.supportDialog.showModal();

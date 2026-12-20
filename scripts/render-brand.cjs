@@ -32,7 +32,7 @@ function shareCard(icon) {
     <text x="382" y="110" font-size="37" fill="#bdebd7">/  油价随行</text>
     <g font-size="94" font-weight="700">
       <text x="63" y="274">加油之前，</text>
-      <text x="63" y="394" fill="#bdebd7">先看一眼。</text>
+      <text x="63" y="394" fill="#ffb16a">先看一眼。</text>
     </g>
     <text x="69" y="533" font-size="34">查当地油价　·　看下次调价预测</text>
     ${svgImage(qr, 733, 81, 410)}

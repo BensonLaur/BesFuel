@@ -258,6 +258,10 @@ async function main() {
   assert.equal(await evaluate("document.querySelectorAll('.chart-latest-line').length"), 0);
   assert.equal(await evaluate("document.getElementById('prediction-text').textContent"), forecastVisible ? national.forecast.description : "暂无本轮可靠预估");
   assert.ok(await evaluate("document.getElementById('sync-note').textContent.includes('本地模式')"));
+  await evaluate("document.getElementById('poster-link').click()");
+  assert.ok(await evaluate("document.getElementById('poster').open"));
+  await evaluate("document.querySelector('#poster button').click()");
+  assert.ok(await evaluate("!document.getElementById('poster').open"));
   await evaluate("document.getElementById('open-support').focus(); document.getElementById('open-support').click()");
   assert.ok(await evaluate("document.getElementById('support-dialog').open"));
   assert.equal(await evaluate("document.querySelector('.support-description').textContent"), "BesFuel 所有功能完全开源（查看 GitHub 源代码 ↗）、免费，且没有任何广告，完全由作者用爱发电。如果你喜欢 BesFuel，欢迎自愿打赏，支持它继续完善。非常感谢！");
@@ -461,6 +465,12 @@ async function main() {
   assert.equal(await evaluate("document.getElementById('window-detail').textContent"), "还有 13 天");
   assert.equal(await evaluate("document.getElementById('next-window').textContent"), "10月15日 24:00");
   assert.equal(await evaluate("document.querySelector('.prediction-amount').textContent"), "约 0.19 元/升");
+  const accent = "rgb(194, 65, 12)";
+  const colorOf = selector => evaluate(`getComputedStyle(document.querySelector('${selector}')).color`);
+  assert.equal(await colorOf("#window-detail"), accent);
+  assert.equal(await colorOf(".prediction-direction"), accent);
+  assert.equal(await colorOf(".prediction-amount"), accent);
+  assert.equal(await colorOf("#prediction-arrow"), "rgb(23, 93, 68)");
   // Exercise a fresh forecast and a long region name even on an old branch snapshot.
   await evaluate(`(() => {
     window.BESFUEL_DATA.regions.example.name = '新疆·克拉玛依（克拉玛依、白碱滩、乌尔禾）';
@@ -472,6 +482,8 @@ async function main() {
   for (const day of ['2026-10-03', '2026-10-06', '2026-10-15']) {
     await evaluate(`window.forecastTestDay = ${JSON.stringify(day)}; document.getElementById('region').dispatchEvent(new Event('change', { bubbles: true }))`);
     assert.equal(await evaluate("document.getElementById('prediction-text').textContent"), "预计下调约 0.19 元/升");
+    assert.notEqual(await colorOf(".prediction-direction"), accent);
+    assert.notEqual(await colorOf(".prediction-amount"), accent);
     assert.equal(await evaluate("document.getElementById('prediction-label').textContent"), "本轮最近估算 · 全国参考");
     assert.equal(await evaluate("document.getElementById('prediction-detail').textContent"), "团友网 · 2026-09-30 计算 · 第 3 个工作日");
     assert.equal(await evaluate("document.getElementById('prediction-status').hidden"), false);
@@ -512,6 +524,9 @@ async function main() {
     forecast.description = '预计上调约 0.18 元/升';
     document.getElementById('region').dispatchEvent(new Event('change', { bubbles: true }));
   })()`);
+  assert.equal(await colorOf("#prediction-arrow"), "rgb(172, 62, 51)");
+  assert.equal(await colorOf(".prediction-direction"), accent);
+  assert.equal(await colorOf(".prediction-amount"), accent);
   assert.equal(await evaluate("document.getElementById('prediction-arrow').textContent"), "↑");
   assert.ok(await evaluate("document.getElementById('prediction-arrow').classList.contains('up')"));
   assert.equal(await evaluate("document.getElementById('prediction-text').textContent"), "预计上调约 0.18 元/升");
