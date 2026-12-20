@@ -138,6 +138,9 @@ async function main() {
   }
   // Verify the three answers before any scrolling or interaction.
   await evaluate("document.querySelector('.brand-icon').decode()");
+  assert.equal(await evaluate("document.title"), "BesFuel Bes油价查询｜下次调价预测");
+  assert.equal(await evaluate("document.querySelector('meta[property=\"og:title\"]').content"), "BesFuel Bes油价查询｜下次调价预测");
+  assert.equal(await evaluate("document.querySelector('.brand-name small').textContent"), "Bes油价查询");
   assert.equal(await evaluate("document.querySelector('.brand-name > span').textContent"), "BesFuel");
   await checkFirstScreen([320, 360, 390, 430, 480, 640, 800, 801, 1024]);
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 1500, deviceScaleFactor: 1, mobile: true });

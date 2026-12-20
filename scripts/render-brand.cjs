@@ -29,7 +29,7 @@ function shareCard(icon) {
     <circle cx="1080" cy="300" r="360" fill="#216d52"/>
     ${svgImage(icon, 68, 54, 82)}
     <text x="170" y="113" font-family="Segoe UI" font-size="54" letter-spacing="-1.5"><tspan fill="#ffb16a" font-weight="700">Bes</tspan><tspan font-weight="600">Fuel</tspan></text>
-    <text x="382" y="110" font-size="37" fill="#bdebd7">/  油价随行</text>
+    <text x="382" y="110" font-size="37" fill="#bdebd7">/  Bes油价查询</text>
     <g font-size="94" font-weight="700">
       <text x="63" y="274">加油之前，</text>
       <text x="63" y="394" fill="#ffb16a">先看一眼。</text>
