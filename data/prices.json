@@ -4256,7 +4256,7 @@
     "inner-mongolia-east": {
       "name": "内蒙古东部价区",
       "priceScope": "内蒙古自治区东部价区（呼伦贝尔市、兴安盟、通辽市、赤峰市、锡林郭勒盟）汽、柴油最高零售价格（元/升）；加油站实付价可能不同。",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "内蒙古自治区发展和改革委员会",
         "url": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202611/t20261126_2982890.html"
@@ -4518,7 +4518,7 @@
     "inner-mongolia-west": {
       "name": "内蒙古西部价区",
       "priceScope": "内蒙古自治区西部价区（呼和浩特市、包头市、乌兰察布市、鄂尔多斯市、巴彦淖尔市、乌海市、阿拉善盟）汽、柴油最高零售价格（元/升）；加油站实付价可能不同。",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-23",
       "source": {
         "name": "内蒙古自治区发展和改革委员会",
         "url": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202611/t20261126_2982890.html"
