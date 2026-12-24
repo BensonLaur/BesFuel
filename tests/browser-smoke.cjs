@@ -241,7 +241,34 @@ async function main() {
     assert.equal(await evaluate("document.querySelectorAll('.chart-point').length"), buildHistory(region, "92", todayIso).points.length);
     assert.equal(await evaluate("document.getElementById('next-window').textContent"), windowLabel);
   }
+  const tonnes = snapshot.officialTonnes?.liaoning?.notices;
+  if (tonnes) {
+    await setValue("region", "liaoning", "change");
+    for (const grade of ["92", "95", "diesel"]) {
+      await setValue("grade", grade, "change");
+      const price = tonnes.at(-1).retailPerTonne[grade];
+      assert.equal(await evaluate("document.getElementById('current-price').textContent"), String(price));
+      assert.equal(await evaluate("document.querySelector('.main-price span').textContent"), "元 / 吨");
+      assert.equal(await evaluate("document.getElementById('price-source').href"), tonnes.at(-1).url);
+      assert.equal(await evaluate("document.getElementById('trip-price').value"), "");
+      assert.equal(await evaluate("document.getElementById('trip-total').textContent"), "—");
+      assert.equal(await evaluate("document.querySelector('.chart-unit').textContent"), "元 / 吨");
+      assert.equal(await evaluate("document.querySelectorAll('.chart-point').length"), tonnes.length);
+      assert.match(await evaluate("document.querySelector('.chart-hit').getAttribute('aria-label')"), /元每吨/);
+      await evaluate("document.querySelector('.chart-hit').focus()");
+      assert.match(await evaluate("document.querySelector('.chart-tooltip').textContent"), /元\/吨/);
+    }
+    await setValue("distance", "9", "input");
+    await setValue("trip-price", "7.75", "input");
+    assert.equal(await evaluate("document.getElementById('trip-total').textContent"), expectedTotal(7.75));
+    await setValue("grade", "98", "change");
+    assert.equal(await evaluate("document.getElementById('current-price').textContent"), "—");
+    assert.equal(await evaluate("document.querySelectorAll('.chart-point').length"), 0);
+    await setValue("grade", "92", "change");
+  }
   await setValue("region", "guangdong", "change");
+  assert.equal(await evaluate("document.querySelector('.main-price span').textContent"), "元 / 升");
+  assert.equal(await evaluate("document.querySelector('.chart-unit').textContent"), "元 / 升");
   await setValue("distance", "9", "input");
   assert.equal(await evaluate("document.getElementById('per-km').textContent"), calculate("9", "9", String(guangdong.grades["92"].price)).perKm.toFixed(2));
   assert.equal(await evaluate("document.getElementById('trip-total').textContent"), expectedTotal(guangdong.grades["92"].price));

@@ -11,11 +11,17 @@ function requiredRounds(data, id, today) {
   const after = old.grades["92"].history.at(-1).date;
   assert.ok(["95", "diesel"].every(grade => old.grades[grade].history.at(-1).date === after),
     "旧价表各油号日期不一致");
+  return requiredAfter(data, shift(after, -1), today);
+}
+
+// A seasonal conversion can change the per-litre history between price windows.
+// Anchor the next window to the actual tonne notice in that case.
+function requiredAfter(data, publishedDate, today) {
   const unchanged = new Set((data.nationalAdjustment.unchangedNotices || []).map(item => item.date));
   const decision = data.nationalAdjustment.nextAdjustment?.notice;
   if (decision?.kind === "unchanged") unchanged.add(decision.date);
   const required = [];
-  let date = shift(after, -1);
+  let date = publishedDate;
   for (let rounds = 0; ; rounds++) {
     date = nextWindowAfter(date, date);
     assert.ok(date && rounds <= 12, "缺少已核实的调价日历或中断超过十二轮");
@@ -53,4 +59,4 @@ function checkRegionalCoverage(result, initial, asOf) {
   }
 }
 
-module.exports = { shift, requiredRounds, checkContinuity, checkRegionalCoverage };
+module.exports = { shift, requiredAfter, requiredRounds, checkContinuity, checkRegionalCoverage };

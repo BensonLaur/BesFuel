@@ -2675,16 +2675,16 @@ window.BESFUEL_DATA = {
     },
     "heilongjiang-south": {
       "name": "黑龙江南区",
-      "priceScope": "黑龙江省南区（哈尔滨、牡丹江、大庆、鸡西、七台河、绥芬河）汽、柴油最高零售吨价按官方夏季系数折算为元/升；实际成交价可能更低。",
-      "checkedAt": "2026-10-29",
+      "priceScope": "黑龙江省南区（哈尔滨、牡丹江、大庆、鸡西、七台河、绥芬河）汽、柴油最高零售吨价按官方当季系数折算为元/升；实际成交价可能更低。",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "黑龙江省发展和改革委员会",
-        "url": "https://drc.hlj.gov.cn/drc/c111486/202609/c00_31979097.shtml"
+        "url": "https://drc.hlj.gov.cn/drc/c111486/202612/c00_32007853.shtml"
       },
-      "effectiveLabel": "2026-09-24 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.58,
+          "price": 7.82,
           "history": [
             {
               "date": "2026-05-09",
@@ -2740,11 +2740,36 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.58,
               "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202609/c00_31979097.shtml"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.85,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202610/c00_31989330.shtml"
+            },
+            {
+              "date": "2026-11-01",
+              "price": 8.92,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202610/c00_31989330.shtml"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.4,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202611/c00_31994246.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.05,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202611/c00_31999393.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.82,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202612/c00_32007853.shtml"
             }
           ]
         },
         "95": {
-          "price": 9.19,
+          "price": 8.35,
           "history": [
             {
               "date": "2026-05-09",
@@ -2800,6 +2825,31 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 9.19,
               "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202609/c00_31979097.shtml"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 9.48,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202610/c00_31989330.shtml"
+            },
+            {
+              "date": "2026-11-01",
+              "price": 9.53,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202610/c00_31989330.shtml"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.97,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202611/c00_31994246.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.59,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202611/c00_31999393.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.35,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202612/c00_32007853.shtml"
             }
           ]
         },
@@ -2808,7 +2858,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.08,
+          "price": 7.3,
           "history": [
             {
               "date": "2026-05-09",
@@ -2864,29 +2914,54 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.08,
               "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202609/c00_31979097.shtml"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.36,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202610/c00_31989330.shtml"
+            },
+            {
+              "date": "2026-11-01",
+              "price": 8.41,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202610/c00_31989330.shtml"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 7.88,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202611/c00_31994246.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.53,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202611/c00_31999393.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.3,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202612/c00_32007853.shtml"
             }
           ]
         }
       },
-      "priceValidThrough": "2026-10-31",
+      "priceValidThrough": "2027-04-30",
       "conversionSource": {
-        "url": "https://drc.hlj.gov.cn/drc/c111433/202604/c00_31936584.shtml",
+        "url": "https://drc.hlj.gov.cn/drc/c111433/202610/c00_31989630.shtml",
         "ruleUrl": "https://drc.hlj.gov.cn/drc/c111444/201701/c00_31467233.shtml",
-        "validThrough": "2026-10-31"
+        "validThrough": "2027-04-30"
       }
     },
     "heilongjiang-north": {
       "name": "黑龙江北区",
-      "priceScope": "黑龙江省北区（齐齐哈尔、佳木斯、双鸭山、伊春、黑河、鹤岗、绥化、大兴安岭、抚远）汽、柴油最高零售吨价按官方夏季系数折算为元/升；实际成交价可能更低。",
-      "checkedAt": "2026-10-29",
+      "priceScope": "黑龙江省北区（齐齐哈尔、佳木斯、双鸭山、伊春、黑河、鹤岗、绥化、大兴安岭、抚远）汽、柴油最高零售吨价按官方当季系数折算为元/升；实际成交价可能更低。",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "黑龙江省发展和改革委员会",
-        "url": "https://drc.hlj.gov.cn/drc/c111486/202609/c00_31979097.shtml"
+        "url": "https://drc.hlj.gov.cn/drc/c111486/202612/c00_32007853.shtml"
       },
-      "effectiveLabel": "2026-09-24 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.62,
+          "price": 7.86,
           "history": [
             {
               "date": "2026-05-09",
@@ -2942,11 +3017,36 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.62,
               "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202609/c00_31979097.shtml"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.9,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202610/c00_31989330.shtml"
+            },
+            {
+              "date": "2026-11-01",
+              "price": 8.97,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202610/c00_31989330.shtml"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.44,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202611/c00_31994246.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.09,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202611/c00_31999393.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.86,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202612/c00_32007853.shtml"
             }
           ]
         },
         "95": {
-          "price": 9.23,
+          "price": 8.4,
           "history": [
             {
               "date": "2026-05-09",
@@ -3002,6 +3102,31 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 9.23,
               "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202609/c00_31979097.shtml"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 9.53,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202610/c00_31989330.shtml"
+            },
+            {
+              "date": "2026-11-01",
+              "price": 9.58,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202610/c00_31989330.shtml"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 9.02,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202611/c00_31994246.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.64,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202611/c00_31999393.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.4,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202612/c00_32007853.shtml"
             }
           ]
         },
@@ -3010,7 +3135,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.11,
+          "price": 7.32,
           "history": [
             {
               "date": "2026-05-09",
@@ -3066,15 +3191,40 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.11,
               "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202609/c00_31979097.shtml"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.39,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202610/c00_31989330.shtml"
+            },
+            {
+              "date": "2026-11-01",
+              "price": 8.44,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202610/c00_31989330.shtml"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 7.91,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202611/c00_31994246.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.55,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202611/c00_31999393.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.32,
+              "sourceUrl": "https://drc.hlj.gov.cn/drc/c111486/202612/c00_32007853.shtml"
             }
           ]
         }
       },
-      "priceValidThrough": "2026-10-31",
+      "priceValidThrough": "2027-04-30",
       "conversionSource": {
-        "url": "https://drc.hlj.gov.cn/drc/c111433/202604/c00_31936584.shtml",
+        "url": "https://drc.hlj.gov.cn/drc/c111433/202610/c00_31989630.shtml",
         "ruleUrl": "https://drc.hlj.gov.cn/drc/c111444/201701/c00_31467233.shtml",
-        "validThrough": "2026-10-31"
+        "validThrough": "2027-04-30"
       }
     },
     "guizhou-zone1": {
@@ -12784,5 +12934,155 @@ window.BESFUEL_DATA = {
         "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261210_1410525.html"
       }
     ]
+  },
+  "officialTonnes": {
+    "heilongjiang": {
+      "unit": "元/吨",
+      "checkedAt": "2026-12-25",
+      "notices": [
+        {
+          "publishedDate": "2026-10-29",
+          "effectiveDate": "2026-10-30",
+          "url": "https://drc.hlj.gov.cn/drc/c111486/202610/c00_31989330.shtml",
+          "imageUrl": "https://drc.hlj.gov.cn/drc/c111486/202610/31989330/images/%E5%9B%BE%E7%89%871.png",
+          "retailPerTonne": {
+            "89": 11035,
+            "92": 11697,
+            "95": 12359,
+            "diesel": 9955
+          },
+          "attachmentSha256": "ff5d87e8d457a0256b410795c5a0050f52054464c01606edc769912f8e85b855"
+        },
+        {
+          "publishedDate": "2026-11-12",
+          "effectiveDate": "2026-11-13",
+          "url": "https://drc.hlj.gov.cn/drc/c111486/202611/c00_31994246.shtml",
+          "imageUrl": "https://drc.hlj.gov.cn/drc/c111486/202611/31994246/images/%E5%9B%BE%E7%89%871.png",
+          "retailPerTonne": {
+            "89": 10390,
+            "92": 11013,
+            "95": 11637,
+            "diesel": 9330
+          },
+          "attachmentSha256": "0502e5af58d8e830ca14d30ce84201be0c8d0d75e8ee6746ad813b2c7f2eb07f"
+        },
+        {
+          "publishedDate": "2026-11-26",
+          "effectiveDate": "2026-11-27",
+          "url": "https://drc.hlj.gov.cn/drc/c111486/202611/c00_31999393.shtml",
+          "imageUrl": "https://drc.hlj.gov.cn/drc/c111486/202611/31999393/images/%E5%9B%BE%E7%89%872.png",
+          "retailPerTonne": {
+            "89": 9950,
+            "92": 10547,
+            "95": 11144,
+            "diesel": 8905
+          },
+          "attachmentSha256": "4c1d765089c2416d1b8160bb97c17d4a981c918ab54f029a4febbdf63d763cb1"
+        },
+        {
+          "publishedDate": "2026-12-24",
+          "effectiveDate": "2026-12-25",
+          "url": "https://drc.hlj.gov.cn/drc/c111486/202612/c00_32007853.shtml",
+          "imageUrl": "https://drc.hlj.gov.cn/drc/c111486/202612/32007853/images/%E5%9B%BE%E7%89%871-20261224172343140.png",
+          "retailPerTonne": {
+            "89": 9675,
+            "92": 10256,
+            "95": 10836,
+            "diesel": 8635
+          },
+          "attachmentSha256": "28af64aa835026e7694a0b1f7343a0dea87c4dd5ab4d30d324dc36da68578c9b"
+        }
+      ],
+      "periods": [
+        {
+          "url": "https://drc.hlj.gov.cn/drc/c111433/202604/c00_31936584.shtml",
+          "validFrom": "2026-05-01",
+          "validThrough": "2026-10-31",
+          "south": {
+            "92": 1321.38,
+            "95": 1303.53,
+            "diesel": 1190.55
+          },
+          "north": {
+            "92": 1314.92,
+            "95": 1296.64,
+            "diesel": 1186.6
+          }
+        },
+        {
+          "url": "https://drc.hlj.gov.cn/drc/c111433/202610/c00_31989630.shtml",
+          "validFrom": "2026-11-01",
+          "validThrough": "2027-04-30",
+          "south": {
+            "92": 1310.72,
+            "95": 1297.1,
+            "diesel": 1183.36
+          },
+          "north": {
+            "92": 1304.33,
+            "95": 1290.09,
+            "diesel": 1179.29
+          }
+        }
+      ]
+    },
+    "liaoning": {
+      "unit": "元/吨",
+      "checkedAt": "2026-12-25",
+      "notices": [
+        {
+          "publishedDate": "2026-10-29",
+          "effectiveDate": "2026-10-30",
+          "url": "https://fgw.ln.gov.cn/fgw/articleFileDir/2026-10/29/c7331259230947d4b29f651de078711a/2026102916211516206.pdf",
+          "requiresManualLiterReview": true,
+          "retailPerTonne": {
+            "89": 11035,
+            "92": 11697,
+            "95": 12359,
+            "diesel": 9955
+          },
+          "attachmentSha256": "36b1f6d14a413f7c5bcff9e0fc0d68dbe39a02e0778bbf010ca6c83f6d7cd527"
+        },
+        {
+          "publishedDate": "2026-11-12",
+          "effectiveDate": "2026-11-13",
+          "url": "https://fgw.ln.gov.cn/fgw/articleFileDir/2026-11/12/12046b7edb004f42984ed970a4dc77ce/2026111216043974576.pdf",
+          "requiresManualLiterReview": true,
+          "retailPerTonne": {
+            "89": 10390,
+            "92": 11013,
+            "95": 11637,
+            "diesel": 9330
+          },
+          "attachmentSha256": "7a2e3ecef1e8836162787c7cce1c3f95809cb10bd3747401183b9386e950eecf"
+        },
+        {
+          "publishedDate": "2026-11-26",
+          "effectiveDate": "2026-11-27",
+          "url": "https://fgw.ln.gov.cn/fgw/articleFileDir/2026-11/26/cf37a646aa434d8e9f4320d3ee8a59f3/2026112619020663309.pdf",
+          "requiresManualLiterReview": true,
+          "retailPerTonne": {
+            "89": 9950,
+            "92": 10547,
+            "95": 11144,
+            "diesel": 8905
+          },
+          "attachmentSha256": "e2a4d760f8e4e59d4072d8467315c5d1438036fd11a26db0a87e376dea5d165f"
+        },
+        {
+          "publishedDate": "2026-12-24",
+          "effectiveDate": "2026-12-25",
+          "url": "https://fgw.ln.gov.cn/fgw/articleFileDir/2026-12/24/b7a5d5b3ad7d43d4848d4d406da7acac/2026122417280814149.pdf",
+          "requiresManualLiterReview": true,
+          "retailPerTonne": {
+            "89": 9675,
+            "92": 10256,
+            "95": 10836,
+            "diesel": 8635
+          },
+          "attachmentSha256": "ba67dd672228c073e2b492db4ab72932b6449e369e3b04a240013096d95c45a7"
+        }
+      ]
+    }
   }
 };

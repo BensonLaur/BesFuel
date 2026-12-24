@@ -15,6 +15,7 @@ const { applyDocuments } = require("./automatic-documents.cjs");
 const { GROUPS } = require("./cloud-evidence.cjs");
 const { checkContinuity, checkRegionalCoverage } = require("./price-periods.cjs");
 const { recoverFailed, mergeHistory } = require("./recover-regions.cjs");
+const { updateNortheast } = require("./automatic-northeast.cjs");
 const { updateNational } = require("./national-adjustment.cjs");
 const root = path.resolve(__dirname, "..");
 
@@ -171,6 +172,8 @@ async function main() {
   const result = await runAutomatic({ bundle, initial, recover: true });
   const today = chinaDate();
   const { windowResult, result: market } = await updateNational(result.data, { today });
+  // Use the just-verified national no-change decisions to check regional continuity.
+  await updateNortheast(result, initial, { today });
   checkRegionalCoverage(result, initial, bundle ? chinaDate(new Date(bundle.startedAt)) : today);
   validateSnapshot(result.data);
   if (process.env.BESFUEL_FORECAST_REPORT) {

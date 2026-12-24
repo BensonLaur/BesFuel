@@ -7,6 +7,11 @@ const { buildSummary, deliver, renderSummary, SUMMARY_MARKER } = require("./revi
 const root = path.resolve(__dirname, "..");
 function problem(result) {
   if (result.ok && !result.needsReview) return null;
+  if (result.ok && result.id === "liaoning" && result.latest?.requiresManualLiterReview &&
+      result.automatic && result.latest.retailPerTonne) {
+    return { type: "review", detail: "辽宁官方吨价已自动核验，仍缺官方升价或本省适用的吨升折算依据",
+      url: result.latest.url, immediate: true };
+  }
   if (result.ok) return { type: "review", detail: result.latest?.requiresManualCoefficientReview ?
     "季节折算系数已到期，需新的官方系数" : "发现新的官方公告，现有解析规则尚不能确认完整价格",
   url: result.latest?.url || "", immediate: true };
@@ -54,7 +59,7 @@ async function main() {
   if (process.env.GITHUB_ACTIONS === "true") {
     const prices = JSON.parse(fs.readFileSync(path.join(root, "data/prices.json"), "utf8"));
     const delivery = await deliver(plan, { token: process.env.GITHUB_TOKEN, repository: process.env.GITHUB_REPOSITORY,
-      names: Object.fromEntries(Object.entries(prices.regions).map(([id, region]) => [id, region.name])),
+      names: { liaoning: "辽宁", ...Object.fromEntries(Object.entries(prices.regions).map(([id, region]) => [id, region.name])) },
       runUrl: `https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` });
     if (delivery.issueNumber) plan.state.summary.issueNumber = delivery.issueNumber;
     else if (previous?.summary?.issueNumber) plan.state.summary.issueNumber = previous.summary.issueNumber;

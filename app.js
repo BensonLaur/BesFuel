@@ -35,7 +35,24 @@
     try { localStorage.setItem(key, value); } catch (_) { /* The page also works without storage. */ }
   }
 
-  function selectedRegion() { return data.regions[ui.region.value]; }
+  // Keep tonne-only data out of the per-litre snapshot and calculator. This
+  // display-only entry participates in selection and history, never in grades.
+  function displayRegions(snapshot) {
+    const record = snapshot.officialTonnes?.liaoning;
+    const latest = record?.notices?.at(-1);
+    if (record?.unit !== "元/吨" || !latest?.requiresManualLiterReview ||
+        !/^https:\/\/fgw\.ln\.gov\.cn\/fgw\/articleFileDir\/[\da-f/-]+\.pdf$/.test(latest.url)) return snapshot.regions;
+    return { ...snapshot.regions, liaoning: {
+      name: "辽宁", grades: {}, tonnes: record.notices, checkedAt: record.checkedAt,
+      source: { name: "辽宁省发展和改革委员会", url: latest.url },
+      effectiveLabel: latest.publishedDate + " 24:00 起",
+      priceScope: "辽宁省公布的是最高零售吨价。尚缺官方升价或折算系数，计算油费请手动输入加油站每升实付价。"
+    } };
+  }
+  function selectedRegion() {
+    const id = ui.region.value;
+    return data.regions[id] || displayRegions(data)[id];
+  }
   function selectedGrade() { return selectedRegion()?.grades?.[ui.grade.value]; }
   function chinaDate() {
     const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
@@ -66,11 +83,12 @@
 
   // A new site snapshot can still carry an older price for this region.
   function regionalPriceCheck() {
-    const checkedAt = selectedRegion().checkedAt || data.checkedAt;
+    const region = selectedRegion();
+    const checkedAt = region.checkedAt || data.checkedAt;
     const age = daysBetween(checkedAt, chinaDate());
     if (!isCalendarDate(checkedAt) || age < 0) return { checkedAt: null, stale: true };
     const decision = data.nationalAdjustment?.nextAdjustment?.notice;
-    const lastPrice = selectedRegion().grades["92"]?.history?.at(-1)?.date;
+    const lastPrice = region.tonnes?.at(-1)?.effectiveDate || region.grades["92"]?.history?.at(-1)?.date;
     const pending = decision?.kind === "adjusted" && decision.date < chinaDate() &&
       (!lastPrice || lastPrice <= decision.date);
     return { checkedAt, stale: age > 3 || pending, pending };
@@ -78,11 +96,13 @@
 
   function showPrice() {
     const region = selectedRegion();
-    const price = referencePrice();
+    const tonnes = region.tonnes;
+    const price = tonnes ? tonnes.at(-1).retailPerTonne[ui.grade.value] ?? null : referencePrice();
+    document.querySelector(".main-price span").textContent = tonnes ? "元 / 吨" : "元 / 升";
     const expired = priceExpired();
     ui.regionLabel.textContent = region.name;
     ui.gradeLabel.textContent = gradeNames[ui.grade.value];
-    ui.price.textContent = price === null ? "—" : price.toFixed(2);
+    ui.price.textContent = price === null ? "—" : price.toFixed(tonnes ? 0 : 2);
     ui.effective.textContent = expired ? "折算系数待复核" : price === null ? "暂无已核实报价" : region.effectiveLabel;
     ui.priceDetail.textContent = price === null
       ? expired ? "本价区的季节折算系数已到期，请等待重新核价；仍可手动输入实际加油价。" :
@@ -113,7 +133,9 @@
       ui.latestNoticeSource.title = notice.title;
     }
 
-    ui.priceKind.textContent = price !== null && stale ? "历史参考油价" : "当地参考油价";
+    const historical = price !== null && stale;
+    ui.priceKind.textContent = tonnes ? (historical ? "历史零售吨价" : "最高零售吨价") :
+      (historical ? "历史参考油价" : "当地参考油价");
     ui.freshness.classList.toggle("stale", stale || price === null);
     if (price === null) {
       ui.freshness.textContent = expired ? "待复核" : "待补充";
@@ -201,7 +223,8 @@
     ui.tripPrice.value = price === null ? "" : price.toFixed(2);
     ui.restorePrice.hidden = true;
     if (price === null) {
-      ui.priceMode.textContent = "暂无这一油号的已核实参考价，请输入实际加油价。";
+      ui.priceMode.textContent = selectedRegion().tonnes ? "吨价不能用于油费计算，请输入实际每升油价。" :
+        "暂无这一油号的已核实参考价，请输入实际加油价。";
     } else if (regionalPriceCheck().stale) {
       ui.priceMode.textContent = "当前按历史参考价估算，建议改成实际加油价。";
     } else {
@@ -230,6 +253,10 @@
   function showHistory() {
     const { points: history, priceCount, noticeCount } = window.BesFuelHistory.buildHistory(selectedRegion(), ui.grade.value, chinaDate());
     const historyGaps = selectedRegion().historyGaps || [];
+    const tonnes = Boolean(selectedRegion().tonnes);
+    const decimals = tonnes ? 0 : 2;
+    const unit = tonnes ? "吨" : "升";
+    document.querySelector(".chart-unit").textContent = "元 / " + unit;
     hideHistoryPoint = () => {};
     ui.chart.replaceChildren();
     const recordSummary = noticeCount ? `${priceCount} 条价格记录 · ${noticeCount} 条不调整公告` : `${priceCount} 条已核实记录`;
@@ -245,11 +272,11 @@
       return;
     }
 
-    const width = 440, height = 190, left = 42, right = 17, top = 27, bottom = 30;
+    const width = 440, height = 190, left = tonnes ? 52 : 42, right = tonnes ? 26 : 17, top = 27, bottom = 30;
     const values = history.map(item => item.price);
     const last = history[history.length - 1];
     const low = Math.min(...values), high = Math.max(...values);
-    const padding = Math.max(.12, (high - low) * .25);
+    const padding = Math.max(tonnes ? 100 : .12, (high - low) * .25);
     const min = Math.max(0, low - padding), max = high + padding;
     const x = index => history.length === 1 ? (left + width - right) / 2 : left + index * (width - left - right) / (history.length - 1);
     const y = value => top + (max - value) * (height - top - bottom) / (max - min);
@@ -258,7 +285,7 @@
       const value = min + (max - min) * (1 - level);
       const yy = top + level * (height - top - bottom);
       svg.append(svgElement("line", { x1: left, y1: yy, x2: width - right, y2: yy, class: "chart-grid" }));
-      svg.append(svgElement("text", { x: 3, y: yy + 3, class: "chart-text" }, value.toFixed(2)));
+      svg.append(svgElement("text", { x: 3, y: yy + 3, class: "chart-text" }, value.toFixed(decimals)));
     }
     svg.append(svgElement("line", { x1: left, y1: y(last.price), x2: width - right, y2: y(last.price), class: "chart-latest-line" }));
     const guide = svgElement("line", { x1: 0, x2: 0, y1: top, y2: height - bottom, class: "chart-guide" });
@@ -274,7 +301,7 @@
     }
     const points = history.map((item, index) => svgElement("circle", { cx: x(index), cy: y(item.price), r: index === history.length - 1 ? 5 : 3.5, class: `chart-point${item.kind === "unchanged" ? " unchanged" : ""}` }));
     points.forEach(point => svg.append(point));
-    svg.append(svgElement("text", { x: x(history.length - 1), y: Math.max(18, y(last.price) - 12), "text-anchor": last.kind === "unchanged" ? "end" : "middle", class: "chart-value" }, `${last.price.toFixed(2)}${last.kind === "unchanged" ? " · 不调整" : ""}`));
+    svg.append(svgElement("text", { x: x(history.length - 1), y: Math.max(18, y(last.price) - 12), "text-anchor": last.kind === "unchanged" ? "end" : "middle", class: "chart-value" }, `${last.price.toFixed(decimals)}${last.kind === "unchanged" ? " · 不调整" : ""}`));
     svg.append(svgElement("text", { x: x(0), y: height - 8, "text-anchor": "middle", class: "chart-text" }, history[0].date.slice(5)));
     if (history.length > 1) svg.append(svgElement("text", { x: x(history.length - 1), y: height - 8, "text-anchor": "middle", class: "chart-text" }, last.date.slice(5)));
     const tooltip = document.createElement("div");
@@ -296,7 +323,7 @@
     function showPoint(index) {
       const item = history[index];
       tooltipDate.textContent = `${item.date} ${item.kind === "unchanged" ? "不作调整" : "生效"}`;
-      tooltipPrice.textContent = `${item.price.toFixed(2)} 元/升`;
+      tooltipPrice.textContent = `${item.price.toFixed(decimals)} 元/${unit}`;
       tooltip.style.setProperty("--tooltip-x", `${x(index) / width * 100}%`);
       tooltip.hidden = false;
       tooltip.style.setProperty("--tooltip-half-width", `${tooltip.getBoundingClientRect().width / 2 + 6}px`);
@@ -314,7 +341,7 @@
       hit.className = "chart-hit";
       hit.tabIndex = index === 0 ? 0 : -1;
       hit.style.width = `${(end - start) / width * 100}%`;
-      hit.setAttribute("aria-label", `${gradeNames[ui.grade.value]}，${item.date} ${item.kind === "unchanged" ? "不作调整" : "生效"}，${item.price.toFixed(2)} 元每升`);
+      hit.setAttribute("aria-label", `${gradeNames[ui.grade.value]}，${item.date} ${item.kind === "unchanged" ? "不作调整" : "生效"}，${item.price.toFixed(decimals)} 元每${unit}`);
       hit.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") showPoint(index); });
       hit.addEventListener("pointerleave", event => {
         if (event.pointerType !== "touch" && !ui.chart.contains(document.activeElement)) clearPoint();
@@ -331,7 +358,7 @@
       hitLayer.append(hit);
     });
     ui.chart.append(svg, hitLayer, tooltip);
-    ui.chart.setAttribute("aria-label", `${gradeNames[ui.grade.value]}，从 ${history[0].date} 到 ${last.date}，${recordSummary}；最新 ${last.price.toFixed(2)} 元每升${historyGaps.length ? `；其中 ${historyGaps.length} 处历史缺口` : ""}`);
+    ui.chart.setAttribute("aria-label", `${gradeNames[ui.grade.value]}，从 ${history[0].date} 到 ${last.date}，${recordSummary}；最新 ${last.price.toFixed(decimals)} 元每${unit}${historyGaps.length ? `；其中 ${historyGaps.length} 处历史缺口` : ""}`);
     ui.historyRange.textContent = history.length === 1 ? history[0].date : `${history[0].date} 至 ${last.date}`;
     ui.historyNote.textContent = history.length === 1
       ? "轻点或聚焦节点可查看日期和价格；至少两次调价记录才能形成趋势。"
@@ -351,12 +378,13 @@
   function populateRegions() {
     const selected = ui.region.value;
     ui.region.replaceChildren();
-    Object.entries(data.regions)
+    const regions = displayRegions(data);
+    Object.entries(regions)
       .sort(([leftKey, left], [rightKey, right]) =>
         (leftKey === "guangdong" ? -1 : rightKey === "guangdong" ? 1 :
           left.name.localeCompare(right.name, "zh-CN")))
-      .forEach(([key, region]) => ui.region.add(new Option(region.name, key)));
-    if (data.regions[selected]) ui.region.value = selected;
+      .forEach(([key, region]) => ui.region.add(new Option(region.tonnes ? region.name + "（吨价）" : region.name, key)));
+    if (regions[selected]) ui.region.value = selected;
   }
 
   function selectSupportMethod(method) {
@@ -386,7 +414,7 @@
       const response = await fetch("data/prices.json", { cache: "no-store" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const fresh = await response.json();
-      if (fresh.version !== 2 || !fresh.nationalAdjustment || !fresh.regions || !fresh.regions[ui.region.value]) throw new Error("数据格式不正确");
+      if (fresh.version !== 2 || !fresh.nationalAdjustment || !fresh.regions || !displayRegions(fresh)[ui.region.value]) throw new Error("数据格式不正确");
       if (fresh.checkedAt < data.checkedAt) {
         ui.syncNote.textContent = "站点数据文件较旧，继续显示已加载的快照。";
         return;
@@ -411,7 +439,7 @@
   const savedRegion = readPreference("besfuel-region");
   const savedGrade = readPreference("besfuel-grade");
   const savedConsumption = readPreference("besfuel-consumption");
-  if (savedRegion && data.regions[savedRegion]) ui.region.value = savedRegion;
+  if (savedRegion && displayRegions(data)[savedRegion]) ui.region.value = savedRegion;
   if (savedGrade && gradeNames[savedGrade]) ui.grade.value = savedGrade;
   if (savedConsumption !== null && calc.parseNonNegative(savedConsumption) !== null) ui.consumption.value = savedConsumption;
   ui.region.addEventListener("change", () => { savePreference("besfuel-region", ui.region.value); refresh(); });
