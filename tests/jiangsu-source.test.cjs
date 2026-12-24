@@ -97,3 +97,26 @@ test('江苏公告正文日期或表格执行日期冲突时拒绝覆盖', async
     getText: fixture({ latestArticle: { announcedDay: '2026年9月23日' } }), today: '2026-09-28',
   }), /24时执行日期不一致/);
 });
+
+test('江苏专栏滞后时仅用有重合期且价格一致的官网连续公告补齐', async () => {
+  const run = ({ serial = 19, price = '8.58', origin = host } = {}) => {
+    const previous = { ...notices[0], url: host + '/art/2026/9/24/art_284_1.html', prices: [price, '9.12', '8.26'] };
+    const current = { day: '2026-10-29', number: serial, url: origin + '/art/2026/10/29/art_284_2.html',
+      prices: ['8.86', '9.42', '8.55'] };
+    const pages = fixture();
+    const getText = async url => {
+      if (url === host + '/') return [current, previous].map(n =>
+        '<li><a href="' + n.url + '" title="' + title(n) + '">' + title(n) +
+        '</a><span>' + n.day + '</span></li>').join('');
+      for (const entry of [current, previous]) {
+        if (url === entry.url) return article(entry).replace('价格管理和成本监审处', '价格处');
+      }
+      return pages(url);
+    };
+    return source.collect({ getText, today: '2026-10-30' });
+  };
+  assert.equal((await run()).at(-1).prices['92'], 8.86);
+  await assert.rejects(run({ serial: 20 }), /期号不连续/);
+  await assert.rejects(run({ price: '8.59' }), /价格冲突/);
+  await assert.rejects(run({ origin: 'https://example.org' }), /官网日期地址/);
+});

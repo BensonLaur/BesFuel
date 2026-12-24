@@ -25,12 +25,15 @@ function articleUrl(id, reference) {
     !url.port && !url.search && !url.hash && config.article.test(url.pathname), `${id}: 公告地址不符`);
   return url.href;
 }
-function discover(id, html) {
+function discover(id, html, column = false) {
   const config = configurations[id];
   let entries;
   if (id === "jiangxi") {
-    const blocks = [...html.matchAll(/var\s+col14590\s*=\s*(\[[^\r\n]+\])/g)];
-    assert.equal(blocks.length, 1, "江西公告列表缺失或重复");
+    // Both pages embed JSON. Never evaluate the surrounding JavaScript.
+    const expression = column ? /^\s*articleList:\s*(\[[^\r\n]+\])\s*,?\s*$/gm : /var\s+col14590\s*=\s*(\[[^\r\n]+\])/g;
+    const blocks = [...html.matchAll(expression)];
+    if (!blocks.length) throw Object.assign(new Error("江西公告列表缺失"), { emptyList: true });
+    assert.equal(blocks.length, 1, "江西公告列表重复");
     const rows = JSON.parse(blocks[0][1]);
     assert.ok(Array.isArray(rows) && rows.length <= 100, "江西公告列表格式异常");
     entries = rows.filter(row => /成品油/.test(row.title)).map(row => {
@@ -47,7 +50,8 @@ function discover(id, html) {
         return { url: articleUrl(id, href) };
       });
   }
-  assert.ok(entries.length && entries.length <= 12, `${id}: 官方首页没有完整油价公告列表`);
+  if (!entries.length) throw Object.assign(new Error(id + ": 官方首页没有完整油价公告列表"), { emptyList: true });
+  assert.ok(entries.length <= 12, `${id}: 官方首页没有完整油价公告列表`);
   return [...new Map(entries.map(entry => [entry.url, entry])).values()];
 }
 function parseArticle(id, html, entry) {
@@ -84,7 +88,15 @@ function parseArticle(id, html, entry) {
 }
 async function collectTable(record, reader, today) {
   const id = record.id, config = configurations[id];
-  const entries = discover(id, await reader.getText(`https://${config.host}/`));
+  const home = await reader.getText(`https://${config.host}/`);
+  let entries;
+  try {
+    entries = discover(id, home);
+  } catch (error) {
+    if (id !== "jiangxi" || !error.emptyList) throw error;
+    const column = await reader.getText("https://drc.jiangxi.gov.cn/jxsfzhggwyh/col/col14590/index.html");
+    entries = discover(id, column, true);
+  }
   const notices = [];
   for (const entry of entries) notices.push(parseArticle(id, await reader.getText(entry.url), entry));
   const current = notices.filter(n => n.effectiveDate <= today).sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));

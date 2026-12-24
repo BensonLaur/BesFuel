@@ -28,7 +28,7 @@ function article(date, title, { diesel = '8.50', source = '价管处' } = {}) {
     '我省国VIB车用乙醇汽油和国VI车用柴油最高零售价格和批发价格如下：</p>' +
     '<p>最高零售价格：92号汽油价格上调0.30元/升，由8.62元/升调整为8.92元/升；' +
     '95号汽油价格上调0.32元/升，由9.21元/升调整为9.53元/升。' +
-    `0号柴油价格上调0.29元/升，由8.29元/升调整为${diesel}元/升。</p>` +
+    `0号柴油价格上调0.21元/升，由8.29元/升调整为${diesel}元/升。</p>` +
     '<p>最高批发价格：92号汽油12000元/吨。</p></div>';
 }
 
@@ -83,4 +83,18 @@ test('18 provincial notices import as audited history', () => {
   assert.equal(region.effectiveLabel, '2026-09-24 24:00 起');
   assert.equal(region.grades['92'].history.length, 18);
   assert.equal(region.grades['92'].history[0].date, '2026-01-21');
+});
+
+test('河南冬季口径区分 0 号与 -10 号，公告中的涨跌额必须与新旧价相符', async () => {
+  const date = '2026-10-15';
+  const html = article(date, nextTitle, { source: '成品油调价' })
+    .replace('车用柴油最高零售价格和批发价格', '车用柴油的最高零售价格、最高批发价格')
+    .replace('8.50元/升。', '8.50元/升，-10号柴油价格上调0.25元/升，由8.80元/升调整为9.05元/升。');
+  const run = content => monitor.collect({ getText: reader({
+    [listUrl]: list([{ title: nextTitle, date, url: nextUrl }]), [nextUrl]: content,
+  }) });
+  assert.equal((await run(html)).prices.diesel, 8.50);
+  await assert.rejects(run(html.replace('0号柴油价格', '-20号柴油价格')), /0号柴油最高零售升价缺失/);
+  await assert.rejects(run(html.replace('8.50元', '8.55元')), /涨跌额/);
+  await assert.rejects(run(html.replace('最高批发价格：', '其他：')), /批发价格段/);
 });

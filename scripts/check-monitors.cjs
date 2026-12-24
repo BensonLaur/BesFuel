@@ -1,3 +1,4 @@
+const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { chinaDate, makeReaderFactory, officialUrl, writeSnapshot } = require("./update-regions.cjs");
@@ -6,6 +7,32 @@ const { reportHealth } = require("./source-health.cjs");
 
 const root = path.resolve(__dirname, "..");
 const monitorDirectory = path.join(__dirname, "monitors");
+
+// A government site may replace an image without changing the announcement
+// URL. Compare the original bytes, including the independent diesel table,
+// before extending the verification date of a previously reviewed bulletin.
+async function verifyReviewedImages(monitor, latest, reader) {
+  if (!/^[a-z][a-z0-9-]*$/.test(monitor.id) || !/^\d{4}-\d\d-\d\d$/.test(latest.publishedDate)) return;
+  const filename = monitor.id + "-" + latest.publishedDate.replaceAll("-", "") + ".json";
+  const file = path.join(root, "data", "verified", filename);
+  if (!fs.existsSync(file)) return;
+  const record = JSON.parse(fs.readFileSync(file, "utf8"));
+  const entry = record.notices.find(row => row.url === latest.url && row.publishedDate === latest.publishedDate);
+  if (!entry?.imageSha256) return;
+  const urls = latest.imageUrls || [latest.imageUrl || latest.gasolineImageUrl, latest.dieselImageUrl].filter(Boolean);
+  const images = [[entry.imageUrl, entry.imageSha256]];
+  if (entry.dieselImageUrl) images.push([entry.dieselImageUrl, entry.dieselImageSha256]);
+  if (urls.length !== images.length) throw new Error("已核价公告的附图数量变化");
+  for (const [index, [url, digest]] of images.entries()) {
+    if (url !== urls[index] || !officialUrl(url, monitor.allowedHostnames)) {
+      throw new Error("已核价公告的附图来源或顺序变化");
+    }
+    const { buffer } = await reader.getBuffer(url);
+    if (crypto.createHash("sha256").update(buffer).digest("hex") !== digest) {
+      throw new Error("同一公告的官方价表图片已替换，需重新核价：" + url);
+    }
+  }
+}
 
 function classifyMonitor(monitor, latest, snapshot) {
   if (!officialUrl(latest?.url, monitor.allowedHostnames)) {
@@ -28,7 +55,9 @@ async function checkMonitors({ modules, data, reader = makeReaderFactory(), toda
   const results = [];
   for (const monitor of monitors) {
     try {
-      const latest = await monitor.collect({ ...reader(monitor.allowedHostnames), today });
+      const source = reader(monitor.allowedHostnames);
+      const latest = await monitor.collect({ ...source, today });
+      await verifyReviewedImages(monitor, latest, source);
       results.push(classifyMonitor(monitor, latest, snapshot));
     } catch (error) {
       results.push(failureResult(monitor.id, error));
@@ -69,4 +98,4 @@ if (require.main === module) {
   }).catch(error => { console.error(error); process.exitCode = 1; });
 }
 
-module.exports = { checkMonitors, refreshMonitorDates, classifyMonitor };
+module.exports = { verifyReviewedImages, checkMonitors, refreshMonitorDates, classifyMonitor };

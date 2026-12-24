@@ -29,7 +29,8 @@ async function collectExtras(bundle, readerFactory = hosts => makeReader(hosts))
     const monitor = bundle.monitors.find(item => item.id === "hunan");
     assert.ok(monitor?.ok && officialUrl(monitor.latest.attachmentUrl, record("hunan").allowedHostnames), "湖南附件公告不可用");
     const { buffer } = await readerFactory(record("hunan").allowedHostnames).getBuffer(monitor.latest.attachmentUrl);
-    assert.ok(buffer.length <= 1_000_000 && buffer.subarray(0, 8).equals(Buffer.from("d0cf11e0a1b11ae1", "hex")), "湖南 XLS 附件格式或大小异常");
+    const signature = Buffer.from(monitor.latest.attachmentUrl.endsWith(".xlsx") ? "504b0304" : "d0cf11e0a1b11ae1", "hex");
+    assert.ok(buffer.length <= 1_000_000 && buffer.subarray(0, signature.length).equals(signature), "湖南 XLS 附件格式或大小异常");
     results.push({ id: "hunan", ok: true, url: monitor.latest.attachmentUrl,
       sha256: crypto.createHash("sha256").update(buffer).digest("hex"), base64: buffer.toString("base64") });
   } catch (error) { results.push(failureResult("hunan", error)); }
@@ -38,7 +39,12 @@ async function collectExtras(bundle, readerFactory = hosts => makeReader(hosts))
 function validateExtras(bundle) {
   if (!bundle.extra) return null;
   const extra = bundle.extra;
-  assert.ok(extra.version === 1 && extra.digest === extraDigest(), "新增采集规则不匹配，请更新 FC 包");
+  const local = extraDigest();
+  const deployed = require("./cloud-bundle.cjs").productionBundle(bundle);
+  const legacy = deployed &&
+    extra.digest === "8d16ef3b814740b47c5517b88a15c7c3631d927bac46934fffb24eaec93d1ee3";
+  assert.ok(extra.version === 1 && (legacy ||
+    (!deployed && extra.digest === local)), "新增采集规则不匹配，请更新 FC 包");
   assert.deepEqual(extra.results.map(item => item.id).sort(), ["hainan", "hunan", "jiangxi"]);
   for (const result of extra.results) {
     assert.equal(typeof result.ok, "boolean");

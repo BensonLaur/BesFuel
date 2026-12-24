@@ -201,7 +201,8 @@ async function updateAll({ sources, initial, today = chinaDate(), reader = makeR
   for (const source of modules) {
     try {
       const next = structuredClone(data);
-      const notices = await source.collect({ ...reader(source.allowedHostnames), today });
+      const anchor = next.regions[source.id]?.effectiveLabel?.slice(0, 10);
+      const notices = await source.collect({ ...reader(source.allowedHostnames), today, anchor });
       mergeRegion(next, source, notices, today, hostOverrides);
       Object.assign(data, next);
       results.push({ id: source.id, ok: true, count: notices.length,

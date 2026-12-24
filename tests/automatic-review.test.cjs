@@ -159,3 +159,26 @@ test("new unresolved evidence alerts once and retry delivery does not repeat wri
   } });
   assert.deepEqual(calls, ["GET"]);
 });
+
+test("江西首页已无调价通知时从专栏获取，列表冲突不能触发备用路径", async () => {
+  const { collectTable } = require("../scripts/automatic-tables.cjs");
+  const source = record("jiangxi");
+  const row = { title: "江西省发展改革委关于成品油价格调整的通告", pubDate: "2026-09-24 16:00",
+    urls: JSON.stringify({ pc: new URL(source.notices.at(-1).url).pathname }) };
+  let requests = 0;
+  let homepage = "var col14590 = []";
+  const reader = { async getText(url) {
+    if (url === "https://drc.jiangxi.gov.cn/") return homepage;
+    if (url.endsWith("col14590/index.html")) {
+      requests++;
+      return "articleList: " + JSON.stringify([row]) + ",";
+    }
+    assert.equal(url, source.notices.at(-1).url);
+    return fixture("jiangxi");
+  } };
+  const rows = await collectTable(source, reader, "2026-09-25");
+  assert.deepEqual(rows[0].prices, source.notices.at(-1).prices);
+  homepage = "var col14590 = " + JSON.stringify([{ ...row, title: "成品油价格冲突" }]);
+  await assert.rejects(collectTable(source, reader, "2026-09-25"), /未知/);
+  assert.equal(requests, 1);
+});

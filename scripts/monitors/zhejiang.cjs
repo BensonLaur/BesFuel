@@ -46,7 +46,7 @@ function officialUrl(reference, listedDate) {
   return url.href;
 }
 
-function latestEntry(payload, today) {
+function listEntries(payload) {
   let response;
   try { response = JSON.parse(payload); } catch (_) {
     throw new Error('浙江油价公告：官网列表接口不是 JSON');
@@ -69,6 +69,11 @@ function latestEntry(payload, today) {
     oil.push({ title, publishedDate: listedDate, effectiveDate: nextDate(listedDate),
       url: officialUrl(item[2], listedDate) });
   }
+  return oil;
+}
+
+function latestEntry(payload, today) {
+  const oil = listEntries(payload);
   const latest = oil.find(entry => entry.effectiveDate <= today);
   if (!latest) throw new Error('浙江油价公告：列表中没有已生效的油价公告');
   const ageDays = (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${latest.publishedDate}T00:00:00Z`)) / 86400000;
@@ -82,7 +87,7 @@ function inspectArticle(html, entry) {
   const title = /<meta name="ArticleTitle" content="([^"]+)"/.exec(html)?.[1];
   const pubDate = /<meta name="PubDate" content="(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}"/.exec(html)?.[1];
   const column = /<meta name="ColumnName" content="([^"]+)"/.exec(html)?.[1];
-  const source = /<meta name="ContentSource" content="([^"]+)"/.exec(html)?.[1];
+  const source = /<meta name="ContentSource" content="([^"]+)"/.exec(html)?.[1]?.trim();
   const expectedColumn = entry.url.includes('/col/col1599544/') ? '通知公告' :
     entry.url.includes('/col/col1229629046/') ? '重要公告' : '成品油价格';
   if (title !== entry.title || pubDate !== entry.publishedDate ||
@@ -94,9 +99,9 @@ function inspectArticle(html, entry) {
   const text = compact(html);
   if (entry.title.endsWith('不作调整')) {
     // 不调整公告没有新的 24 时价表，须单独核对正文结论与落款日期。
-    if (!text.includes('本次汽、柴油价格不作调整') ||
+    if (!/本次(?:浙江省)?汽、柴油价格不作调整/.test(text) ||
         !text.includes(`浙江省发展和改革委员会${year}年${Number(month)}月${Number(day)}日`) ||
-        /(?:本次|此次)汽、柴油价格(?:上调|下调|调整为)/.test(text)) {
+        /(?:本次|此次)(?:浙江省)?汽、柴油价格(?:上调|下调|调整为)/.test(text)) {
       throw new Error(`浙江油价公告：不调整结论或落款日期不符：${entry.url}`);
     }
     return { ...entry, kind: 'unchanged', requiresManualLiterReview: true };
@@ -141,6 +146,10 @@ module.exports = {
   name: '浙江',
   sourceName: '浙江省发展和改革委员会',
   allowedHostnames: [HOSTNAME],
+  async history({ getText, after, today }) {
+    const entries = listEntries(await getText(LIST_URL));
+    return require('../notice-format.cjs').readHistory(entries, getText, after, today, inspectArticle);
+  },
   async collect({ getText, today } = {}) {
     if (typeof getText !== 'function') throw new TypeError('浙江油价公告：getText 必须为函数');
     const day = validDate(today instanceof Date ? today.toISOString().slice(0, 10) : today ?? currentChinaDate(), '今天');

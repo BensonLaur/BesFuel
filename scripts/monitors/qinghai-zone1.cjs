@@ -7,7 +7,7 @@ const HOSTNAME = 'fgw.qinghai.gov.cn';
 const LIST_URL = `http://${HOSTNAME}/xwzx/tzgg/`;
 const ARTICLE_PATH = /^\/xwzx\/tzgg\/(\d{6})\/t(\d{8})_\d+\.html$/;
 const IMAGE_PATH = /^\/xwzx\/tzgg\/(\d{6})\/W0(\d{8})\d+\.(?:jpe?g|png)$/i;
-const TITLE_PATTERN = /^我省(?:按照价格形成机制)?(?:调整|上调|下调)省内成品油最高零售价格$/;
+const { qinghaiTitle } = require('../notice-format.cjs');
 
 function validDate(value, label) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value) ||
@@ -46,7 +46,7 @@ function latestEntry(html, today) {
   for (const item of html.matchAll(itemPattern)) {
     const title = item[2].replace(/\s+/g, '');
     if (!title.includes('成品油最高零售价格')) continue;
-    if (!TITLE_PATTERN.test(title)) throw new Error(`青海第一价区：未知油价公告标题：${title}`);
+    if (!qinghaiTitle.test(title)) throw new Error(`青海第一价区：未知油价公告标题：${title}`);
     const publishedDate = validDate(item[3], '列表日期');
     const url = officialUrl(item[1], LIST_URL, ARTICLE_PATH, '公告');
     // 官网可能次日重新上传，文件日期不能充当公告发布日期。

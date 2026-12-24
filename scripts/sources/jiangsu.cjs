@@ -1,6 +1,7 @@
 'use strict';
 
 const HOST = 'fzggw.jiangsu.gov.cn';
+const { heading } = require('../notice-format.cjs');
 const LIST_URL = `https://${HOST}/col/col91435/index.html`;
 const TITLE = /^江苏省成品油价格调整公告（(\d{4})年第(\d+)号）$/;
 const TABLE_TITLE = '江苏省汽、柴油最高零售批发价格表';
@@ -31,8 +32,8 @@ function nextDay(value) {
 
 function officialUrl(reference, publishedDate) {
   const url = new URL(reference, LIST_URL);
-  const match = url.pathname.match(/^\/art\/(\d{4})\/(\d{1,2})\/(\d{1,2})\/art_91435_\d+\.html$/);
-  if (url.protocol !== 'https:' || url.hostname !== HOST || url.username || url.password ||
+  const match = url.pathname.match(/^\/art\/(\d{4})\/(\d{1,2})\/(\d{1,2})\/art_(?:91435|284)_\d+\.html$/);
+  if (url.protocol !== 'https:' || url.hostname !== HOST || url.username || url.password || url.port ||
       url.search || url.hash || !match ||
       `${match[1]}-${match[2].padStart(2, '0')}-${match[3].padStart(2, '0')}` !== publishedDate) {
     throw new Error(`江苏油价：公告不是预期的官网日期地址：${url.href}`);
@@ -76,6 +77,52 @@ function listEntries(html) {
   return entries;
 }
 
+// The archive can lag the commission's homepage. Use only a continuous
+// sequence of numbered official announcements and verify the overlapping
+// price table before extending it. Never replace an existing day's prices.
+function homepageEntries(html) {
+  const entries = new Map();
+  for (const [, row] of html.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)) {
+    const link = row.match(/<a\b([^>]*)>([^<]+)<\/a>\s*<span>(\d{4}-\d\d-\d\d)<\/span>/i);
+    if (!link || !link[2].includes('江苏省成品油价格调整公告')) continue;
+    const title = compact(link[2]);
+    const serial = title.match(TITLE);
+    const publishedDate = validDate(link[3], '主页日期');
+    const label = link[1].match(/\btitle="([^"]+)"/)?.[1];
+    if (!serial || serial[1] !== publishedDate.slice(0, 4) || !label || compact(label) !== title) {
+      throw new Error('江苏油价：主页公告标题或年份冲突');
+    }
+    const url = officialUrl(link[1].match(/\bhref="([^"]+)"/)?.[1], publishedDate);
+    if (entries.has(publishedDate) && entries.get(publishedDate).url !== url) {
+      throw new Error('江苏油价：主页同日公告不唯一');
+    }
+    entries.set(publishedDate, { title, publishedDate, serial: Number(serial[2]), url });
+  }
+  return [...entries.values()].sort((a, b) => a.publishedDate.localeCompare(b.publishedDate));
+}
+
+async function extendFromHomepage(notices, entries, getText, today) {
+  const last = notices.at(-1);
+  const recent = homepageEntries(await getText('https://' + HOST + '/'));
+  const pending = recent.filter(row => row.publishedDate > last.publishedDate && nextDay(row.publishedDate) <= today);
+  if (!pending.length) return;
+  const anchor = recent.find(row => row.publishedDate === last.publishedDate);
+  if (!anchor || anchor.title !== entries.find(row => row.publishedDate === last.publishedDate)?.title) {
+    throw new Error('江苏油价：主页公告与价格专栏没有共同期次');
+  }
+  const overlap = parseArticle(await getText(anchor.url), anchor);
+  if (Object.keys(last.prices).some(grade => last.prices[grade] !== overlap.prices[grade])) {
+    throw new Error('江苏油价：主页与专栏价格冲突');
+  }
+  let prior = anchor;
+  for (const entry of pending) {
+    const sameYear = entry.publishedDate.slice(0, 4) === prior.publishedDate.slice(0, 4);
+    if (entry.serial !== (sameYear ? prior.serial + 1 : 1)) throw new Error('江苏油价：主页公告期号不连续');
+    notices.push(parseArticle(await getText(entry.url), entry));
+    prior = entry;
+  }
+}
+
 function priceTable(html, url) {
   const tables = [...html.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/gi)];
   if (tables.length !== 1 || !compact(html.slice(0, tables[0].index)).includes(TABLE_TITLE) ||
@@ -114,8 +161,8 @@ function parseArticle(html, entry) {
   const title = html.match(/<meta\s+name="ArticleTitle"\s+content="([^"]+)"/i);
   const published = html.match(/<meta\s+name="PubDate"\s+content="(\d{4}-\d{2}-\d{2})\s+\d{2}:\d{2}"/i);
   const source = html.match(/<meta\s+name="ContentSource"\s+content="([^"]+)"/i);
-  if (!title || compact(title[1]) !== entry.title || !source ||
-      compact(source[1]) !== '价格管理和成本监审处') {
+  if (!title || heading(compact(title[1])) !== heading(entry.title) || !source ||
+      !['价格管理和成本监审处', '价格处'].includes(compact(source[1]))) {
     throw new Error(`江苏油价：公告标题或发布单位与列表不符：${entry.url}`);
   }
   if (!published || validDate(published[1], '正文发布日期') !== entry.publishedDate) {
@@ -161,6 +208,9 @@ module.exports = {
       if (notice.effectiveDate <= todayDate) notices.push(notice);
     }
     if (!notices.length) throw new Error('江苏油价：近一年未找到已生效的官方公告');
+    if (Date.parse(todayDate) - Date.parse(entries[0].publishedDate) > 10 * 86400000) {
+      await extendFromHomepage(notices, entries, getText, todayDate);
+    }
     return notices;
   },
 };

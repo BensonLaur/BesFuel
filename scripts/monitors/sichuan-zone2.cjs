@@ -1,5 +1,6 @@
 'use strict';
 
+const { sichuanTitle } = require('../notice-format.cjs');
 const LIST_URL = 'https://fgw.sc.gov.cn/sfgw/tzgg/list.shtml';
 const HOSTNAME = 'fgw.sc.gov.cn';
 
@@ -31,7 +32,8 @@ function newestEntry(html) {
     const date = item[1].match(/<span\s+class="list-time f-20 fr">\s*(\d{4}-\d{2}-\d{2})\s*<\/span>/i);
     if (!anchor || !date) throw new Error('四川二价区公告：油价列表条目结构变化');
     const title = anchor[2].trim();
-    if (!/^关于(?:调整|降低)成品油价格的通知[（(]川发改价格〔\d{4}〕\d+号[）)]$/.test(title)) {
+    const matched = sichuanTitle(title);
+    if (!matched || matched[2] !== date[1].slice(0, 4)) {
       throw new Error(`四川二价区公告：未知油价公告标题：${title}`);
     }
     const publishedDate = validDate(date[1], '列表发布日期');
@@ -91,7 +93,17 @@ module.exports = {
   allowedHostnames: [HOSTNAME],
   async collect({ getText }) {
     if (typeof getText !== 'function') throw new TypeError('四川二价区公告：getText 必须为函数');
-    const entry = newestEntry(await getText(LIST_URL));
+    const html = await getText(LIST_URL);
+    let entry;
+    try {
+      entry = newestEntry(html);
+    } catch (error) {
+      if (!error.message.includes('列表中未找到成品油价格公告')) throw error;
+      // The short list can age out before a new round. Use the same paged
+      // source and validated attachments as zones one and three.
+      const province = require('../sources/sichuan-zone1.cjs');
+      return province.latestDocument(getText);
+    }
     return parseArticle(await getText(entry.url), entry);
   },
 };

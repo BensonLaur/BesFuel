@@ -1,5 +1,6 @@
 'use strict';
 
+const { readHistory } = require('../notice-format.cjs');
 const HOSTNAME = 'www.klmy.gov.cn';
 const LIST_URL = `https://${HOSTNAME}/search/db9694580ad74929979e1981b8c534f9?page=1&_pageSize=100&_isAgg=true&_isJson=true&_template=index&_rangeTimeGte=&_channelName=`;
 const TITLE = /^(20\d{2})年(\d{1,2})月(\d{1,2})日24时起我市成品油价格按机制(?:上调|下调)$/;
@@ -81,7 +82,7 @@ function parseArticle(html, entry) {
   const displayedDate = `${Number(entry.date.slice(0, 4))}年${Number(entry.date.slice(5, 7))}月${Number(entry.date.slice(8, 10))}日24时起`;
   if (!text.includes(`自${displayedDate}`) ||
       !/克拉玛依市(?:发展和改革委员会|发展改革委)/.test(text) ||
-      !text.includes('克拉玛依市各加油站成品油最高零售价格表') || !text.includes('元/升') ||
+      !/克拉玛依市各加油站成品油最高零售价格表?元\/升/.test(text) || !text.includes('元/升') ||
       !/克拉玛依区、?白碱滩区、?乌尔禾区独山子区/.test(text)) {
     throw new Error('独山子油价公告：生效时间、单位、署名或双价区表不符');
   }
@@ -125,6 +126,9 @@ module.exports = {
   allowedHostnames: [HOSTNAME],
   listEntries,
   parseArticle,
+  async history({ getText, after, today }) {
+    return readHistory(listEntries(await getText(LIST_URL)), getText, after, today, parseArticle);
+  },
   async collect({ getText, today } = {}) {
     if (typeof getText !== 'function') throw new TypeError('独山子油价公告：需要官方 HTML 读取器');
     const currentDay = today || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());

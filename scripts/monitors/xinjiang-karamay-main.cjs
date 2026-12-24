@@ -1,5 +1,6 @@
 'use strict';
 
+const { readHistory } = require('../notice-format.cjs');
 const HOSTNAME = 'www.klmy.gov.cn';
 const LIST_URL = `https://${HOSTNAME}/search/db9694580ad74929979e1981b8c534f9?page=1&_pageSize=30&_isAgg=true&_isJson=true&_template=index&_rangeTimeGte=&_channelName=`;
 const TITLE = /^(20\d{2})年(\d{1,2})月(\d{1,2})日24时起我市成品油价格按机制(上调|下调)$/;
@@ -33,7 +34,7 @@ function officialUrl(reference, date) {
   return url.href;
 }
 
-function latestEntry(body, today) {
+function listEntries(body) {
   let payload;
   try { payload = JSON.parse(body); } catch (_) {
     throw new Error('克拉玛依油价公告：官网列表不是 JSON');
@@ -59,6 +60,11 @@ function latestEntry(body, today) {
   if (entries.length > 1 && entries[0].date === entries[1].date) {
     throw new Error(`克拉玛依油价公告：同日公告不唯一：${entries[0].date}`);
   }
+  return entries;
+}
+
+function latestEntry(body, today) {
+  const entries = listEntries(body);
   const latest = entries.find(entry => nextDate(entry.date) <= today);
   if (!latest) throw new Error('克拉玛依油价公告：未找到已生效的官网公告');
   return latest;
@@ -77,7 +83,7 @@ function cellText(html) {
 
 function parsePrices(content) {
   const text = cellText(content);
-  if (!text.includes('克拉玛依市各加油站成品油最高零售价格表') ||
+  if (!/克拉玛依市各加油站成品油最高零售价格表?元\/升/.test(text) ||
       !text.includes('元/升') || !text.includes('克拉玛依区、白碱滩区乌尔禾区') ||
       !text.includes('独山子区')) {
     throw new Error('克拉玛依油价公告：升价表、单位或适用区缺失');
@@ -140,6 +146,9 @@ module.exports = {
   name: '新疆·克拉玛依（克拉玛依、白碱滩、乌尔禾）',
   sourceName: '克拉玛依市发展和改革委员会',
   allowedHostnames: [HOSTNAME],
+  async history({ getText, after, today }) {
+    return readHistory(listEntries(await getText(LIST_URL)), getText, after, today, parseArticle);
+  },
   async collect({ getText, today } = {}) {
     if (typeof getText !== 'function') throw new TypeError('克拉玛依油价公告：需要官方 HTML 读取器');
     const day = today || currentChinaDate();

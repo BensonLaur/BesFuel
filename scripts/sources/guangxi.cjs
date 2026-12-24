@@ -35,7 +35,7 @@ function officialUrl(reference, base) {
   // The Guangxi commission publishes HTTP canonical URLs; HTTPS currently fails TLS negotiation.
   if (url.protocol !== 'http:' || url.hostname !== HOSTNAME || url.port ||
       url.username || url.password || url.search || url.hash ||
-      !/^\/xwzx\/xwfb\/t\d+\.shtml$/.test(url.pathname)) {
+      !/^\/xwzx\/xwfb\/(?:cpyjg\/)?t\d+\.shtml$/.test(url.pathname)) {
     throw new Error(`广西油价：公告不是预期的官网地址：${url.href}`);
   }
   return url.href;
@@ -141,18 +141,24 @@ module.exports = {
   sourceName: '广西壮族自治区发展和改革委员会',
   priceScope: '广西市场成品油最高零售价格（元/升）',
   allowedHostnames: [HOSTNAME],
-  async collect({ getText, today }) {
+  async collect({ getText, today, anchor }) {
     if (typeof getText !== 'function') throw new TypeError('广西油价：getText 必须为函数');
     const todayDate = validDate(today instanceof Date ? today.toISOString().slice(0, 10) : today, '今天');
     const cutoffDate = new Date(`${todayDate}T00:00:00Z`);
     cutoffDate.setUTCDate(cutoffDate.getUTCDate() - LOOKBACK_DAYS);
-    const cutoff = cutoffDate.toISOString().slice(0, 10);
+    // Re-read the last accepted row as the overlap. Older migrated archives
+    // can contain inconsistent execution dates even when recent rows are valid.
+    const cutoff = anchor ? validDate(anchor, '衔接日期') : cutoffDate.toISOString().slice(0, 10);
     const notices = [];
+    // The portal moved older notices into a separate fuel-price column.
+    const index = await getText(BASE_URL);
+    const base = /href=["']\.\/cpyjg\/["'][^>]*>\s*成品油价格\s*<\/a>/i.test(index)
+      ? BASE_URL + 'cpyjg/' : BASE_URL;
     let pageCount = null;
     let lastDate = null;
     for (let page = 0; page < (pageCount ?? 1); page += 1) {
-      const pageUrl = page === 0 ? BASE_URL : `${BASE_URL}index_${page}.shtml`;
-      const listing = listEntries(await getText(pageUrl), pageUrl, page);
+      const pageUrl = page === 0 ? base : `${base}index_${page}.shtml`;
+      const listing = listEntries(pageUrl === BASE_URL ? index : await getText(pageUrl), pageUrl, page);
       if (pageCount === null) pageCount = listing.pageCount;
       else if (pageCount !== listing.pageCount) throw new Error('广西油价：采集期间分页数量变化');
       for (const entry of listing.entries) {
@@ -162,6 +168,10 @@ module.exports = {
         lastDate = entry.publishedDate;
         if (entry.publishedDate < cutoff || entry.publishedDate > todayDate ||
             !entry.title.includes('广西成品油价格')) continue;
+        // A link to a national no-change bulletin cannot supply local prices.
+        if (/^\d{4}年\d{1,2}月\d{1,2}日24时起广西成品油价格不作调整$/.test(entry.title) &&
+            /^https:\/\/www\.ndrc\.gov\.cn\/xwdt\/xwfb\/\d{6}\/t\d{8}_\d+(?:_ext)?\.html$/.test(entry.reference) &&
+            entry.reference.includes('/t' + entry.publishedDate.replaceAll('-', '') + '_')) continue;
         const titleDate = entry.title.match(/^(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日24时起广西成品油价格(?:调整|下调|按机制调整)$/);
         if (!titleDate || validDate(`${titleDate[1] || entry.publishedDate.slice(0, 4)}-${titleDate[2].padStart(2, '0')}-${titleDate[3].padStart(2, '0')}`, '标题日期') !== entry.publishedDate) {
           throw new Error(`广西油价：未知公告标题或日期冲突：${entry.title}`);
@@ -174,6 +184,7 @@ module.exports = {
     }
     if (!notices.length) throw new Error('广西油价：未找到已生效的官方公告');
     notices.sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
+    if (anchor && notices[0].publishedDate !== anchor) throw new Error('广西油价：列表未衔接已有价表');
     for (let index = 1; index < notices.length; index += 1) {
       const older = notices[index - 1];
       const newer = notices[index];

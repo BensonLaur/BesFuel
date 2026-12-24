@@ -62,6 +62,20 @@ function validateSnapshot(data, hostOverrides = {}) {
       assert.ok(match && match[1] === stamp.slice(0, 6) && match[2] === stamp, "national notice URL");
     }
   }
+  if (national.unchangedNotices !== undefined) {
+    assert.ok(Array.isArray(national.unchangedNotices) && national.unchangedNotices.length <= 12, "national no-change history");
+    let last = "";
+    for (const notice of national.unchangedNotices) {
+      assert.ok(notice.kind === "unchanged" && validDate(notice.date) && notice.date <= data.checkedAt &&
+        notice.date > last && (notice.date !== national.nextAdjustment?.notice?.date ||
+          (national.nextAdjustment.notice.kind === "unchanged" && notice.url === national.nextAdjustment.notice.url)),
+      "national no-change chronology");
+      const stamp = notice.date.replaceAll("-", "");
+      const match = /^https:\/\/www\.ndrc\.gov\.cn\/xwdt\/xwfb\/(\d{6})\/t(\d{8})_\d+\.html$/.exec(notice.url);
+      assert.ok(match && match[1] === stamp.slice(0, 6) && match[2] === stamp, "national no-change source");
+      last = notice.date;
+    }
+  }
   if (national.forecast?.description) {
     const forecast = national.forecast;
     assert.ok(forecast.sourceName && validDate(forecast.updatedAt) &&

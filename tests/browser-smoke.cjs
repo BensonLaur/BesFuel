@@ -409,6 +409,14 @@ async function main() {
   assert.equal(await evaluate("document.getElementById('latest-notice').hidden"), true);
   await evaluate("if (window.savedLatestNotice) window.BESFUEL_DATA.regions.guangdong.latestNotice = window.savedLatestNotice");
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 1500, deviceScaleFactor: 1, mobile: true });
+  // A recent fetch of an old price list does not confirm a new national round.
+  const awaiting = structuredClone(noticeSnapshot);
+  awaiting.nationalAdjustment.nextAdjustment.notice = { kind: "adjusted", date: "2026-10-21" };
+  awaiting.regions.guangdong.checkedAt = "2026-10-22";
+  await installScenario(awaiting, "2026-10-22");
+  assert.equal(await evaluate("document.getElementById('price-kind').textContent"), "历史参考油价");
+  assert.equal(await evaluate("document.getElementById('freshness').textContent"), "本轮调价待核对");
+  assert.match(await evaluate("document.getElementById('price-mode').textContent"), /历史参考价/);
   // A newer price can cross a month or year; older unchanged notices must
   // disappear while a subsequent unchanged decision adds exactly one node.
   for (const [effective, noticeDay] of [['2026-10-30', '2026-11-12'], ['2026-11-13', '2026-11-26'], ['2027-01-01', '2027-01-14']]) {

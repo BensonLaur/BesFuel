@@ -10,7 +10,7 @@ const LIST_URLS = [
   'https://fgw.sc.gov.cn/sfgw/tzgg/olist_4.shtml',
 ];
 const ARTICLE_PATH = /^\/sfgw\/tzgg\/(\d{4})\/(\d{1,2})\/(\d{1,2})\/([a-f0-9]{32})\.shtml$/;
-const TITLE = /^关于(?:调整|降低|提高)成品油价格的通知[（(]川发改价格〔(\d{4})〕\d+号[）)]$/;
+const { sichuanTitle } = require('../notice-format.cjs');
 const ATTACHMENT_NAME = '四川省汽、柴油最高批发零售价格表';
 const GRADES = { '92': /^92[﹟#＃]汽油/, '95': /^95[﹟#＃]汽油/, diesel: /^0[﹟#＃]车用柴油/ };
 
@@ -54,10 +54,10 @@ function listing(html) {
   for (const item of html.matchAll(/<li>\s*<span>(\d{4}-\d{2}-\d{2})<\/span>\s*<a\s+href="([^"]+)"[^>]*>([^<]+)<\/a>\s*<\/li>/gi)) {
     const title = item[3].trim();
     if (!title.includes('成品油价格')) continue;
-    const match = title.match(TITLE);
+    const match = sichuanTitle(title);
     if (!match) throw new Error(`四川第一价区：未知油价公告标题：${title}`);
     const day = validDate(item[1], '列表日期');
-    if (match[1] !== day.slice(0, 4)) throw new Error(`四川第一价区：标题年份与列表不符：${title}`);
+    if (match[2] !== day.slice(0, 4)) throw new Error(`四川第一价区：标题年份与列表不符：${title}`);
     const url = officialUrl(item[2], LIST_URLS[0], ARTICLE_PATH, '公告');
     const path = new URL(url).pathname.match(ARTICLE_PATH);
     if (`${path[1]}-${path[2].padStart(2, '0')}-${path[3].padStart(2, '0')}` !== day) {
@@ -70,7 +70,7 @@ function listing(html) {
 
 function article(html, entry) {
   const title = html.match(/<meta\s+name="ArticleTitle"\s+content="([^"]+)"/i)?.[1];
-  if (title !== entry.title) throw new Error(`四川第一价区：正文标题与列表不符：${entry.url}`);
+  if (!title || !sichuanTitle(title) || sichuanTitle(title).slice(1).join('/') !== sichuanTitle(entry.title).slice(1).join('/')) throw new Error(`四川第一价区：正文标题与列表不符：${entry.url}`);
   const pagePublishedDate = html.match(/<meta\s+name="PubDate"\s+content="(\d{4}-\d{2}-\d{2})\s+\d{2}:\d{2}:\d{2}"/i)?.[1];
   if (!pagePublishedDate || validDate(pagePublishedDate, '网页发布日期') < entry.publishedDate ||
       Date.parse(`${pagePublishedDate}T00:00:00Z`) - Date.parse(`${entry.publishedDate}T00:00:00Z`) > 7 * 86_400_000) {
@@ -191,6 +191,29 @@ function parseDocx(buffer, day) {
   return prices;
 }
 
+function discover(pages) {
+  const byDate = new Map();
+  for (const html of pages) {
+    for (const entry of listing(html)) {
+      const prior = byDate.get(entry.publishedDate);
+      if (prior && prior.url !== entry.url) {
+        throw new Error(`四川第一价区：同日公告不唯一：${entry.publishedDate}`);
+      }
+      byDate.set(entry.publishedDate, entry);
+    }
+  }
+  return [...byDate.values()].sort((a, b) => a.publishedDate.localeCompare(b.publishedDate));
+}
+
+async function latestDocument(getText) {
+  const entries = discover(await Promise.all(LIST_URLS.map(url => getText(url))));
+  const entry = entries.at(-1);
+  if (!entry) throw new Error('四川省官网分页没有调价公告');
+  const notice = article(await getText(entry.url), entry);
+  return { url: entry.url, publishedDate: entry.publishedDate,
+    attachmentUrl: notice.attachmentUrl, requiresManualPriceReview: true };
+}
+
 module.exports = {
   id: 'sichuan-zone1',
   name: '四川第一价区',
@@ -202,19 +225,8 @@ module.exports = {
       throw new TypeError('四川第一价区：需要官方 HTML 与 DOCX 读取器');
     }
     const asOf = validDate(today, '核对日期');
-    const pages = await Promise.all(LIST_URLS.map((url) => getText(url)));
-    const byDate = new Map();
-    for (const html of pages) {
-      for (const entry of listing(html)) {
-        const prior = byDate.get(entry.publishedDate);
-        if (prior && prior.url !== entry.url) {
-          throw new Error(`四川第一价区：同日公告不唯一：${entry.publishedDate}`);
-        }
-        byDate.set(entry.publishedDate, entry);
-      }
-    }
-    const recent = [...byDate.values()].filter((entry) => nextDate(entry.publishedDate) <= asOf)
-      .sort((a, b) => a.publishedDate.localeCompare(b.publishedDate)).slice(-12);
+    const pages = await Promise.all(LIST_URLS.map(url => getText(url)));
+    const recent = discover(pages).filter(entry => nextDate(entry.publishedDate) <= asOf).slice(-12);
     if (!recent.length) throw new Error('四川第一价区：官网列表没有已生效调价公告');
     const notices = [];
     for (const entry of recent) {
@@ -233,5 +245,6 @@ module.exports = {
     }
     return notices;
   },
+  latestDocument,
   parseDocx,
 };

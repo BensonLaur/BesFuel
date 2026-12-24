@@ -69,7 +69,11 @@
     const checkedAt = selectedRegion().checkedAt || data.checkedAt;
     const age = daysBetween(checkedAt, chinaDate());
     if (!isCalendarDate(checkedAt) || age < 0) return { checkedAt: null, stale: true };
-    return { checkedAt, stale: age > 3 };
+    const decision = data.nationalAdjustment?.nextAdjustment?.notice;
+    const lastPrice = selectedRegion().grades["92"]?.history?.at(-1)?.date;
+    const pending = decision?.kind === "adjusted" && decision.date < chinaDate() &&
+      (!lastPrice || lastPrice <= decision.date);
+    return { checkedAt, stale: age > 3 || pending, pending };
   }
 
   function showPrice() {
@@ -88,7 +92,7 @@
     ui.source.textContent = region.source.name + " ↗";
     ui.conversionSource.hidden = !region.conversionSource;
     if (region.conversionSource) ui.conversionSource.href = region.conversionSource.url;
-    const { checkedAt, stale } = regionalPriceCheck();
+    const { checkedAt, stale, pending } = regionalPriceCheck();
     const checkNote = checkedAt ? `上次核对日期为 ${checkedAt}` : "核对日期待确认";
     ui.sourceNote.textContent = `价格来源为${region.source.name}，${checkNote}。${region.priceScope}`;
     const notice = region.latestNotice;
@@ -116,7 +120,7 @@
     } else if (!checkedAt) {
       ui.freshness.textContent = "请核对价格";
     } else {
-      ui.freshness.textContent = stale ? `上次核对 ${checkedAt}` : `${checkedAt} 已核对`;
+      ui.freshness.textContent = pending ? "本轮调价待核对" : stale ? `上次核对 ${checkedAt}` : `${checkedAt} 已核对`;
     }
   }
 

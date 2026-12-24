@@ -110,7 +110,8 @@ async function updateNational(data, { today = chinaToday(), readOfficial, readMa
     next = previous;
   }
   const priorForecast = old.forecast?.windowDate === next.date ? old.forecast : {};
-  const checked = await checkForecast(next.date, today, { readText: readMarket });
+  const checked = await checkForecast(next.date, today, { readText: readMarket,
+    previousWindow: next.notice.date, grace: workdayNumber(next.notice.date, today) <= 1 && !priorForecast.description });
   const candidate = checked.forecast;
   let forecast = priorForecast;
   if (candidate) {
@@ -130,7 +131,14 @@ async function updateNational(data, { today = chinaToday(), readOfficial, readMa
       forecast = candidate;
     }
   }
+  // Keep audited no-change rounds for recovery. A date without an official
+  // decision is never evidence that the previous price was unchanged.
+  const unchanged = new Map((old.unchangedNotices || []).map(item => [item.date, item]));
+  for (const notice of [old.nextAdjustment?.notice, next.notice]) {
+    if (notice?.kind === "unchanged") unchanged.set(notice.date, notice);
+  }
   data.nationalAdjustment = { nextAdjustment: next, forecast };
+  if (unchanged.size) data.nationalAdjustment.unchangedNotices = [...unchanged.values()].slice(-12);
   // The top-level snapshot bounds all dates, but regional check dates never change here.
   if (next.notice.date > data.checkedAt) data.checkedAt = next.notice.date;
   if (forecast.updatedAt > data.checkedAt) data.checkedAt = forecast.updatedAt;

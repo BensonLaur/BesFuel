@@ -1,0 +1,69 @@
+{
+  "id": "guizhou-zone1",
+  "name": "贵州第一价区",
+  "sourceName": "贵州省发展和改革委员会",
+  "priceScope": "贵州省一价区：贵阳市云岩、南明、花溪、乌当、白云、观山湖六区的汽柴油最高零售价格（元/升）；其他市县不适用。",
+  "allowedHostnames": [
+    "fgw.guizhou.gov.cn"
+  ],
+  "unit": "元/升",
+  "checkedAt": "2026-12-25",
+  "notices": [
+    {
+      "publishedDate": "2026-10-29",
+      "effectiveDate": "2026-10-30",
+      "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202610/t20261029_91052549.html",
+      "imageUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202610/W020261029558940972062.png",
+      "imageSha256": "c20675effdde9b8b4e687101399e14533e11a8de9c284139787db666e1f36554",
+      "dieselImageUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202610/W020261029558941032096.png",
+      "dieselImageSha256": "e3324a351d8bc699a47669638fcf0ef6757fa5e25c7de4311e3619751d280ab2",
+      "prices": {
+        "92": 9.02,
+        "95": 9.53,
+        "diesel": 8.69
+      }
+    },
+    {
+      "publishedDate": "2026-11-12",
+      "effectiveDate": "2026-11-13",
+      "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261112_91100619.html",
+      "imageUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/W020261112592903502221.png",
+      "imageSha256": "39e55f3eb71876bbf5cb97a0913f10f519a1369df695f636eefc3e806e5ad16c",
+      "dieselImageUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/W020261112592904900579.png",
+      "dieselImageSha256": "7e15adeabcd507becff6de07718a5c45b1850965598a747f8229cff05f011ce9",
+      "prices": {
+        "92": 8.5,
+        "95": 8.98,
+        "diesel": 8.16
+      }
+    },
+    {
+      "publishedDate": "2026-11-26",
+      "effectiveDate": "2026-11-27",
+      "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html",
+      "imageUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/W020261126568580058527.png",
+      "imageSha256": "e2f2e6e2d6c87c51190f63c1c32659d1c640ae7fe6443b4e65c182ac956353f7",
+      "dieselImageUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/W020261126568580151719.png",
+      "dieselImageSha256": "b44ce4825a8ef9165d25868462cf9a23ec51afb71bf501f8b9b0fd63df24fd3a",
+      "prices": {
+        "92": 8.15,
+        "95": 8.61,
+        "diesel": 7.79
+      }
+    },
+    {
+      "publishedDate": "2026-12-24",
+      "effectiveDate": "2026-12-25",
+      "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/t20261224_91235989.html",
+      "imageUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/W020261224563286520488.png",
+      "imageSha256": "b53a87b72cfde07b235a6dcc685c7e65ac7f299156bcfff8dcc811b8d5221af3",
+      "dieselImageUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/W020261224563286580135.png",
+      "dieselImageSha256": "cf1c77d30c183d144b7ed3909d8795fb25e9c0b4ee46bdb67ea7743b8c113780",
+      "prices": {
+        "92": 7.93,
+        "95": 8.37,
+        "diesel": 7.56
+      }
+    }
+  ]
+}

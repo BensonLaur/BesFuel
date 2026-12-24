@@ -98,3 +98,21 @@ test('holds back a newly published notice until its midnight effective time', as
   const notices = await source.collect({ getText: reader(), today: '2026-09-24' });
   assert.equal(notices.at(-1).effectiveDate, '2026-09-12');
 });
+
+test('广西公告迁移至成品油子栏目后，重读衔接期并拒绝日期断档', async () => {
+  const column = base + 'cpyjg/';
+  const getText = reader({
+    [base]: '<a href="./cpyjg/" target="_blank">成品油价格</a>',
+    [column]: listing(),
+    [latest.replace(base, column)]: article({
+      day: '24', url: latest.replace(base, column), current: latestPrices, prior: earlierPrices,
+    }),
+    [previous.replace(base, column)]: article({
+      day: '11', url: previous.replace(base, column), current: earlierPrices, prior: earlierPrices,
+    }),
+  });
+  const history = await source.collect({ getText, today: '2026-09-28', anchor: '2026-09-24' });
+  assert.equal(history.length, 1);
+  assert.equal(history[0].url, latest.replace(base, column));
+  await assert.rejects(source.collect({ getText, today: '2026-09-28', anchor: '2026-09-23' }), /衔接/);
+});

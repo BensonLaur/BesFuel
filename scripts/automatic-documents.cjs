@@ -9,6 +9,7 @@ const { promisify } = require("node:util");
 const { GROUPS, decodeDocument, validateEvidence } = require("./cloud-evidence.cjs");
 const { mergeRegion, chinaDate } = require("./update-regions.cjs");
 const { failureResult } = require("./source-errors.cjs");
+const { checkContinuity } = require("./price-periods.cjs");
 const { validateSnapshot } = require("./validate-data.cjs");
 const compact = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
   .replace(/<[^>]*>/g, "").replace(/&(?:nbsp|ensp|emsp);|&#160;|\s/g, "");
@@ -42,13 +43,14 @@ function parseXizang(html, latest) {
 }
 function parseZhejiang(html, latest) {
   const text = compact(html), day = latest.publishedDate;
-  const source = /<meta name="ContentSource" content="([^"]+)"/.exec(html)?.[1];
+  const source = /<meta name="ContentSource" content="([^"]+)"/.exec(html)?.[1]?.trim();
   assert.ok(/^浙江省成品油价格(?:按机制)?(?:调整|上调|下调|不作调整)$/.test(latest.title), "浙江公告类型异常");
   assert.ok(html.includes(`content="${latest.title}"`) &&
     html.includes(`content="${day} `) && ["价格处", "办公室"].includes(source) &&
     text.includes(`浙江省发展和改革委员会${dayText(day)}`), "浙江公告标题、日期或来源不符");
   if (latest.kind === "unchanged") {
-    assert.ok(latest.title === "浙江省成品油价格不作调整" && text.includes("本次汽、柴油价格不作调整"), "浙江不调整结论缺失");
+    assert.ok(latest.title === "浙江省成品油价格不作调整" && /本次(?:浙江省)?汽、柴油价格不作调整/.test(text) &&
+      !/(?:本次|此次)(?:浙江省)?汽、柴油价格(?:上调|下调|调整为)/.test(text), "浙江不调整结论缺失");
     const reference = [...text.matchAll(/自(\d{4})年(\d{1,2})月(\d{1,2})日国内成品油价格调整以来/g)];
     assert.equal(reference.length, 1, "浙江不调整公告未明确对应上次调价");
     return { unchanged: `${reference[0][1]}-${reference[0][2].padStart(2, "0")}-${reference[0][3].padStart(2, "0")}` };
@@ -103,7 +105,7 @@ function acceptDocument(initial, id, latest, parsed, today) {
   }
   const date = latest.effectiveDate || nextDay(latest.publishedDate);
   // Check the pre-run date, not the date refreshed by announcement monitoring.
-  assert.ok(Date.parse(latest.publishedDate) - Date.parse(old.checkedAt) <= 3 * 86400000, "公告检查中断，需补齐期间历史");
+  checkContinuity(initial, id, latest.publishedDate, today);
   if (parsed.previous && date > old.grades["92"].history.at(-1).date) {
     for (const grade of ["92", "95", "diesel"]) assert.equal(parsed.previous[grade], old.grades[grade].price, "西藏公告中的调整前价格与旧快照冲突");
   }
@@ -124,7 +126,12 @@ async function applyDocuments(bundle, initial, current, monitors, { parse = pars
       return { ...result, automatic: false };
     };
     try {
-      if (!relay.ok) throw Object.assign(new Error(relay.error), { details: relay.failure });
+      if (!relay.ok) {
+        // Preserve the original discovery error rather than replacing it with
+        // the downstream message that no attachment could be downloaded.
+        const cause = bundle.monitors.find(item => ids.includes(item.id) && !item.ok) || relay;
+        throw Object.assign(new Error(cause.error), { details: cause.failure });
+      }
       const parsed = group === "xizang" ? parseXizang(decodeDocument(relay.documents[0]).toString("utf8"), first.latest) :
         group === "zhejiang" ? { zhejiang: parseZhejiang(decodeDocument(relay.documents[0]).toString("utf8"), first.latest) } :
         Object.fromEntries(Object.entries(await parse(group, relay.documents[1], first.latest)).map(([id, prices]) => [id, { prices }]));

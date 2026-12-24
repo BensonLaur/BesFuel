@@ -181,3 +181,14 @@ test("missing, malformed and previous-run market reports cannot silently count a
     fs.rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test("only a recognizable previous forecast cycle can wait on rollover", async () => {
+  const options = { previousWindow: "2026-10-15", grace: true, readText: async () => home };
+  const check = opts => checkForecast("2026-10-29", "2026-10-16", opts);
+  const waiting = await check(options);
+  assert.equal(waiting.result.pending, true);
+  assert.equal(waiting.forecast, undefined);
+  assert.equal((await check({ ...options, grace: false })).result.ok, false);
+  assert.equal((await check({ ...options, previousWindow: "2026-09-24" })).result.ok, false);
+  assert.equal((await check({ ...options, readText: async () => home.replace("降0.18", "未知") })).result.ok, false);
+});

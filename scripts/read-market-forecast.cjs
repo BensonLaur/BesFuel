@@ -16,8 +16,11 @@ function parseHome(html, expectedWindow, today) {
   const plain = table.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
   const row = plain.match(/(-?\d+(?:\.\d+)?)%\s*(涨|降)(\d+(?:\.\d{1,2})?)元\/升\s*(\d{1,2})\s*(\d{4})年(\d{1,2})月(\d{1,2})日/);
   const link = table.match(/href="(\/yuanyou\/bianhualv\/\d+\.html)"[^>]*>\s*\d{4}年/);
-  const window = html.match(/下次调价：\s*(\d{4}-\d{2}-\d{2})/);
-  if (!row || !link || !window || window[1] !== expectedWindow) throw new Error("forecast fields do not match the next window");
+  const windows = [...html.matchAll(/下次调价：\s*(\d{4}-\d{2}-\d{2})/g)];
+  if (!row || !link || windows.length !== 1 || !isValidDate(windows[0][1])) {
+    throw new Error("forecast fields do not match the next window");
+  }
+  const sourceWindow = windows[0][1];
   const updatedAt = `${row[5]}-${row[6].padStart(2, "0")}-${row[7].padStart(2, "0")}`;
   const amount = Number(row[3]);
   const workday = Number(row[4]);
@@ -26,6 +29,11 @@ function parseHome(html, expectedWindow, today) {
   if (!isValidDate(updatedAt) || updatedAt > today || updatedAt > expectedWindow || expectedWindow < today ||
       amount <= 0 || amount > 5 || workday < 1 || workday > 10) {
     throw new Error("forecast dates or values are outside safe bounds");
+  }
+  if (sourceWindow !== expectedWindow) {
+    const error = new Error("forecast fields do not match the next window");
+    if (updatedAt <= sourceWindow) error.sourceWindow = sourceWindow;
+    throw error;
   }
   return {
     direction: row[2] === "涨" ? "up" : "down",
@@ -104,7 +112,15 @@ async function checkForecast(expectedWindow, today = chinaToday(), options) {
       { details: { category: "validation", url: forecast.sourceUrl } })) : { id: "market-forecast", ok: true,
       latest: { url: forecast.sourceUrl, calculatedAt: forecast.updatedAt, windowDate: forecast.windowDate } };
     return { forecast, result };
-  } catch (error) { return { error: error.message, result: failureResult("market-forecast", error) }; }
+  } catch (error) {
+    // Only a recognizable old cycle may wait. Missing fields, access errors
+    // and conflicting current-cycle evidence must remain visible immediately.
+    if (options?.grace && error.sourceWindow && error.sourceWindow === options.previousWindow) {
+      return { result: { id: "market-forecast", ok: true, pending: true,
+        reason: "第三方仍显示上一轮，等待首个工作日发布本轮估算" } };
+    }
+    return { error: error.message, result: failureResult("market-forecast", error) };
+  }
 }
 
 function readCheckReport(file, today) {

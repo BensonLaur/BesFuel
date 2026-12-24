@@ -3,10 +3,7 @@
 const HOSTNAME = 'fgw.qinghai.gov.cn';
 const NOTICE_LIST_URL = `http://${HOSTNAME}/xwzx/tzgg/`;
 const PRICE_LIST_URL = `http://${HOSTNAME}/sjfb/jgdt/`;
-const TITLES = new Set([
-  '我省调整省内成品油最高零售价格',
-  '我省下调省内成品油最高零售价格',
-]);
+const { qinghaiTitle } = require('../notice-format.cjs');
 
 function validDate(value, label) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) ||
@@ -48,7 +45,7 @@ function currentChinaDate() {
 
 function entriesFromList(html, listUrl, section) {
   const matches = [...html.matchAll(/<li class="clearfix"><a href="([^"]+)"[^>]*>\s*([^<]+)\s*<\/a><span>\[\s*(\d{4}-\d{2}-\d{2})\]\s*<\/span>/g)]
-    .filter(match => TITLES.has(match[2].trim()));
+    .filter(match => qinghaiTitle.test(match[2].trim()));
   if (!matches.length) throw new Error(`青海二价区：官网${section}列表没有成品油通告`);
   const entries = [];
   let previous = '';

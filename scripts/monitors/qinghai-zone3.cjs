@@ -5,7 +5,7 @@ const LIST_URLS = [
   `http://${HOSTNAME}/xwzx/tzgg/`,
   `http://${HOSTNAME}/sjfb/jgdt/`,
 ];
-const TITLE = /^我省(?:按照价格形成机制)?(?:调整|上调|下调)省内成品油最高零售价格$/;
+const { qinghaiTitle } = require('../notice-format.cjs');
 const ARTICLE_PATH = /^\/(?:xwzx\/tzgg|sjfb\/jgdt)\/\d{6}\/t\d{8}_\d+\.html$/;
 
 function validDate(value, label) {
@@ -48,7 +48,7 @@ function entries(html, listUrl) {
     previousDate = publishedDate;
     const title = row[2].trim();
     if (!title.includes('成品油')) continue;
-    if (!TITLE.test(title)) throw new Error(`青海第三价区：未知的调价标题：${title}`);
+    if (!qinghaiTitle.test(title)) throw new Error(`青海第三价区：未知的调价标题：${title}`);
     found.push({ title, publishedDate, effectiveDate: nextDate(publishedDate),
       url: officialUrl(row[1], listUrl, ARTICLE_PATH, '公告') });
   }

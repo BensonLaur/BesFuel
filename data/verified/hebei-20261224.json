@@ -1,0 +1,61 @@
+{
+  "id": "hebei",
+  "name": "河北",
+  "sourceName": "河北省发展和改革委员会",
+  "priceScope": "河北省汽、柴油最高零售价格（元/升）；加油站实际成交价可能不同。",
+  "allowedHostnames": [
+    "hbdrc.hebei.gov.cn"
+  ],
+  "unit": "元/升",
+  "checkedAt": "2026-12-25",
+  "notices": [
+    {
+      "publishedDate": "2026-10-29",
+      "effectiveDate": "2026-10-30",
+      "url": "https://hbdrc.hebei.gov.cn/gggs_980/202610/t20261029_141051.html",
+      "imageUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202610/W020261029585585854514.jpg",
+      "imageSha256": "cc02d1f9ae90342ba1079fb1ecccc13cad6fef513f6cf0867631c6adfbc1858a",
+      "prices": {
+        "92": 8.88,
+        "95": 9.39,
+        "diesel": 8.6
+      }
+    },
+    {
+      "publishedDate": "2026-11-12",
+      "effectiveDate": "2026-11-13",
+      "url": "https://hbdrc.hebei.gov.cn/gggs_980/202611/t20261112_141640.html",
+      "imageUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202611/W020261112602890107395.png",
+      "imageSha256": "92d3516676cd53be426c392b9cb96bc1838a4e9f052e6ef70c3280ab1d8fb408",
+      "prices": {
+        "92": 8.36,
+        "95": 8.84,
+        "diesel": 8.06
+      }
+    },
+    {
+      "publishedDate": "2026-11-26",
+      "effectiveDate": "2026-11-27",
+      "url": "https://hbdrc.hebei.gov.cn/gggs_980/202611/t20261126_142177.html",
+      "imageUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202611/W020261126603103429958.png",
+      "imageSha256": "81e64af5e122f74eba61b41883cfa90fd93a0616763c9fe017eda77d77ca5d05",
+      "prices": {
+        "92": 8.01,
+        "95": 8.46,
+        "diesel": 7.69
+      }
+    },
+    {
+      "publishedDate": "2026-12-24",
+      "effectiveDate": "2026-12-25",
+      "url": "https://hbdrc.hebei.gov.cn/gggs_980/202612/t20261224_143275.html",
+      "imageUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202612/W020261224610252270410.png",
+      "imageSha256": "552b5b96318048ffdb3c38f680c5c0e4e994d303e70cbe5092d19751b9d73e08",
+      "prices": {
+        "92": 7.79,
+        "95": 8.23,
+        "diesel": 7.46
+      }
+    }
+  ]
+}

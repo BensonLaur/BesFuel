@@ -2,7 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
-const { applyBundle, MAX_BYTES } = require("./cloud-bundle.cjs");
+const { applyBundle, MAX_BYTES, productionBundle } = require("./cloud-bundle.cjs");
 const { mergeRegion, chinaDate, writeSnapshot } = require("./update-regions.cjs");
 const { validateSnapshot } = require("./validate-data.cjs");
 const { failureResult } = require("./source-errors.cjs");
@@ -13,6 +13,8 @@ const { readHunan } = require("./automatic-hunan.cjs");
 const { validateExtras } = require("./cloud-extra.cjs");
 const { applyDocuments } = require("./automatic-documents.cjs");
 const { GROUPS } = require("./cloud-evidence.cjs");
+const { checkContinuity, checkRegionalCoverage } = require("./price-periods.cjs");
+const { recoverFailed, mergeHistory } = require("./recover-regions.cjs");
 const { updateNational } = require("./national-adjustment.cjs");
 const root = path.resolve(__dirname, "..");
 
@@ -36,7 +38,7 @@ function acceptMonitor(data, result, today) {
   assert.ok(old.checkedAt <= today, "拒绝核对日期回退");
   // A long outage can conceal intervening adjustments. Keep history honest
   // until the missing notices are backfilled instead of drawing a false step.
-  assert.ok(Date.parse(latest.publishedDate) - Date.parse(old.checkedAt) <= 3 * 86400000, "公告检查中断，需补齐期间历史");
+  checkContinuity(data, result.id, latest.publishedDate, today);
   const next = structuredClone(data);
   mergeRegion(next, record, [latest], today);
   return next;
@@ -60,7 +62,7 @@ function acceptParsedMonitors(bundle, initial, options = {}) {
   return { data, sources: replay.sources, monitors: results };
 }
 async function runAutomatic({ bundle, initial, now = new Date(), today = chinaDate(now), reader = publishingReader,
-  recoveryDirectory = process.env.BESFUEL_RECOVERY_DIRECTORY } = {}) {
+  recover = false, recoveryDirectory = process.env.BESFUEL_RECOVERY_DIRECTORY } = {}) {
   const replay = bundle ? acceptParsedMonitors(bundle, initial, { now }) : { data: structuredClone(initial), sources: [], monitors: [] };
   const extra = bundle ? validateExtras(bundle) : null;
   let data = replay.data;
@@ -89,8 +91,9 @@ async function runAutomatic({ bundle, initial, now = new Date(), today = chinaDa
           },
           getBuffer: async url => {
             const response = await source.getBuffer(url);
-            saveEvidence("hunan-recovery.xls", response.buffer, url);
-            if (hunan.recovery && recoveryDirectory) hunan.recovery.evidenceFile = "hunan-recovery.xls";
+            const file = url.endsWith(".xlsx") ? "hunan-recovery.xlsx" : "hunan-recovery.xls";
+            saveEvidence(file, response.buffer, url);
+            if (hunan.recovery && recoveryDirectory) hunan.recovery.evidenceFile = file;
             return response;
           }
         };
@@ -116,7 +119,7 @@ async function runAutomatic({ bundle, initial, now = new Date(), today = chinaDa
       } };
       const latest = await readHunan(hunan.latest, attachmentReader);
       assert.ok(initial.regions.hunan.checkedAt <= chinaDate(new Date(bundle.startedAt)), "湖南核对日期回退");
-      assert.ok(Date.parse(latest.publishedDate) - Date.parse(data.regions.hunan.checkedAt) <= 3 * 86400000, "湖南公告检查中断，需补齐历史");
+      checkContinuity(initial, "hunan", latest.publishedDate, chinaDate(new Date(bundle.startedAt)));
       const next = structuredClone(data);
       mergeRegion(next, record, [latest], chinaDate(new Date(bundle.startedAt)));
       data = next;
@@ -137,16 +140,25 @@ async function runAutomatic({ bundle, initial, now = new Date(), today = chinaDa
       const checkedAt = relay ? chinaDate(new Date(bundle.startedAt)) : today;
       assert.ok(data.regions[id]?.checkedAt <= checkedAt, "拒绝核对日期回退");
       const history = data.regions[id].grades["92"].history;
-      assert.ok(notices.some(notice => history.some(point => point.date === notice.effectiveDate)), "官网近期列表与已核历史无交集，需补齐历史");
-      const next = structuredClone(data);
-      mergeRegion(next, record, notices, checkedAt);
-      data = next;
+      const overlap = notices.some(notice => history.some(point => point.date === notice.effectiveDate));
+      if (!overlap) {
+        data = mergeHistory(data, record, notices, checkedAt);
+      } else {
+        const next = structuredClone(data);
+        mergeRegion(next, record, notices, checkedAt);
+        data = next;
+      }
       direct.push({ id, ok: true, automatic: true, transport: relay ? "FC" : "GitHub", count: notices.length, latest: notices.at(-1) });
     } catch (error) { direct.push(failureResult(id, error)); }
   }
   const documents = bundle ? await applyDocuments(bundle, initial, data, replay.monitors) : { data, monitors: replay.monitors };
-  validateSnapshot(documents.data);
-  return { ...replay, ...documents, direct };
+  const result = { ...replay, ...documents, direct };
+  if (bundle && recover) {
+    await recoverFailed(result, bundle, chinaDate(new Date(bundle.startedAt)), reader, productionBundle(bundle));
+  }
+  checkRegionalCoverage(result, initial, bundle ? chinaDate(new Date(bundle.startedAt)) : today);
+  validateSnapshot(result.data);
+  return result;
 }
 async function main() {
   const file = process.argv[2];
@@ -156,9 +168,11 @@ async function main() {
     bundle = JSON.parse(fs.readFileSync(file, "utf8"));
   }
   const initial = JSON.parse(fs.readFileSync(path.join(root, "data/prices.json"), "utf8"));
-  const result = await runAutomatic({ bundle, initial });
+  const result = await runAutomatic({ bundle, initial, recover: true });
   const today = chinaDate();
   const { windowResult, result: market } = await updateNational(result.data, { today });
+  checkRegionalCoverage(result, initial, bundle ? chinaDate(new Date(bundle.startedAt)) : today);
+  validateSnapshot(result.data);
   if (process.env.BESFUEL_FORECAST_REPORT) {
     fs.writeFileSync(process.env.BESFUEL_FORECAST_REPORT, JSON.stringify({ version: 1, checkedAt: today,
       window: windowResult, results: [market] }, null, 2) + "\n");

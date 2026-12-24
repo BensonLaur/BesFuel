@@ -4,6 +4,7 @@ import json
 import pathlib
 from types import SimpleNamespace
 import unittest
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("hunan", ROOT / "scripts/read-hunan-xls.py")
@@ -35,6 +36,30 @@ class HunanWorkbookTest(unittest.TestCase):
         self.assertEqual(module.extract(book, "2026-10-29"), {"92": 8.83, "95": 9.38, "diesel": 8.66})
         with self.assertRaises(ValueError):
             module.extract(book, "2026-10-28")
+
+    def test_xlsx_only_uses_stored_values_in_the_retail_column(self):
+        import openpyxl
+        with tempfile.TemporaryDirectory() as tmp:
+            file = pathlib.Path(tmp) / "notice.xlsx"
+            book = openpyxl.Workbook()
+            sheet = book.active
+            for row, values in enumerate(FIXTURE["cells"], 1):
+                for col, item in enumerate(values, 1):
+                    cell = sheet.cell(row, col, item["value"])
+                    cell.number_format = item["format"]
+            book.save(file)
+            expected = {"92": 8.55, "95": 9.09, "diesel": 8.37}
+            self.assertEqual(module.extract_xlsx(file, FIXTURE["date"]), expected)
+            with self.assertRaises(ValueError):
+                module.extract_xlsx(file, "2026-09-23")
+            sheet["D6"] = "=1+1"
+            book.save(file)
+            with self.assertRaises(ValueError):
+                module.extract_xlsx(file, FIXTURE["date"])
+            book.create_sheet()
+            book.save(file)
+            with self.assertRaises(ValueError):
+                module.extract_xlsx(file, FIXTURE["date"])
 
     def test_displayed_precision(self):
         self.assertEqual(module.extract(workbook(FIXTURE), FIXTURE["date"]), {"92": 8.55, "95": 9.09, "diesel": 8.37})

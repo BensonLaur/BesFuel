@@ -1,12 +1,13 @@
 'use strict';
 
+const { digits, readHistory } = require('../notice-format.cjs');
 const HOSTNAME = 'fgw.hunan.gov.cn';
 const LIST_URL = `https://${HOSTNAME}/fgw/jggb11/newxxgklist.html`;
 const TITLE = /^关于调整成品油价格的通知[（(](\d{4})年(\d{1,2})月(\d{1,2})日[）)]$/;
 const ARTICLE_PATH = /^\/fgw\/(?:xxgk_70899\/(?:gzdtf\/gzdt|tzgg)|jggb11)\/(\d{6})\/t(\d{8})_(\d+)\.html$/;
 
 function compact(html) {
-  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]*>/g, '')
+  return digits(html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]*>/g, '')
     .replace(/&(?:nbsp|ensp|emsp|#160|#x[aA]0);/gi, '')
     .replace(/[\s\u00a0\u2000-\u200b\u3000]/g, '')
     .replace(/（/g, '(').replace(/）/g, ')');
@@ -64,7 +65,7 @@ function officialAttachment(reference, entry) {
   const url = new URL(reference, entry.url);
   const article = new URL(entry.url);
   const prefix = article.pathname.slice(0, article.pathname.lastIndexOf('/') + 1);
-  const expected = new RegExp(`^${prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${entry.articleId}/files/[a-f0-9]{32}\\.xls$`);
+  const expected = new RegExp(`^${prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${entry.articleId}/files/[a-f0-9]{32}\\.xlsx?$`);
   if (url.protocol !== 'https:' || url.hostname !== HOSTNAME || url.port ||
       url.username || url.password || url.search || url.hash || !expected.test(url.pathname)) {
     throw new Error(`湖南油价公告：XLS 附件不是该公告的官网文件：${url.href}`);
@@ -84,15 +85,21 @@ function inspectArticle(html, entry) {
       !text.includes('附件：湖南省成品油销售价格表')) {
     throw new Error(`湖南油价公告：标题、日期、价格性质或附件说明不符：${entry.url}`);
   }
+  // The portal sometimes adds the publication month/day to the download label.
+  const fileLabel = new RegExp(`^销售价格表(?:${month}${day})?\\.xlsx?$`, 'i');
   const attachments = [...html.matchAll(/<a\b([^>]*)>([\s\S]{0,100}?)<\/a>/gi)]
-    .filter(anchor => compact(anchor[2]) === '销售价格表.xls');
+    .filter(anchor => fileLabel.test(compact(anchor[2])));
   if (attachments.length !== 1) throw new Error(`湖南油价公告：XLS 价格表链接缺失或重复：${entry.url}`);
   const href = attachments[0][1].match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1];
   if (!href) throw new Error(`湖南油价公告：XLS 价格表没有地址：${entry.url}`);
   // 正文只给每吨调整额；链接存在不等于已读取 XLS 内的 92/95/0 元/升价格。
+  const attachmentUrl = officialAttachment(href.replace(/&amp;/gi, '&'), entry);
+  if (attachmentUrl.split('.').at(-1) !== compact(attachments[0][2]).split('.').at(-1)) {
+    throw new Error('湖南油价公告：附件扩展名与链接不符');
+  }
   return { url: entry.url, publishedDate: entry.publishedDate,
     effectiveDate: nextDate(entry.publishedDate),
-    attachmentUrl: officialAttachment(href.replace(/&amp;/gi, '&'), entry),
+    attachmentUrl,
     requiresManualLiterReview: true };
 }
 
@@ -108,6 +115,9 @@ module.exports = {
   name: '湖南',
   sourceName: '湖南省发展和改革委员会',
   allowedHostnames: [HOSTNAME],
+  async history({ getText, after, today }) {
+    return readHistory(entriesFromList(await getText(LIST_URL)), getText, after, today, inspectArticle);
+  },
   async collect({ getText, today } = {}) {
     if (typeof getText !== 'function') throw new TypeError('湖南油价公告：需要官方 HTML 读取器');
     const day = validDate(today instanceof Date ? today.toISOString().slice(0, 10) : today ?? chinaDate(), '今天');

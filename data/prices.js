@@ -1,20 +1,20 @@
 // Generated from data/prices.json; do not edit directly.
 window.BESFUEL_DATA = {
   "version": 2,
-  "checkedAt": "2026-12-24",
+  "checkedAt": "2026-12-25",
   "regions": {
     "guangdong": {
       "name": "广东",
       "priceScope": "广东省公布的全省最高销售价格；加油站实际成交价可能不同。",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "广东省发展和改革委员会",
-        "url": "https://drc.gd.gov.cn/ywgg/content/post_4985529.html"
+        "url": "https://drc.gd.gov.cn/ywgg/content/post_5009413.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.04,
+          "price": 7.82,
           "history": [
             {
               "date": "2026-04-22",
@@ -90,11 +90,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.04,
               "sourceUrl": "https://drc.gd.gov.cn/ywgg/content/post_4985529.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.82,
+              "sourceUrl": "https://drc.gd.gov.cn/ywgg/content/post_5009413.html"
             }
           ]
         },
         "95": {
-          "price": 8.71,
+          "price": 8.47,
           "history": [
             {
               "date": "2026-04-22",
@@ -170,6 +175,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.71,
               "sourceUrl": "https://drc.gd.gov.cn/ywgg/content/post_4985529.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.47,
+              "sourceUrl": "https://drc.gd.gov.cn/ywgg/content/post_5009413.html"
             }
           ]
         },
@@ -178,7 +188,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.69,
+          "price": 7.46,
           "history": [
             {
               "date": "2026-04-22",
@@ -254,29 +264,34 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.69,
               "sourceUrl": "https://drc.gd.gov.cn/ywgg/content/post_4985529.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.46,
+              "sourceUrl": "https://drc.gd.gov.cn/ywgg/content/post_5009413.html"
             }
           ]
         }
       },
       "latestNotice": {
-        "date": "2026-12-10",
-        "kind": "unchanged",
-        "title": "2026年12月10日成品油价格不作调整",
-        "sourceUrl": "https://drc.gd.gov.cn/ywgg/content/post_4992289.html"
+        "date": "2026-12-24",
+        "kind": "adjusted",
+        "title": "2026年12月24日24时起成品油价格调整",
+        "sourceUrl": "https://drc.gd.gov.cn/ywgg/content/post_5009413.html"
       }
     },
     "hebei": {
       "name": "河北",
       "priceScope": "河北省汽、柴油最高零售价格（元/升）；加油站实际成交价可能不同。",
-      "checkedAt": "2026-10-29",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "河北省发展和改革委员会",
-        "url": "https://hbdrc.hebei.gov.cn/gggs_980/202609/t20260924_139750.html"
+        "url": "https://hbdrc.hebei.gov.cn/gggs_980/202612/t20261224_143275.html"
       },
-      "effectiveLabel": "2026-09-24 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.61,
+          "price": 7.79,
           "history": [
             {
               "date": "2026-08-15",
@@ -297,11 +312,31 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.61,
               "sourceUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202609/t20260924_139750.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.88,
+              "sourceUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202610/t20261029_141051.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.36,
+              "sourceUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202611/t20261112_141640.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.01,
+              "sourceUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202611/t20261126_142177.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.79,
+              "sourceUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202612/t20261224_143275.html"
             }
           ]
         },
         "95": {
-          "price": 9.09,
+          "price": 8.23,
           "history": [
             {
               "date": "2026-08-15",
@@ -322,6 +357,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 9.09,
               "sourceUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202609/t20260924_139750.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 9.39,
+              "sourceUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202610/t20261029_141051.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.84,
+              "sourceUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202611/t20261112_141640.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.46,
+              "sourceUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202611/t20261126_142177.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.23,
+              "sourceUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202612/t20261224_143275.html"
             }
           ]
         },
@@ -330,7 +385,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.31,
+          "price": 7.46,
           "history": [
             {
               "date": "2026-08-15",
@@ -351,6 +406,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.31,
               "sourceUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202609/t20260924_139750.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.6,
+              "sourceUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202610/t20261029_141051.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.06,
+              "sourceUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202611/t20261112_141640.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.69,
+              "sourceUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202611/t20261126_142177.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.46,
+              "sourceUrl": "https://hbdrc.hebei.gov.cn/gggs_980/202612/t20261224_143275.html"
             }
           ]
         }
@@ -359,15 +434,15 @@ window.BESFUEL_DATA = {
     "beijing": {
       "name": "北京",
       "priceScope": "北京市汽、柴油最高零售价格（元/升）",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "北京市发展和改革委员会",
-        "url": "https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/bwqtwj/202611/t20261126_4958701.htm"
+        "url": "https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/bwqtwj/202612/t20261224_5015006.htm"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.02,
+          "price": 7.8,
           "history": [
             {
               "date": "2026-05-09",
@@ -438,11 +513,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.02,
               "sourceUrl": "https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/bwqtwj/202611/t20261126_4958701.htm"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.8,
+              "sourceUrl": "https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/bwqtwj/202612/t20261224_5015006.htm"
             }
           ]
         },
         "95": {
-          "price": 8.54,
+          "price": 8.3,
           "history": [
             {
               "date": "2026-05-09",
@@ -513,6 +593,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.54,
               "sourceUrl": "https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/bwqtwj/202611/t20261126_4958701.htm"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.3,
+              "sourceUrl": "https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/bwqtwj/202612/t20261224_5015006.htm"
             }
           ]
         },
@@ -521,7 +606,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.74,
+          "price": 7.5,
           "history": [
             {
               "date": "2026-05-09",
@@ -592,6 +677,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.74,
               "sourceUrl": "https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/bwqtwj/202611/t20261126_4958701.htm"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.5,
+              "sourceUrl": "https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/bwqtwj/202612/t20261224_5015006.htm"
             }
           ]
         }
@@ -600,15 +690,15 @@ window.BESFUEL_DATA = {
     "shanxi": {
       "name": "山西",
       "priceScope": "山西省成品油最高零售价格（元/升）",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "山西省发展和改革委员会",
-        "url": "https://fgw.shanxi.gov.cn/tzgg/202611/t20261126_10267913.shtml"
+        "url": "https://fgw.shanxi.gov.cn/tzgg/202612/t20261224_10315258.shtml"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 7.96,
+          "price": 7.74,
           "history": [
             {
               "date": "2026-07-04",
@@ -659,11 +749,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.96,
               "sourceUrl": "https://fgw.shanxi.gov.cn/tzgg/202611/t20261126_10267913.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.74,
+              "sourceUrl": "https://fgw.shanxi.gov.cn/tzgg/202612/t20261224_10315258.shtml"
             }
           ]
         },
         "95": {
-          "price": 8.6,
+          "price": 8.36,
           "history": [
             {
               "date": "2026-07-04",
@@ -714,6 +809,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.6,
               "sourceUrl": "https://fgw.shanxi.gov.cn/tzgg/202611/t20261126_10267913.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.36,
+              "sourceUrl": "https://fgw.shanxi.gov.cn/tzgg/202612/t20261224_10315258.shtml"
             }
           ]
         },
@@ -722,7 +822,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.76,
+          "price": 7.52,
           "history": [
             {
               "date": "2026-07-04",
@@ -773,6 +873,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.76,
               "sourceUrl": "https://fgw.shanxi.gov.cn/tzgg/202611/t20261126_10267913.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.52,
+              "sourceUrl": "https://fgw.shanxi.gov.cn/tzgg/202612/t20261224_10315258.shtml"
             }
           ]
         }
@@ -781,15 +886,15 @@ window.BESFUEL_DATA = {
     "tianjin": {
       "name": "天津",
       "priceScope": "天津市成品油最高零售价格（元/升）",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "天津市发展和改革委员会",
-        "url": "https://fzgg.tj.gov.cn/xxfb/tzggx/202611/t20261126_7664622.html"
+        "url": "https://fzgg.tj.gov.cn/xxfb/tzggx/202612/t20261224_7694973.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.01,
+          "price": 7.79,
           "history": [
             {
               "date": "2025-10-14",
@@ -925,11 +1030,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.01,
               "sourceUrl": "https://fzgg.tj.gov.cn/xxfb/tzggx/202611/t20261126_7664622.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.79,
+              "sourceUrl": "https://fzgg.tj.gov.cn/xxfb/tzggx/202612/t20261224_7694973.html"
             }
           ]
         },
         "95": {
-          "price": 8.46,
+          "price": 8.23,
           "history": [
             {
               "date": "2025-10-14",
@@ -1065,6 +1175,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.46,
               "sourceUrl": "https://fzgg.tj.gov.cn/xxfb/tzggx/202611/t20261126_7664622.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.23,
+              "sourceUrl": "https://fzgg.tj.gov.cn/xxfb/tzggx/202612/t20261224_7694973.html"
             }
           ]
         },
@@ -1073,7 +1188,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.69,
+          "price": 7.46,
           "history": [
             {
               "date": "2025-10-14",
@@ -1209,6 +1324,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.69,
               "sourceUrl": "https://fzgg.tj.gov.cn/xxfb/tzggx/202611/t20261126_7664622.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.46,
+              "sourceUrl": "https://fzgg.tj.gov.cn/xxfb/tzggx/202612/t20261224_7694973.html"
             }
           ]
         }
@@ -1217,15 +1337,15 @@ window.BESFUEL_DATA = {
     "jilin": {
       "name": "吉林",
       "priceScope": "吉林省成品油最高零售价格（元/升）；92、95 号乙醇汽油和 0 号车用柴油",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "吉林省发展和改革委员会",
-        "url": "https://jldrc.jl.gov.cn/ztzl/nyzyjg/202611/t20261126_3689512.html"
+        "url": "https://jldrc.jl.gov.cn/ztzl/nyzyjg/202612/t20261224_3697631.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 7.98,
+          "price": 7.76,
           "history": [
             {
               "date": "2026-08-15",
@@ -1261,11 +1381,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.98,
               "sourceUrl": "https://jldrc.jl.gov.cn/ztzl/nyzyjg/202611/t20261126_3689512.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.76,
+              "sourceUrl": "https://jldrc.jl.gov.cn/ztzl/nyzyjg/202612/t20261224_3697631.html"
             }
           ]
         },
         "95": {
-          "price": 8.61,
+          "price": 8.37,
           "history": [
             {
               "date": "2026-08-15",
@@ -1301,6 +1426,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.61,
               "sourceUrl": "https://jldrc.jl.gov.cn/ztzl/nyzyjg/202611/t20261126_3689512.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.37,
+              "sourceUrl": "https://jldrc.jl.gov.cn/ztzl/nyzyjg/202612/t20261224_3697631.html"
             }
           ]
         },
@@ -1309,7 +1439,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.6,
+          "price": 7.37,
           "history": [
             {
               "date": "2026-08-15",
@@ -1345,6 +1475,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.6,
               "sourceUrl": "https://jldrc.jl.gov.cn/ztzl/nyzyjg/202611/t20261126_3689512.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.37,
+              "sourceUrl": "https://jldrc.jl.gov.cn/ztzl/nyzyjg/202612/t20261224_3697631.html"
             }
           ]
         }
@@ -1353,15 +1488,15 @@ window.BESFUEL_DATA = {
     "shanghai": {
       "name": "上海",
       "priceScope": "上海市车用汽、柴油最高零售价格（元/升）",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "上海市发展和改革委员会",
-        "url": "https://fgw.sh.gov.cn/fgw_jggl/20261126/3291edd514cd447a84c05750b46d1f58.html"
+        "url": "https://fgw.sh.gov.cn/fgw_jggl/20261224/ce96cd9acc634b3c86e90353bf364e1c.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 7.98,
+          "price": 7.76,
           "history": [
             {
               "date": "2025-10-14",
@@ -1497,11 +1632,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.98,
               "sourceUrl": "https://fgw.sh.gov.cn/fgw_jggl/20261126/3291edd514cd447a84c05750b46d1f58.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.76,
+              "sourceUrl": "https://fgw.sh.gov.cn/fgw_jggl/20261224/ce96cd9acc634b3c86e90353bf364e1c.html"
             }
           ]
         },
         "95": {
-          "price": 8.49,
+          "price": 8.26,
           "history": [
             {
               "date": "2025-10-14",
@@ -1637,6 +1777,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.49,
               "sourceUrl": "https://fgw.sh.gov.cn/fgw_jggl/20261126/3291edd514cd447a84c05750b46d1f58.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.26,
+              "sourceUrl": "https://fgw.sh.gov.cn/fgw_jggl/20261224/ce96cd9acc634b3c86e90353bf364e1c.html"
             }
           ]
         },
@@ -1645,7 +1790,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.67,
+          "price": 7.44,
           "history": [
             {
               "date": "2025-10-14",
@@ -1781,6 +1926,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.67,
               "sourceUrl": "https://fgw.sh.gov.cn/fgw_jggl/20261126/3291edd514cd447a84c05750b46d1f58.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.44,
+              "sourceUrl": "https://fgw.sh.gov.cn/fgw_jggl/20261224/ce96cd9acc634b3c86e90353bf364e1c.html"
             }
           ]
         }
@@ -1789,15 +1939,15 @@ window.BESFUEL_DATA = {
     "fujian": {
       "name": "福建",
       "priceScope": "福建省汽、柴油最高零售价格（元/升）",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "福建省发展和改革委员会",
-        "url": "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/202611/t20261126_7255441.htm"
+        "url": "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/202612/t20261224_7272429.htm"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 7.98,
+          "price": 7.76,
           "history": [
             {
               "date": "2025-10-14",
@@ -1933,11 +2083,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.98,
               "sourceUrl": "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/202611/t20261126_7255441.htm"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.76,
+              "sourceUrl": "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/202612/t20261224_7272429.htm"
             }
           ]
         },
         "95": {
-          "price": 8.52,
+          "price": 8.29,
           "history": [
             {
               "date": "2025-10-14",
@@ -2073,6 +2228,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.52,
               "sourceUrl": "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/202611/t20261126_7255441.htm"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.29,
+              "sourceUrl": "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/202612/t20261224_7272429.htm"
             }
           ]
         },
@@ -2081,7 +2241,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.68,
+          "price": 7.45,
           "history": [
             {
               "date": "2025-10-14",
@@ -2217,6 +2377,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.68,
               "sourceUrl": "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/202611/t20261126_7255441.htm"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.45,
+              "sourceUrl": "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/202612/t20261224_7272429.htm"
             }
           ]
         }
@@ -2225,15 +2390,15 @@ window.BESFUEL_DATA = {
     "guangxi": {
       "name": "广西",
       "priceScope": "广西市场成品油最高零售价格（元/升）",
-      "checkedAt": "2026-11-26",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "广西壮族自治区发展和改革委员会",
-        "url": "http://fgw.gxzf.gov.cn/xwzx/xwfb/t28333989.shtml"
+        "url": "http://fgw.gxzf.gov.cn/xwzx/xwfb/cpyjg/t28491617.shtml"
       },
-      "effectiveLabel": "2026-11-12 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.43,
+          "price": 7.85,
           "history": [
             {
               "date": "2026-04-08",
@@ -2309,11 +2474,21 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 8.43,
               "sourceUrl": "http://fgw.gxzf.gov.cn/xwzx/xwfb/t28333989.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.07,
+              "sourceUrl": "http://fgw.gxzf.gov.cn/xwzx/xwfb/cpyjg/t28384164.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.85,
+              "sourceUrl": "http://fgw.gxzf.gov.cn/xwzx/xwfb/cpyjg/t28491617.shtml"
             }
           ]
         },
         "95": {
-          "price": 9.1,
+          "price": 8.49,
           "history": [
             {
               "date": "2026-04-08",
@@ -2389,6 +2564,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 9.1,
               "sourceUrl": "http://fgw.gxzf.gov.cn/xwzx/xwfb/t28333989.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.72,
+              "sourceUrl": "http://fgw.gxzf.gov.cn/xwzx/xwfb/cpyjg/t28384164.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.49,
+              "sourceUrl": "http://fgw.gxzf.gov.cn/xwzx/xwfb/cpyjg/t28491617.shtml"
             }
           ]
         },
@@ -2397,7 +2582,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.11,
+          "price": 7.51,
           "history": [
             {
               "date": "2026-04-08",
@@ -2473,6 +2658,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 8.11,
               "sourceUrl": "http://fgw.gxzf.gov.cn/xwzx/xwfb/t28333989.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.74,
+              "sourceUrl": "http://fgw.gxzf.gov.cn/xwzx/xwfb/cpyjg/t28384164.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.51,
+              "sourceUrl": "http://fgw.gxzf.gov.cn/xwzx/xwfb/cpyjg/t28491617.shtml"
             }
           ]
         }
@@ -2885,15 +3080,15 @@ window.BESFUEL_DATA = {
     "guizhou-zone1": {
       "name": "贵州第一价区",
       "priceScope": "贵州省一价区：贵阳市云岩、南明、花溪、乌当、白云、观山湖六区的汽柴油最高零售价格（元/升）；其他市县不适用。",
-      "checkedAt": "2026-10-29",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "贵州省发展和改革委员会",
-        "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202609/t20260924_90940085.html"
+        "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/t20261224_91235989.html"
       },
-      "effectiveLabel": "2026-09-24 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.74,
+          "price": 7.93,
           "history": [
             {
               "date": "2026-07-04",
@@ -2929,11 +3124,31 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.74,
               "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202609/t20260924_90940085.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 9.02,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202610/t20261029_91052549.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.5,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261112_91100619.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.15,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.93,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/t20261224_91235989.html"
             }
           ]
         },
         "95": {
-          "price": 9.24,
+          "price": 8.37,
           "history": [
             {
               "date": "2026-07-04",
@@ -2969,6 +3184,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 9.24,
               "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202609/t20260924_90940085.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 9.53,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202610/t20261029_91052549.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.98,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261112_91100619.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.61,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.37,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/t20261224_91235989.html"
             }
           ]
         },
@@ -2977,7 +3212,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.4,
+          "price": 7.56,
           "history": [
             {
               "date": "2026-07-04",
@@ -3013,6 +3248,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.4,
               "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202609/t20260924_90940085.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.69,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202610/t20261029_91052549.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.16,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261112_91100619.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.79,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.56,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/t20261224_91235989.html"
             }
           ]
         }
@@ -3021,15 +3276,15 @@ window.BESFUEL_DATA = {
     "guizhou-zone2": {
       "name": "贵州第二价区",
       "priceScope": "贵州省第二价区（安顺、黔南，以及贵阳市所属修文县、开阳县、息烽县、清镇市）汽、柴油最高零售价格（元/升）；按行政区划适用，实际成交价可能更低。",
-      "checkedAt": "2026-10-29",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "贵州省发展和改革委员会",
-        "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202609/t20260924_90940085.html"
+        "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/t20261224_91235989.html"
       },
-      "effectiveLabel": "2026-09-24 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.77,
+          "price": 7.96,
           "history": [
             {
               "date": "2026-05-09",
@@ -3085,11 +3340,31 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.77,
               "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202609/t20260924_90940085.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 9.05,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202610/t20261029_91052549.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.53,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261112_91100619.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.18,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.96,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/t20261224_91235989.html"
             }
           ]
         },
         "95": {
-          "price": 9.27,
+          "price": 8.41,
           "history": [
             {
               "date": "2026-05-09",
@@ -3145,6 +3420,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 9.27,
               "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202609/t20260924_90940085.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 9.56,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202610/t20261029_91052549.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 9.02,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261112_91100619.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.64,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.41,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/t20261224_91235989.html"
             }
           ]
         },
@@ -3153,7 +3448,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.43,
+          "price": 7.59,
           "history": [
             {
               "date": "2026-05-09",
@@ -3209,6 +3504,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.43,
               "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202609/t20260924_90940085.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.72,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202610/t20261029_91052549.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.19,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261112_91100619.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.82,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.59,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/t20261224_91235989.html"
             }
           ]
         }
@@ -3217,15 +3532,15 @@ window.BESFUEL_DATA = {
     "jiangsu": {
       "name": "江苏",
       "priceScope": "江苏省汽、柴油最高零售价格（元/升）",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "江苏省发展和改革委员会",
-        "url": "https://fzggw.jiangsu.gov.cn/art/2026/11/12/art_91435_11859194.html"
+        "url": "https://fzggw.jiangsu.gov.cn/art/2026/12/24/art_284_11879226.html"
       },
-      "effectiveLabel": "2026-11-12 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.34,
+          "price": 7.77,
           "history": [
             {
               "date": "2025-10-28",
@@ -3351,11 +3666,21 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 8.34,
               "sourceUrl": "https://fzggw.jiangsu.gov.cn/art/2026/11/12/art_91435_11859194.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.99,
+              "sourceUrl": "https://fzggw.jiangsu.gov.cn/art/2026/11/26/art_91435_11866223.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.77,
+              "sourceUrl": "https://fzggw.jiangsu.gov.cn/art/2026/12/24/art_284_11879226.html"
             }
           ]
         },
         "95": {
-          "price": 8.87,
+          "price": 8.26,
           "history": [
             {
               "date": "2025-10-28",
@@ -3481,6 +3806,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 8.87,
               "sourceUrl": "https://fzggw.jiangsu.gov.cn/art/2026/11/12/art_91435_11859194.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.49,
+              "sourceUrl": "https://fzggw.jiangsu.gov.cn/art/2026/11/26/art_91435_11866223.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.26,
+              "sourceUrl": "https://fzggw.jiangsu.gov.cn/art/2026/12/24/art_284_11879226.html"
             }
           ]
         },
@@ -3489,7 +3824,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.01,
+          "price": 7.42,
           "history": [
             {
               "date": "2025-10-28",
@@ -3615,6 +3950,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 8.01,
               "sourceUrl": "https://fzggw.jiangsu.gov.cn/art/2026/11/12/art_91435_11859194.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.65,
+              "sourceUrl": "https://fzggw.jiangsu.gov.cn/art/2026/11/26/art_91435_11866223.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.42,
+              "sourceUrl": "https://fzggw.jiangsu.gov.cn/art/2026/12/24/art_284_11879226.html"
             }
           ]
         }
@@ -3623,15 +3968,15 @@ window.BESFUEL_DATA = {
     "guizhou-zone3": {
       "name": "贵州第三价区",
       "priceScope": "贵州省三价区：遵义、六盘水、铜仁、黔东南、黔西南、毕节的汽柴油最高零售价格（元/升）；其他地区不适用。",
-      "checkedAt": "2026-10-29",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "贵州省发展和改革委员会",
-        "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202609/t20260924_90940085.html"
+        "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/t20261224_91235989.html"
       },
-      "effectiveLabel": "2026-09-24 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.81,
+          "price": 7.99,
           "history": [
             {
               "date": "2026-07-04",
@@ -3667,11 +4012,31 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.81,
               "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202609/t20260924_90940085.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 9.08,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202610/t20261029_91052549.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.56,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261112_91100619.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.21,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.99,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/t20261224_91235989.html"
             }
           ]
         },
         "95": {
-          "price": 9.3,
+          "price": 8.44,
           "history": [
             {
               "date": "2026-07-04",
@@ -3707,6 +4072,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 9.3,
               "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202609/t20260924_90940085.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 9.6,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202610/t20261029_91052549.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 9.05,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261112_91100619.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.68,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.44,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/t20261224_91235989.html"
             }
           ]
         },
@@ -3715,7 +4100,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.46,
+          "price": 7.62,
           "history": [
             {
               "date": "2026-07-04",
@@ -3751,6 +4136,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.46,
               "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202609/t20260924_90940085.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.75,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202610/t20261029_91052549.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.22,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261112_91100619.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.85,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.62,
+              "sourceUrl": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/t20261224_91235989.html"
             }
           ]
         }
@@ -3759,15 +4164,15 @@ window.BESFUEL_DATA = {
     "sichuan-zone1": {
       "name": "四川第一价区",
       "priceScope": "四川省第一价区（二、三价区以外的其他地区）汽、柴油最高零售价格（元/升）；二价区含攀枝花、凉山和阿坝汶川、理县、茂县，三价区含甘孜及阿坝其余十县；加油站实付价可能不同。",
-      "checkedAt": "2026-11-26",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "四川省发展和改革委员会",
-        "url": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/12/b5b4f1c9359a4455a8f314f71fc264a4.shtml"
+        "url": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/12/24/23d75da8fdd2421eb1fa1cd4fa31ad2b.shtml"
       },
-      "effectiveLabel": "2026-11-12 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.46,
+          "price": 7.89,
           "history": [
             {
               "date": "2026-05-09",
@@ -3823,11 +4228,21 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 8.46,
               "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/12/b5b4f1c9359a4455a8f314f71fc264a4.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.11,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/26/f4ae17e133aa4de8b7b9b036b45d417f.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.89,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/12/24/23d75da8fdd2421eb1fa1cd4fa31ad2b.shtml"
             }
           ]
         },
         "95": {
-          "price": 9.04,
+          "price": 8.43,
           "history": [
             {
               "date": "2026-05-09",
@@ -3883,6 +4298,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 9.04,
               "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/12/b5b4f1c9359a4455a8f314f71fc264a4.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.67,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/26/f4ae17e133aa4de8b7b9b036b45d417f.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.43,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/12/24/23d75da8fdd2421eb1fa1cd4fa31ad2b.shtml"
             }
           ]
         },
@@ -3891,7 +4316,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.09,
+          "price": 7.5,
           "history": [
             {
               "date": "2026-05-09",
@@ -3947,6 +4372,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 8.09,
               "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/12/b5b4f1c9359a4455a8f314f71fc264a4.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.73,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/26/f4ae17e133aa4de8b7b9b036b45d417f.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.5,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/12/24/23d75da8fdd2421eb1fa1cd4fa31ad2b.shtml"
             }
           ]
         }
@@ -3955,15 +4390,15 @@ window.BESFUEL_DATA = {
     "sichuan-zone2": {
       "name": "四川第二价区",
       "priceScope": "四川省二价区：阿坝州汶川县、理县、茂县以及凉山州、攀枝花市行政区域的汽柴油最高零售价格（元/升）；其他地区不适用。",
-      "checkedAt": "2026-11-26",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "四川省发展和改革委员会",
-        "url": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/12/b5b4f1c9359a4455a8f314f71fc264a4.shtml"
+        "url": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/12/24/23d75da8fdd2421eb1fa1cd4fa31ad2b.shtml"
       },
-      "effectiveLabel": "2026-11-12 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.54,
+          "price": 7.97,
           "history": [
             {
               "date": "2026-08-29",
@@ -3989,11 +4424,21 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 8.54,
               "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/12/b5b4f1c9359a4455a8f314f71fc264a4.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.19,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/26/f4ae17e133aa4de8b7b9b036b45d417f.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.97,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/12/24/23d75da8fdd2421eb1fa1cd4fa31ad2b.shtml"
             }
           ]
         },
         "95": {
-          "price": 9.12,
+          "price": 8.51,
           "history": [
             {
               "date": "2026-08-29",
@@ -4019,6 +4464,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 9.12,
               "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/12/b5b4f1c9359a4455a8f314f71fc264a4.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.74,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/26/f4ae17e133aa4de8b7b9b036b45d417f.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.51,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/12/24/23d75da8fdd2421eb1fa1cd4fa31ad2b.shtml"
             }
           ]
         },
@@ -4027,7 +4482,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.18,
+          "price": 7.59,
           "history": [
             {
               "date": "2026-08-29",
@@ -4053,6 +4508,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 8.18,
               "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/12/b5b4f1c9359a4455a8f314f71fc264a4.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.82,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/26/f4ae17e133aa4de8b7b9b036b45d417f.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.59,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/12/24/23d75da8fdd2421eb1fa1cd4fa31ad2b.shtml"
             }
           ]
         }
@@ -4061,15 +4526,15 @@ window.BESFUEL_DATA = {
     "sichuan-zone3": {
       "name": "四川第三价区",
       "priceScope": "四川省第三价区（甘孜州，以及阿坝州除汶川县、理县、茂县以外的其他地区）汽、柴油最高零售价格（元/升）；加油站实付价可能不同。",
-      "checkedAt": "2026-11-26",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "四川省发展和改革委员会",
-        "url": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/12/b5b4f1c9359a4455a8f314f71fc264a4.shtml"
+        "url": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/12/24/23d75da8fdd2421eb1fa1cd4fa31ad2b.shtml"
       },
-      "effectiveLabel": "2026-11-12 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.61,
+          "price": 8.04,
           "history": [
             {
               "date": "2026-05-09",
@@ -4125,11 +4590,21 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 8.61,
               "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/12/b5b4f1c9359a4455a8f314f71fc264a4.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.26,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/26/f4ae17e133aa4de8b7b9b036b45d417f.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.04,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/12/24/23d75da8fdd2421eb1fa1cd4fa31ad2b.shtml"
             }
           ]
         },
         "95": {
-          "price": 9.2,
+          "price": 8.59,
           "history": [
             {
               "date": "2026-05-09",
@@ -4185,6 +4660,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 9.2,
               "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/12/b5b4f1c9359a4455a8f314f71fc264a4.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.82,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/26/f4ae17e133aa4de8b7b9b036b45d417f.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.59,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/12/24/23d75da8fdd2421eb1fa1cd4fa31ad2b.shtml"
             }
           ]
         },
@@ -4193,7 +4678,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.26,
+          "price": 7.67,
           "history": [
             {
               "date": "2026-05-09",
@@ -4249,6 +4734,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 8.26,
               "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/12/b5b4f1c9359a4455a8f314f71fc264a4.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.9,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/11/26/f4ae17e133aa4de8b7b9b036b45d417f.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.67,
+              "sourceUrl": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/12/24/23d75da8fdd2421eb1fa1cd4fa31ad2b.shtml"
             }
           ]
         }
@@ -4257,15 +4752,15 @@ window.BESFUEL_DATA = {
     "inner-mongolia-east": {
       "name": "内蒙古东部价区",
       "priceScope": "内蒙古自治区东部价区（呼伦贝尔市、兴安盟、通辽市、赤峰市、锡林郭勒盟）汽、柴油最高零售价格（元/升）；加油站实付价可能不同。",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "内蒙古自治区发展和改革委员会",
-        "url": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202611/t20261126_2982890.html"
+        "url": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202612/t20261224_2994955.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.08,
+          "price": 7.85,
           "history": [
             {
               "date": "2026-04-22",
@@ -4341,11 +4836,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.08,
               "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202611/t20261126_2982890.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.85,
+              "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202612/t20261224_2994955.html"
             }
           ]
         },
         "95": {
-          "price": 8.6,
+          "price": 8.36,
           "history": [
             {
               "date": "2026-04-22",
@@ -4421,6 +4921,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.6,
               "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202611/t20261126_2982890.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.36,
+              "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202612/t20261224_2994955.html"
             }
           ]
         },
@@ -4429,7 +4934,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.55,
+          "price": 7.32,
           "history": [
             {
               "date": "2026-04-22",
@@ -4505,29 +5010,34 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.55,
               "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202611/t20261126_2982890.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.32,
+              "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202612/t20261224_2994955.html"
             }
           ]
         }
       },
       "latestNotice": {
-        "date": "2026-12-10",
-        "kind": "unchanged",
-        "title": "2026年12月10日国内成品油价格不作调整",
-        "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202612/t20261210_2988775.html"
+        "kind": "adjusted",
+        "date": "2026-12-24",
+        "title": "内蒙古东部价区成品油价格调整",
+        "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202612/t20261224_2994955.html"
       }
     },
     "inner-mongolia-west": {
       "name": "内蒙古西部价区",
       "priceScope": "内蒙古自治区西部价区（呼和浩特市、包头市、乌兰察布市、鄂尔多斯市、巴彦淖尔市、乌海市、阿拉善盟）汽、柴油最高零售价格（元/升）；加油站实付价可能不同。",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "内蒙古自治区发展和改革委员会",
-        "url": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202611/t20261126_2982890.html"
+        "url": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202612/t20261224_2994955.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.02,
+          "price": 7.8,
           "history": [
             {
               "date": "2026-04-22",
@@ -4603,11 +5113,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.02,
               "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202611/t20261126_2982890.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.8,
+              "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202612/t20261224_2994955.html"
             }
           ]
         },
         "95": {
-          "price": 8.52,
+          "price": 8.28,
           "history": [
             {
               "date": "2026-04-22",
@@ -4683,6 +5198,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.52,
               "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202611/t20261126_2982890.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.28,
+              "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202612/t20261224_2994955.html"
             }
           ]
         },
@@ -4691,7 +5211,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.54,
+          "price": 7.31,
           "history": [
             {
               "date": "2026-04-22",
@@ -4767,29 +5287,34 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.54,
               "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202611/t20261126_2982890.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.31,
+              "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202612/t20261224_2994955.html"
             }
           ]
         }
       },
       "latestNotice": {
-        "date": "2026-12-10",
-        "kind": "unchanged",
-        "title": "2026年12月10日国内成品油价格不作调整",
-        "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202612/t20261210_2988775.html"
+        "kind": "adjusted",
+        "date": "2026-12-24",
+        "title": "内蒙古西部价区成品油价格调整",
+        "sourceUrl": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202612/t20261224_2994955.html"
       }
     },
     "yunnan-kunming": {
       "name": "云南·昆明",
       "priceScope": "云南省昆明地区（第一价区）汽、柴油最高零售价格（元/升）",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "云南省发展和改革委员会",
-        "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+        "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.16,
+          "price": 7.94,
           "history": [
             {
               "date": "2025-08-27",
@@ -4930,11 +5455,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.16,
               "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.94,
+              "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
             }
           ]
         },
         "95": {
-          "price": 8.76,
+          "price": 8.52,
           "history": [
             {
               "date": "2025-08-27",
@@ -5075,6 +5605,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.76,
               "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.52,
+              "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
             }
           ]
         },
@@ -5083,7 +5618,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.76,
+          "price": 7.53,
           "history": [
             {
               "date": "2025-08-27",
@@ -5224,6 +5759,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.76,
               "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.53,
+              "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
             }
           ]
         }
@@ -5232,15 +5772,15 @@ window.BESFUEL_DATA = {
     "yunnan-zone2": {
       "name": "云南第二价区",
       "priceScope": "云南省第二价区（曲靖、楚雄、玉溪）汽、柴油最高零售价格（元/升）；县城及国省道加油站原则上执行同价区价格，乡镇站点可按规定地区差加价，实付价可能不同。",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "云南省发展和改革委员会",
-        "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+        "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.24,
+          "price": 8.02,
           "history": [
             {
               "date": "2026-04-22",
@@ -5316,11 +5856,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.24,
               "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.02,
+              "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
             }
           ]
         },
         "95": {
-          "price": 8.84,
+          "price": 8.6,
           "history": [
             {
               "date": "2026-04-22",
@@ -5396,6 +5941,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.84,
               "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.6,
+              "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
             }
           ]
         },
@@ -5404,7 +5954,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.84,
+          "price": 7.61,
           "history": [
             {
               "date": "2026-04-22",
@@ -5480,6 +6030,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.84,
               "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.61,
+              "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
             }
           ]
         }
@@ -5488,15 +6043,15 @@ window.BESFUEL_DATA = {
     "yunnan-zone4": {
       "name": "云南·普洱、保山、丽江",
       "priceScope": "云南省第四价区（普洱、保山、丽江）汽、柴油最高零售价格（元/升）",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "云南省发展和改革委员会",
-        "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+        "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.39,
+          "price": 8.17,
           "history": [
             {
               "date": "2025-08-27",
@@ -5637,11 +6192,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.39,
               "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.17,
+              "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
             }
           ]
         },
         "95": {
-          "price": 8.99,
+          "price": 8.76,
           "history": [
             {
               "date": "2025-08-27",
@@ -5782,6 +6342,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.99,
               "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.76,
+              "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
             }
           ]
         },
@@ -5790,7 +6355,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.01,
+          "price": 7.78,
           "history": [
             {
               "date": "2025-08-27",
@@ -5931,6 +6496,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.01,
               "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.78,
+              "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
             }
           ]
         }
@@ -5939,15 +6509,15 @@ window.BESFUEL_DATA = {
     "yunnan-zone5": {
       "name": "云南第五价区",
       "priceScope": "云南省第五价区（西双版纳、德宏、迪庆、怒江、临沧）汽、柴油最高零售价格（元/升）；加油站实付价可能不同。",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "云南省发展和改革委员会",
-        "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+        "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.45,
+          "price": 8.23,
           "history": [
             {
               "date": "2026-04-22",
@@ -6023,11 +6593,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.45,
               "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.23,
+              "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
             }
           ]
         },
         "95": {
-          "price": 9.05,
+          "price": 8.82,
           "history": [
             {
               "date": "2026-04-22",
@@ -6103,6 +6678,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 9.05,
               "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.82,
+              "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
             }
           ]
         },
@@ -6111,7 +6691,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.08,
+          "price": 7.85,
           "history": [
             {
               "date": "2026-04-22",
@@ -6187,6 +6767,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.08,
               "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.85,
+              "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
             }
           ]
         }
@@ -6195,15 +6780,15 @@ window.BESFUEL_DATA = {
     "yunnan-zone3": {
       "name": "云南·昭通、红河、文山、大理",
       "priceScope": "云南省发改委各地区汽柴油最高零售价格表中昭通、红河、文山、大理四州市所在价格组（元/升）；乡镇加价规则和加油站实付价以当地公告为准。",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "云南省发展和改革委员会",
-        "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+        "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.31,
+          "price": 8.09,
           "history": [
             {
               "date": "2026-04-22",
@@ -6279,11 +6864,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.31,
               "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.09,
+              "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
             }
           ]
         },
         "95": {
-          "price": 8.92,
+          "price": 8.68,
           "history": [
             {
               "date": "2026-04-22",
@@ -6359,6 +6949,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.92,
               "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.68,
+              "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
             }
           ]
         },
@@ -6367,7 +6962,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.93,
+          "price": 7.7,
           "history": [
             {
               "date": "2026-04-22",
@@ -6443,6 +7038,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.93,
               "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.7,
+              "sourceUrl": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html"
             }
           ]
         }
@@ -6451,15 +7051,15 @@ window.BESFUEL_DATA = {
     "shaanxi-midnorth": {
       "name": "陕西中北部（西安市区外）",
       "priceScope": "陕西省汽油中北部价区与柴油“其他价区”的交集（不含西安市区）：中北部汽油与西安市区同价，0号柴油按其他价区单列；加油站实付价可能不同。",
-      "checkedAt": "2026-10-29",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "陕西省发展和改革委员会",
-        "url": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202609/t20260924_3698846.html"
+        "url": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202612/t20261224_3742168.html"
       },
-      "effectiveLabel": "2026-09-24 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.49,
+          "price": 7.68,
           "history": [
             {
               "date": "2026-04-22",
@@ -6520,11 +7120,31 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.49,
               "sourceUrl": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202609/t20260924_3698846.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.76,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202610/t20261029_3707976.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.25,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261112_3724352.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.9,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261126_3728708.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.68,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202612/t20261224_3742168.html"
             }
           ]
         },
         "95": {
-          "price": 8.97,
+          "price": 8.11,
           "history": [
             {
               "date": "2026-04-22",
@@ -6585,6 +7205,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.97,
               "sourceUrl": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202609/t20260924_3698846.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 9.26,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202610/t20261029_3707976.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.72,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261112_3724352.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.35,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261126_3728708.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.11,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202612/t20261224_3742168.html"
             }
           ]
         },
@@ -6593,7 +7233,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.36,
+          "price": 7.52,
           "history": [
             {
               "date": "2026-04-22",
@@ -6654,6 +7294,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.36,
               "sourceUrl": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202609/t20260924_3698846.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.64,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202610/t20261029_3707976.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.11,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261112_3724352.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.75,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261126_3728708.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.52,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202612/t20261224_3742168.html"
             }
           ]
         }
@@ -6662,15 +7322,15 @@ window.BESFUEL_DATA = {
     "shaanxi-south": {
       "name": "陕西·陕南（汉中、安康、商洛）",
       "priceScope": "陕西省发改委公告的陕南汽油价区（汉中、安康、商洛）；0号柴油采用同一通告中西安市区以外的“其他价区”价格。均为最高零售价，加油站实付价可能不同。",
-      "checkedAt": "2026-10-29",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "陕西省发展和改革委员会",
-        "url": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202609/t20260924_3698846.html"
+        "url": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202612/t20261224_3742168.html"
       },
-      "effectiveLabel": "2026-09-24 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.57,
+          "price": 7.76,
           "history": [
             {
               "date": "2026-04-22",
@@ -6731,11 +7391,31 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.57,
               "sourceUrl": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202609/t20260924_3698846.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.84,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202610/t20261029_3707976.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.33,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261112_3724352.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.98,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261126_3728708.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.76,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202612/t20261224_3742168.html"
             }
           ]
         },
         "95": {
-          "price": 9.05,
+          "price": 8.2,
           "history": [
             {
               "date": "2026-04-22",
@@ -6796,6 +7476,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 9.05,
               "sourceUrl": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202609/t20260924_3698846.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 9.34,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202610/t20261029_3707976.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.8,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261112_3724352.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.43,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261126_3728708.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.2,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202612/t20261224_3742168.html"
             }
           ]
         },
@@ -6804,7 +7504,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.36,
+          "price": 7.52,
           "history": [
             {
               "date": "2026-04-22",
@@ -6865,6 +7565,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.36,
               "sourceUrl": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202609/t20260924_3698846.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.64,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202610/t20261029_3707976.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.11,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261112_3724352.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.75,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261126_3728708.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.52,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202612/t20261224_3742168.html"
             }
           ]
         }
@@ -6873,15 +7593,15 @@ window.BESFUEL_DATA = {
     "shaanxi-xian": {
       "name": "陕西·西安市区",
       "priceScope": "汽油采用陕西中北部价区（西安市场）的最高零售价；0 号柴油仅采用西安市区价，省内其他市场柴油价不同。单位：元/升。",
-      "checkedAt": "2026-10-29",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "陕西省发展和改革委员会",
-        "url": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202609/t20260924_3698846.html"
+        "url": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202612/t20261224_3742168.html"
       },
-      "effectiveLabel": "2026-09-24 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.49,
+          "price": 7.68,
           "history": [
             {
               "date": "2025-08-27",
@@ -6997,11 +7717,31 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.49,
               "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202609/t20260924_3698846.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.76,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202610/t20261029_3707976.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.25,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261112_3724352.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.9,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261126_3728708.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.68,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202612/t20261224_3742168.html"
             }
           ]
         },
         "95": {
-          "price": 8.97,
+          "price": 8.11,
           "history": [
             {
               "date": "2025-08-27",
@@ -7117,6 +7857,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.97,
               "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202609/t20260924_3698846.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 9.26,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202610/t20261029_3707976.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.72,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261112_3724352.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.35,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261126_3728708.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.11,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202612/t20261224_3742168.html"
             }
           ]
         },
@@ -7125,7 +7885,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.19,
+          "price": 7.35,
           "history": [
             {
               "date": "2025-08-27",
@@ -7241,6 +8001,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.19,
               "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202609/t20260924_3698846.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.47,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202610/t20261029_3707976.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 7.94,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261112_3724352.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.58,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261126_3728708.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.35,
+              "sourceUrl": "https://sndrc.shaanxi.gov.cn/sy/xwxx/gggg/202612/t20261224_3742168.html"
             }
           ]
         }
@@ -7261,15 +8041,15 @@ window.BESFUEL_DATA = {
     "qinghai-zone1": {
       "name": "青海第一价区",
       "priceScope": "青海省发改委价表中的第一价区汽、柴油最高零售价格（元/升）；价区所辖具体地区待省级正式划分文件复核，加油站实付价可能不同。",
-      "checkedAt": "2026-11-12",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "青海省发展和改革委员会",
-        "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202610/t20261030_92962.html"
+        "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202612/t20261224_93347.html"
       },
-      "effectiveLabel": "2026-10-29 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.85,
+          "price": 7.75,
           "history": [
             {
               "date": "2026-04-22",
@@ -7335,11 +8115,26 @@ window.BESFUEL_DATA = {
               "date": "2026-10-30",
               "price": 8.85,
               "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202610/t20261030_92962.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.33,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261112_93045.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.97,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.75,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202612/t20261224_93347.html"
             }
           ]
         },
         "95": {
-          "price": 9.48,
+          "price": 8.31,
           "history": [
             {
               "date": "2026-04-22",
@@ -7405,6 +8200,21 @@ window.BESFUEL_DATA = {
               "date": "2026-10-30",
               "price": 9.48,
               "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202610/t20261030_92962.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.93,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261112_93045.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.55,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.31,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202612/t20261224_93347.html"
             }
           ]
         },
@@ -7413,7 +8223,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.5,
+          "price": 7.38,
           "history": [
             {
               "date": "2026-04-22",
@@ -7479,6 +8289,21 @@ window.BESFUEL_DATA = {
               "date": "2026-10-30",
               "price": 8.5,
               "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202610/t20261030_92962.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 7.97,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261112_93045.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.61,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.38,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202612/t20261224_93347.html"
             }
           ]
         }
@@ -7487,15 +8312,15 @@ window.BESFUEL_DATA = {
     "qinghai-zone2": {
       "name": "青海·二价区",
       "priceScope": "青海省发改委价表中的第二价区汽、柴油最高零售价格（元/升）；价区所辖具体地区待省级正式划分文件复核，加油站实付价可能不同。",
-      "checkedAt": "2026-11-12",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "青海省发展和改革委员会",
-        "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202610/t20261030_92962.html"
+        "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202612/t20261224_93347.html"
       },
-      "effectiveLabel": "2026-10-29 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.94,
+          "price": 7.84,
           "history": [
             {
               "date": "2026-04-22",
@@ -7561,11 +8386,26 @@ window.BESFUEL_DATA = {
               "date": "2026-10-30",
               "price": 8.94,
               "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202610/t20261030_92962.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.42,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261112_93045.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.06,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.84,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202612/t20261224_93347.html"
             }
           ]
         },
         "95": {
-          "price": 9.58,
+          "price": 8.41,
           "history": [
             {
               "date": "2026-04-22",
@@ -7631,6 +8471,21 @@ window.BESFUEL_DATA = {
               "date": "2026-10-30",
               "price": 9.58,
               "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202610/t20261030_92962.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 9.02,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261112_93045.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.64,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.41,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202612/t20261224_93347.html"
             }
           ]
         },
@@ -7639,7 +8494,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.59,
+          "price": 7.47,
           "history": [
             {
               "date": "2026-04-22",
@@ -7705,6 +8560,21 @@ window.BESFUEL_DATA = {
               "date": "2026-10-30",
               "price": 8.59,
               "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202610/t20261030_92962.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.06,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261112_93045.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.7,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.47,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202612/t20261224_93347.html"
             }
           ]
         }
@@ -7713,15 +8583,15 @@ window.BESFUEL_DATA = {
     "qinghai-zone3": {
       "name": "青海·第三价区",
       "priceScope": "青海省发改委价表中的第三价区汽、柴油最高零售价格（元/升）；价区所辖具体地区待省级正式划分文件复核，加油站实付价可能不同。",
-      "checkedAt": "2026-10-29",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "青海省发展和改革委员会",
-        "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202609/t20260924_92769.html"
+        "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202612/t20261224_93347.html"
       },
-      "effectiveLabel": "2026-09-24 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.76,
+          "price": 7.95,
           "history": [
             {
               "date": "2025-08-27",
@@ -7847,11 +8717,31 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.76,
               "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202609/t20260924_92769.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 9.04,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202610/t20261030_92962.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.52,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261112_93045.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.17,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.95,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202612/t20261224_93347.html"
             }
           ]
         },
         "95": {
-          "price": 9.39,
+          "price": 8.52,
           "history": [
             {
               "date": "2025-08-27",
@@ -7977,6 +8867,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 9.39,
               "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202609/t20260924_92769.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 9.69,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202610/t20261030_92962.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 9.14,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261112_93045.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.76,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.52,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202612/t20261224_93347.html"
             }
           ]
         },
@@ -7985,7 +8895,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.42,
+          "price": 7.58,
           "history": [
             {
               "date": "2025-08-27",
@@ -8111,6 +9021,26 @@ window.BESFUEL_DATA = {
               "date": "2026-09-25",
               "price": 8.42,
               "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202609/t20260924_92769.html"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.7,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202610/t20261030_92962.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.17,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261112_93045.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.81,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.58,
+              "sourceUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202612/t20261224_93347.html"
             }
           ]
         }
@@ -8375,15 +9305,15 @@ window.BESFUEL_DATA = {
     "anhui": {
       "name": "安徽",
       "priceScope": "安徽省汽、柴油最高零售价格（元/升）；省发改委统一发布全省价格表，加油站实付价可能不同。",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "安徽省发展和改革委员会",
-        "url": "https://fzggw.ah.gov.cn/ywdt/tzgg/150746201.html"
+        "url": "https://fzggw.ah.gov.cn/ywdt/tzgg/150774621.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 7.97,
+          "price": 7.75,
           "history": [
             {
               "date": "2026-01-21",
@@ -8489,11 +9419,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.97,
               "sourceUrl": "https://fzggw.ah.gov.cn/ywdt/tzgg/150746201.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.75,
+              "sourceUrl": "https://fzggw.ah.gov.cn/ywdt/tzgg/150774621.html"
             }
           ]
         },
         "95": {
-          "price": 8.52,
+          "price": 8.29,
           "history": [
             {
               "date": "2026-01-21",
@@ -8599,6 +9534,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.52,
               "sourceUrl": "https://fzggw.ah.gov.cn/ywdt/tzgg/150746201.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.29,
+              "sourceUrl": "https://fzggw.ah.gov.cn/ywdt/tzgg/150774621.html"
             }
           ]
         },
@@ -8607,7 +9547,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.73,
+          "price": 7.49,
           "history": [
             {
               "date": "2026-01-21",
@@ -8713,6 +9653,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.73,
               "sourceUrl": "https://fzggw.ah.gov.cn/ywdt/tzgg/150746201.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.49,
+              "sourceUrl": "https://fzggw.ah.gov.cn/ywdt/tzgg/150774621.html"
             }
           ]
         }
@@ -9233,15 +10178,15 @@ window.BESFUEL_DATA = {
     "henan": {
       "name": "河南",
       "priceScope": "河南省国VIB车用乙醇汽油和国VI车用柴油最高零售价格（元/升）；加油站可在最高价以内自主定价。",
-      "checkedAt": "2026-11-12",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "河南省发展和改革委员会",
-        "url": "https://fgw.henan.gov.cn/2026/10-29/3442609.html"
+        "url": "https://fgw.henan.gov.cn/2026/12-24/3462673.html"
       },
-      "effectiveLabel": "2026-10-29 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.9,
+          "price": 7.8,
           "history": [
             {
               "date": "2026-01-21",
@@ -9337,11 +10282,26 @@ window.BESFUEL_DATA = {
               "date": "2026-10-30",
               "price": 8.9,
               "sourceUrl": "https://fgw.henan.gov.cn/2026/10-29/3442609.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.38,
+              "sourceUrl": "https://fgw.henan.gov.cn/2026/11-12/3447004.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.02,
+              "sourceUrl": "https://fgw.henan.gov.cn/2026/11-26/3452362.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.8,
+              "sourceUrl": "https://fgw.henan.gov.cn/2026/12-24/3462673.html"
             }
           ]
         },
         "95": {
-          "price": 9.5,
+          "price": 8.33,
           "history": [
             {
               "date": "2026-01-21",
@@ -9437,6 +10397,21 @@ window.BESFUEL_DATA = {
               "date": "2026-10-30",
               "price": 9.5,
               "sourceUrl": "https://fgw.henan.gov.cn/2026/10-29/3442609.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.95,
+              "sourceUrl": "https://fgw.henan.gov.cn/2026/11-12/3447004.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.57,
+              "sourceUrl": "https://fgw.henan.gov.cn/2026/11-26/3452362.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.33,
+              "sourceUrl": "https://fgw.henan.gov.cn/2026/12-24/3462673.html"
             }
           ]
         },
@@ -9445,7 +10420,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.58,
+          "price": 7.44,
           "history": [
             {
               "date": "2026-01-21",
@@ -9541,6 +10516,21 @@ window.BESFUEL_DATA = {
               "date": "2026-10-30",
               "price": 8.58,
               "sourceUrl": "https://fgw.henan.gov.cn/2026/10-29/3442609.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.04,
+              "sourceUrl": "https://fgw.henan.gov.cn/2026/11-12/3447004.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.67,
+              "sourceUrl": "https://fgw.henan.gov.cn/2026/11-26/3452362.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.44,
+              "sourceUrl": "https://fgw.henan.gov.cn/2026/12-24/3462673.html"
             }
           ]
         }
@@ -9549,15 +10539,15 @@ window.BESFUEL_DATA = {
     "shandong": {
       "name": "山东",
       "priceScope": "山东省公布的汽、柴油最高零售价格（元/升）；省级公告仅列全省一张价格表，未另列市县价区；加油站实付价可能不同。",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "威海市发展和改革委员会（山东省价表）",
-        "url": "https://fgw.weihai.gov.cn/art/2026/11/26/art_53887_6770765.html"
+        "url": "https://fgw.weihai.gov.cn/art/2026/12/24/art_53887_6836346.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 7.98,
+          "price": 7.76,
           "history": [
             {
               "date": "2026-04-22",
@@ -9633,11 +10623,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.98,
               "sourceUrl": "https://fgw.weihai.gov.cn/art/2026/11/26/art_53887_6770765.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.76,
+              "sourceUrl": "https://fgw.weihai.gov.cn/art/2026/12/24/art_53887_6836346.html"
             }
           ]
         },
         "95": {
-          "price": 8.56,
+          "price": 8.32,
           "history": [
             {
               "date": "2026-04-22",
@@ -9713,6 +10708,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.56,
               "sourceUrl": "https://fgw.weihai.gov.cn/art/2026/11/26/art_53887_6770765.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.32,
+              "sourceUrl": "https://fgw.weihai.gov.cn/art/2026/12/24/art_53887_6836346.html"
             }
           ]
         },
@@ -9721,7 +10721,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.6,
+          "price": 7.37,
           "history": [
             {
               "date": "2026-04-22",
@@ -9797,6 +10797,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.6,
               "sourceUrl": "https://fgw.weihai.gov.cn/art/2026/11/26/art_53887_6770765.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.37,
+              "sourceUrl": "https://fgw.weihai.gov.cn/art/2026/12/24/art_53887_6836346.html"
             }
           ]
         }
@@ -9805,15 +10810,15 @@ window.BESFUEL_DATA = {
     "ningxia": {
       "name": "宁夏",
       "priceScope": "宁夏市场车用汽油、柴油最高零售价格（元/升）；加油站实付价可能不同。",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "宁夏回族自治区发展和改革委员会",
-        "url": "https://fzggw.nx.gov.cn/tzgg/202611/t20261126_5417049.html"
+        "url": "https://fzggw.nx.gov.cn/tzgg/202612/t20261224_5444812.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 7.91,
+          "price": 7.7,
           "history": [
             {
               "date": "2026-01-21",
@@ -9919,11 +10924,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.91,
               "sourceUrl": "https://fzggw.nx.gov.cn/tzgg/202611/t20261126_5417049.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.7,
+              "sourceUrl": "https://fzggw.nx.gov.cn/tzgg/202612/t20261224_5444812.html"
             }
           ]
         },
         "95": {
-          "price": 8.36,
+          "price": 8.13,
           "history": [
             {
               "date": "2026-01-21",
@@ -10029,6 +11039,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.36,
               "sourceUrl": "https://fzggw.nx.gov.cn/tzgg/202611/t20261126_5417049.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.13,
+              "sourceUrl": "https://fzggw.nx.gov.cn/tzgg/202612/t20261224_5444812.html"
             }
           ]
         },
@@ -10037,7 +11052,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.57,
+          "price": 7.34,
           "history": [
             {
               "date": "2026-01-21",
@@ -10143,6 +11158,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.57,
               "sourceUrl": "https://fzggw.nx.gov.cn/tzgg/202611/t20261126_5417049.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.34,
+              "sourceUrl": "https://fzggw.nx.gov.cn/tzgg/202612/t20261224_5444812.html"
             }
           ]
         }
@@ -10151,15 +11171,15 @@ window.BESFUEL_DATA = {
     "chongqing": {
       "name": "重庆",
       "priceScope": "重庆市公布的全市汽、柴油最高零售价格（元/升）；市发改委公告只有一张全市价表，未列区县价区；加油站实付价可能不同。",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "重庆市发展和改革委员会",
-        "url": "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgzc/202611/t20261126_16478595.html"
+        "url": "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgzc/202612/t20261224_16830202.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.08,
+          "price": 7.86,
           "history": [
             {
               "date": "2026-04-22",
@@ -10235,11 +11255,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.08,
               "sourceUrl": "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgzc/202611/t20261126_16478595.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.86,
+              "sourceUrl": "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgzc/202612/t20261224_16830202.html"
             }
           ]
         },
         "95": {
-          "price": 8.53,
+          "price": 8.3,
           "history": [
             {
               "date": "2026-04-22",
@@ -10315,6 +11340,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.53,
               "sourceUrl": "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgzc/202611/t20261126_16478595.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.3,
+              "sourceUrl": "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgzc/202612/t20261224_16830202.html"
             }
           ]
         },
@@ -10323,7 +11353,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.75,
+          "price": 7.52,
           "history": [
             {
               "date": "2026-04-22",
@@ -10399,6 +11429,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.75,
               "sourceUrl": "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgzc/202611/t20261126_16478595.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.52,
+              "sourceUrl": "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgzc/202612/t20261224_16830202.html"
             }
           ]
         }
@@ -10407,15 +11442,15 @@ window.BESFUEL_DATA = {
     "xinjiang-karamay-main": {
       "name": "新疆·克拉玛依（克拉玛依、白碱滩、乌尔禾）",
       "priceScope": "克拉玛依市克拉玛依区、白碱滩区、乌尔禾区各加油站成品油最高零售价格（元/升）；实付价可能不同。",
-      "checkedAt": "2026-11-26",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "克拉玛依市发展和改革委员会",
-        "url": "https://www.klmy.gov.cn/klmys/c100186/202611/e0b343e3f0b04e09a798d53bd03c36bd.shtml"
+        "url": "https://www.klmy.gov.cn/klmys/c100186/202612/00826daaf65e4133b67400a4f9532514.shtml"
       },
-      "effectiveLabel": "2026-11-12 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.24,
+          "price": 7.68,
           "history": [
             {
               "date": "2026-01-21",
@@ -10516,11 +11551,21 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 8.24,
               "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202611/e0b343e3f0b04e09a798d53bd03c36bd.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.91,
+              "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202611/fa8cdc4f16b94507bf98062b65811ecc.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.68,
+              "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202612/00826daaf65e4133b67400a4f9532514.shtml"
             }
           ]
         },
         "95": {
-          "price": 8.87,
+          "price": 8.27,
           "history": [
             {
               "date": "2026-01-21",
@@ -10621,6 +11666,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 8.87,
               "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202611/e0b343e3f0b04e09a798d53bd03c36bd.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.51,
+              "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202611/fa8cdc4f16b94507bf98062b65811ecc.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.27,
+              "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202612/00826daaf65e4133b67400a4f9532514.shtml"
             }
           ]
         },
@@ -10629,7 +11684,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.93,
+          "price": 7.34,
           "history": [
             {
               "date": "2026-01-21",
@@ -10730,6 +11785,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 7.93,
               "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202611/e0b343e3f0b04e09a798d53bd03c36bd.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.57,
+              "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202611/fa8cdc4f16b94507bf98062b65811ecc.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.34,
+              "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202612/00826daaf65e4133b67400a4f9532514.shtml"
             }
           ]
         }
@@ -10738,15 +11803,15 @@ window.BESFUEL_DATA = {
     "xinjiang-dushanzi": {
       "name": "新疆·克拉玛依（独山子区）",
       "priceScope": "克拉玛依市独山子区加油站成品油最高零售价格（元/升）；依市发改委公告独山子区列核录，0号柴油价格不同于克拉玛依、白碱滩、乌尔禾区。实际成交价可能不同。",
-      "checkedAt": "2026-11-26",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "克拉玛依市发展和改革委员会",
-        "url": "https://www.klmy.gov.cn/klmys/c100186/202611/e0b343e3f0b04e09a798d53bd03c36bd.shtml"
+        "url": "https://www.klmy.gov.cn/klmys/c100186/202612/00826daaf65e4133b67400a4f9532514.shtml"
       },
-      "effectiveLabel": "2026-11-12 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.24,
+          "price": 7.68,
           "history": [
             {
               "date": "2026-04-22",
@@ -10817,11 +11882,21 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 8.24,
               "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202611/e0b343e3f0b04e09a798d53bd03c36bd.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.91,
+              "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202611/fa8cdc4f16b94507bf98062b65811ecc.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.68,
+              "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202612/00826daaf65e4133b67400a4f9532514.shtml"
             }
           ]
         },
         "95": {
-          "price": 8.87,
+          "price": 8.27,
           "history": [
             {
               "date": "2026-04-22",
@@ -10892,6 +11967,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 8.87,
               "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202611/e0b343e3f0b04e09a798d53bd03c36bd.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.51,
+              "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202611/fa8cdc4f16b94507bf98062b65811ecc.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.27,
+              "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202612/00826daaf65e4133b67400a4f9532514.shtml"
             }
           ]
         },
@@ -10900,7 +11985,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.75,
+          "price": 7.25,
           "history": [
             {
               "date": "2026-04-22",
@@ -10971,6 +12056,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-13",
               "price": 7.75,
               "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202611/e0b343e3f0b04e09a798d53bd03c36bd.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.48,
+              "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202611/fa8cdc4f16b94507bf98062b65811ecc.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.25,
+              "sourceUrl": "https://www.klmy.gov.cn/klmys/c100186/202612/00826daaf65e4133b67400a4f9532514.shtml"
             }
           ]
         }
@@ -10979,15 +12074,15 @@ window.BESFUEL_DATA = {
     "zhejiang": {
       "name": "浙江",
       "priceScope": "浙江省公布的成品油最高零售价格（元/升）；已核公告未列省内分价区。",
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "浙江省发展和改革委员会",
-        "url": "https://fzggw.zj.gov.cn/col/col1632199/cpyjg/art/2026/art_6bc9062b06be4b61b6a7549c8c7099b1.html"
+        "url": "https://fzggw.zj.gov.cn/col/col1632199/cpyjg/art/2026/art_f85990111b1147c1aca8f4b842595e2b.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 7.99,
+          "price": 7.77,
           "history": [
             {
               "date": "2026-04-22",
@@ -11063,11 +12158,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.99,
               "sourceUrl": "https://fzggw.zj.gov.cn/col/col1632199/cpyjg/art/2026/art_6bc9062b06be4b61b6a7549c8c7099b1.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.77,
+              "sourceUrl": "https://fzggw.zj.gov.cn/col/col1632199/cpyjg/art/2026/art_f85990111b1147c1aca8f4b842595e2b.html"
             }
           ]
         },
         "95": {
-          "price": 8.49,
+          "price": 8.26,
           "history": [
             {
               "date": "2026-04-22",
@@ -11143,6 +12243,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.49,
               "sourceUrl": "https://fzggw.zj.gov.cn/col/col1632199/cpyjg/art/2026/art_6bc9062b06be4b61b6a7549c8c7099b1.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.26,
+              "sourceUrl": "https://fzggw.zj.gov.cn/col/col1632199/cpyjg/art/2026/art_f85990111b1147c1aca8f4b842595e2b.html"
             }
           ]
         },
@@ -11151,7 +12256,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.67,
+          "price": 7.44,
           "history": [
             {
               "date": "2026-04-22",
@@ -11227,29 +12332,34 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.67,
               "sourceUrl": "https://fzggw.zj.gov.cn/col/col1632199/cpyjg/art/2026/art_6bc9062b06be4b61b6a7549c8c7099b1.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.44,
+              "sourceUrl": "https://fzggw.zj.gov.cn/col/col1632199/cpyjg/art/2026/art_f85990111b1147c1aca8f4b842595e2b.html"
             }
           ]
         }
       },
       "latestNotice": {
         "kind": "adjusted",
-        "date": "2026-11-26",
+        "date": "2026-12-24",
         "title": "浙江成品油价格调整",
-        "sourceUrl": "https://fzggw.zj.gov.cn/col/col1632199/cpyjg/art/2026/art_6bc9062b06be4b61b6a7549c8c7099b1.html"
+        "sourceUrl": "https://fzggw.zj.gov.cn/col/col1632199/cpyjg/art/2026/art_f85990111b1147c1aca8f4b842595e2b.html"
       }
     },
     "hunan": {
       "name": "湖南",
       "priceScope": "湖南省成品油全省统一最高零售价格（元/升）。",
-      "checkedAt": "2026-11-12",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "湖南省发展和改革委员会",
-        "url": "https://fgw.hunan.gov.cn/fgw/jggb11/202610/t20261029_34090753.html"
+        "url": "https://fgw.hunan.gov.cn/fgw/jggb11/202612/t20261224_34134530.html"
       },
-      "effectiveLabel": "2026-10-29 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.83,
+          "price": 7.75,
           "history": [
             {
               "date": "2026-08-15",
@@ -11275,11 +12385,26 @@ window.BESFUEL_DATA = {
               "date": "2026-10-30",
               "price": 8.83,
               "sourceUrl": "https://fgw.hunan.gov.cn/fgw/jggb11/202610/t20261029_34090753.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.31,
+              "sourceUrl": "https://fgw.hunan.gov.cn/fgw/jggb11/202611/t20261112_34100980.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.96,
+              "sourceUrl": "https://fgw.hunan.gov.cn/fgw/jggb11/202611/t20261126_34112831.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.75,
+              "sourceUrl": "https://fgw.hunan.gov.cn/fgw/jggb11/202612/t20261224_34134530.html"
             }
           ]
         },
         "95": {
-          "price": 9.38,
+          "price": 8.23,
           "history": [
             {
               "date": "2026-08-15",
@@ -11305,6 +12430,21 @@ window.BESFUEL_DATA = {
               "date": "2026-10-30",
               "price": 9.38,
               "sourceUrl": "https://fgw.hunan.gov.cn/fgw/jggb11/202610/t20261029_34090753.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.84,
+              "sourceUrl": "https://fgw.hunan.gov.cn/fgw/jggb11/202611/t20261112_34100980.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.47,
+              "sourceUrl": "https://fgw.hunan.gov.cn/fgw/jggb11/202611/t20261126_34112831.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.23,
+              "sourceUrl": "https://fgw.hunan.gov.cn/fgw/jggb11/202612/t20261224_34134530.html"
             }
           ]
         },
@@ -11313,7 +12453,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 8.66,
+          "price": 7.52,
           "history": [
             {
               "date": "2026-08-15",
@@ -11339,6 +12479,21 @@ window.BESFUEL_DATA = {
               "date": "2026-10-30",
               "price": 8.66,
               "sourceUrl": "https://fgw.hunan.gov.cn/fgw/jggb11/202610/t20261029_34090753.html"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.12,
+              "sourceUrl": "https://fgw.hunan.gov.cn/fgw/jggb11/202611/t20261112_34100980.html"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.76,
+              "sourceUrl": "https://fgw.hunan.gov.cn/fgw/jggb11/202611/t20261126_34112831.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.52,
+              "sourceUrl": "https://fgw.hunan.gov.cn/fgw/jggb11/202612/t20261224_34134530.html"
             }
           ]
         }
@@ -11347,15 +12502,15 @@ window.BESFUEL_DATA = {
     "hainan": {
       "name": "海南",
       "priceScope": "海南省汽、柴油最高零售价格（元/升）。汽油每升含 1.05 元车辆通行附加费，0 号柴油未含车辆通行附加费。",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "海南省发展和改革委员会",
-        "url": "https://plan.hainan.gov.cn/sfgw/gzdt/202611/e8c80f942a17402f96a49e8857d7e8fb.shtml"
+        "url": "https://plan.hainan.gov.cn/sfgw/gzdt/202612/a469a6d1cf334b98b10223f0cab274f8.shtml"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 9.13,
+          "price": 8.91,
           "history": [
             {
               "date": "2026-08-29",
@@ -11386,11 +12541,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 9.13,
               "sourceUrl": "https://plan.hainan.gov.cn/sfgw/gzdt/202611/e8c80f942a17402f96a49e8857d7e8fb.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.91,
+              "sourceUrl": "https://plan.hainan.gov.cn/sfgw/gzdt/202612/a469a6d1cf334b98b10223f0cab274f8.shtml"
             }
           ]
         },
         "95": {
-          "price": 9.7,
+          "price": 9.46,
           "history": [
             {
               "date": "2026-08-29",
@@ -11421,6 +12581,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 9.7,
               "sourceUrl": "https://plan.hainan.gov.cn/sfgw/gzdt/202611/e8c80f942a17402f96a49e8857d7e8fb.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 9.46,
+              "sourceUrl": "https://plan.hainan.gov.cn/sfgw/gzdt/202612/a469a6d1cf334b98b10223f0cab274f8.shtml"
             }
           ]
         },
@@ -11429,7 +12594,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.77,
+          "price": 7.54,
           "history": [
             {
               "date": "2026-08-29",
@@ -11460,6 +12625,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.77,
               "sourceUrl": "https://plan.hainan.gov.cn/sfgw/gzdt/202611/e8c80f942a17402f96a49e8857d7e8fb.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.54,
+              "sourceUrl": "https://plan.hainan.gov.cn/sfgw/gzdt/202612/a469a6d1cf334b98b10223f0cab274f8.shtml"
             }
           ]
         }
@@ -11468,15 +12638,15 @@ window.BESFUEL_DATA = {
     "jiangxi": {
       "name": "江西",
       "priceScope": "江西省汽、柴油最高零售价格（元/升），含消费税、增值税、城建税和教育费附加。",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "江西省发展和改革委员会",
-        "url": "https://drc.jiangxi.gov.cn/jxsfzhggwyh/col/col14590/content/content_2125862322743283712.html"
+        "url": "https://drc.jiangxi.gov.cn/jxsfzhggwyh/col/col14590/content/content_2136010652162162688.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 7.98,
+          "price": 7.76,
           "history": [
             {
               "date": "2026-09-12",
@@ -11502,11 +12672,16 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.98,
               "sourceUrl": "https://drc.jiangxi.gov.cn/jxsfzhggwyh/col/col14590/content/content_2125862322743283712.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.76,
+              "sourceUrl": "https://drc.jiangxi.gov.cn/jxsfzhggwyh/col/col14590/content/content_2136010652162162688.html"
             }
           ]
         },
         "95": {
-          "price": 8.56,
+          "price": 8.33,
           "history": [
             {
               "date": "2026-09-12",
@@ -11532,6 +12707,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 8.56,
               "sourceUrl": "https://drc.jiangxi.gov.cn/jxsfzhggwyh/col/col14590/content/content_2125862322743283712.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.33,
+              "sourceUrl": "https://drc.jiangxi.gov.cn/jxsfzhggwyh/col/col14590/content/content_2136010652162162688.html"
             }
           ]
         },
@@ -11540,7 +12720,7 @@ window.BESFUEL_DATA = {
           "history": []
         },
         "diesel": {
-          "price": 7.74,
+          "price": 7.5,
           "history": [
             {
               "date": "2026-09-12",
@@ -11566,6 +12746,11 @@ window.BESFUEL_DATA = {
               "date": "2026-11-27",
               "price": 7.74,
               "sourceUrl": "https://drc.jiangxi.gov.cn/jxsfzhggwyh/col/col14590/content/content_2125862322743283712.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.5,
+              "sourceUrl": "https://drc.jiangxi.gov.cn/jxsfzhggwyh/col/col14590/content/content_2136010652162162688.html"
             }
           ]
         }
@@ -11586,6 +12771,18 @@ window.BESFUEL_DATA = {
         "kind": "adjusted"
       }
     },
-    "forecast": {}
+    "forecast": {},
+    "unchangedNotices": [
+      {
+        "date": "2026-10-15",
+        "kind": "unchanged",
+        "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202610/t20261015_1408170.html"
+      },
+      {
+        "date": "2026-12-10",
+        "kind": "unchanged",
+        "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261210_1410525.html"
+      }
+    ]
   }
 };

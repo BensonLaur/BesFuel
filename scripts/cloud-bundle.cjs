@@ -16,7 +16,7 @@ function loadModules(directory) {
     .map(name => require(path.join(__dirname, directory, name)));
 }
 function adapterDigest() {
-  const files = ["update-regions.cjs", "check-monitors.cjs", "validate-data.cjs", "next-window.cjs", "date-utils.cjs", "nmg-unchanged.cjs", "source-transport.cjs",
+  const files = ["update-regions.cjs", "check-monitors.cjs", "validate-data.cjs", "next-window.cjs", "date-utils.cjs", "nmg-unchanged.cjs", "notice-format.cjs", "source-transport.cjs",
     ...["sources", "monitors"].flatMap(dir => fs.readdirSync(path.join(__dirname, dir)).filter(name => name.endsWith(".cjs")).map(name => `${dir}/${name}`))].sort();
   const hash = crypto.createHash("sha256");
   for (const file of files) hash.update(file + "\n" + fs.readFileSync(path.join(__dirname, file), "utf8").replace(/\r\n/g, "\n") + "\n");
@@ -52,15 +52,18 @@ function validateLatest(latest, module, today) {
     if (latest[name] !== undefined) assert.equal(typeof latest[name], "boolean", `${module.id}: FC 复核状态无效`);
   }
 }
+// Temporary rolling upgrade. Accept only the deployed revision and exact
+// old/new parser pair. Its failed adapters are re-read on the publisher.
+function productionBundle(bundle) {
+  return bundle.revision === "b6574c0837a720f6b98276fa89e3cffb0fb7f8a7" &&
+    bundle.adapterDigest === "7829b5e8185c0189d1e26015b214cdcc3f6f57d105d7a961f5fce45d425713ae" &&
+    adapterDigest() === "4fdc40c1b326f8ea4c21600d2e479be786000e1e6797c6a87a063d1c21fcb8be" &&
+    require("./cloud-extra.cjs").extraDigest() === "2f4227d49006c256c33fe5d4bb47ea8123d20057f1bad51a8c9ee1a16af64d08";
+}
 function validateBundle(bundle, { now = new Date(), maxAgeMs = MAX_AGE_MS, sources = loadModules("sources"), monitors = loadModules("monitors") } = {}) {
   assert.equal(bundle?.format, "besfuel-regions-v1", "FC 快照格式不符");
   const localDigest = adapterDigest();
-  // Only the publishing-side national calendar changed. Pin BOTH ends of this
-  // migration: any future adapter edit invalidates it. Remove on the next FC rollout.
-  const calendarMigration = localDigest === "7acb5d9fda2f394feecfdb55dc273c5c29dcfff9781f2652b119100957469828" &&
-    bundle.revision === "b6574c0837a720f6b98276fa89e3cffb0fb7f8a7" &&
-    bundle.adapterDigest === "7829b5e8185c0189d1e26015b214cdcc3f6f57d105d7a961f5fce45d425713ae";
-  assert.ok(bundle.adapterDigest === localDigest || calendarMigration, "FC 采集代码与仓库校验规则不一致，请重新部署 FC 包");
+  assert.ok(bundle.adapterDigest === localDigest || productionBundle(bundle), "FC 采集代码与仓库校验规则不一致，请重新部署 FC 包");
   assert.match(bundle.revision, /^[0-9a-f]{40}$/, "FC 代码版本无效");
   const started = timestamp(bundle.startedAt), generated = timestamp(bundle.generatedAt);
   assert.ok(generated >= started && generated - started <= 16 * 60 * 1000, "FC 运行时间无效");
@@ -83,6 +86,31 @@ function validateBundle(bundle, { now = new Date(), maxAgeMs = MAX_AGE_MS, sourc
   assert.deepEqual(bundle.counts, { sources: counts(bundle.sources), monitors: counts(bundle.monitors) }, "FC 汇总与逐项结果不一致");
   return bundle;
 }
+// These official tables list every zone in the province. Some parallel
+// columns lag or drop the bulletin off page one. A sibling can only confirm
+// a table already reviewed for this exact zone, never supply another price.
+function reconcileReviewedTables(results, data) {
+  for (const ids of [["shaanxi-xian", "shaanxi-south", "shaanxi-midnorth"],
+    ["qinghai-zone1", "qinghai-zone2", "qinghai-zone3"]]) {
+    const group = results.filter(item => ids.includes(item.id));
+    for (const item of group) {
+      const stored = data.regions[item.id];
+      if (!stored) continue;
+      const match = group.find(row => row.ok && !row.confirmedBy && row.latest.imageUrl &&
+        row.latest.url === stored.source.url &&
+        row.latest.publishedDate === stored.effectiveLabel.slice(0, 10));
+      if (!match || match.id === item.id || match.latest.prices || match.latest.requiresManualCoefficientReview) continue;
+      const missingList = !item.ok && /列表没有可核验油价公告|列表没有成品油价格通告/.test(item.error);
+      if (!missingList && (!item.ok || item.latest.publishedDate >= match.latest.publishedDate)) continue;
+      const latest = { url: match.latest.url, publishedDate: match.latest.publishedDate,
+        imageUrl: match.latest.imageUrl, requiresManualPriceReview: true };
+      Object.assign(item, { ok: true, latest, needsReview: false, stored: true, confirmedBy: match.id });
+      delete item.failure;
+      delete item.error;
+    }
+  }
+}
+
 function applyBundle(bundle, initial, options = {}) {
   const sources = options.sources || loadModules("sources"), monitors = options.monitors || loadModules("monitors");
   validateBundle(bundle, { ...options, sources, monitors });
@@ -105,6 +133,7 @@ function applyBundle(bundle, initial, options = {}) {
     classifyMonitor(monitors.find(monitor => monitor.id === result.id), structuredClone(result.latest), data) : structuredClone(result));
   // Apply only evidence-backed changes to the current checkout. Never replace
   // the whole snapshot with the older baseline shipped inside the FC package.
+  reconcileReviewedTables(monitorResults, data);
   data = refreshMonitorDates(data, monitorResults, today).data;
   validateSnapshot(data);
   return { data, sources: sourceResults, monitors: monitorResults };
@@ -123,4 +152,4 @@ async function collectBundle({ initial, sources = loadModules("sources"), monito
   validateBundle(bundle, { sources, monitors, now: now() });
   return bundle;
 }
-module.exports = { MAX_BYTES, MAX_AGE_MS, loadModules, adapterDigest, validateBundle, applyBundle, collectBundle };
+module.exports = { MAX_BYTES, MAX_AGE_MS, loadModules, adapterDigest, productionBundle, validateBundle, applyBundle, collectBundle };

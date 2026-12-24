@@ -1,0 +1,49 @@
+{
+  "id": "qinghai-zone1",
+  "name": "青海第一价区",
+  "sourceName": "青海省发展和改革委员会",
+  "priceScope": "青海省发改委价表中的第一价区汽、柴油最高零售价格（元/升）；价区所辖具体地区待省级正式划分文件复核，加油站实付价可能不同。",
+  "allowedHostnames": [
+    "fgw.qinghai.gov.cn"
+  ],
+  "unit": "元/升",
+  "checkedAt": "2026-12-25",
+  "notices": [
+    {
+      "publishedDate": "2026-11-12",
+      "effectiveDate": "2026-11-13",
+      "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261112_93045.html",
+      "imageUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/W020261112623845149142.png",
+      "imageSha256": "5c9de72d0477dfbf8f89c0d1f511a5def7fe42d8878e680a28ddb3857ed51742",
+      "prices": {
+        "92": 8.33,
+        "95": 8.93,
+        "diesel": 7.97
+      }
+    },
+    {
+      "publishedDate": "2026-11-26",
+      "effectiveDate": "2026-11-27",
+      "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html",
+      "imageUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/W020261126608311326756.png",
+      "imageSha256": "de2b2ff6ac5146c6c53776e0af7699dee4ca353c45fc3a5d5f77dd193ae71dfb",
+      "prices": {
+        "92": 7.97,
+        "95": 8.55,
+        "diesel": 7.61
+      }
+    },
+    {
+      "publishedDate": "2026-12-24",
+      "effectiveDate": "2026-12-25",
+      "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202612/t20261224_93347.html",
+      "imageUrl": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202612/W020261224633322251276.png",
+      "imageSha256": "97cb2250996e22b30dfa824282394df6b8d6a83a1cf6b46f3da1249b166e79ac",
+      "prices": {
+        "92": 7.75,
+        "95": 8.31,
+        "diesel": 7.38
+      }
+    }
+  ]
+}

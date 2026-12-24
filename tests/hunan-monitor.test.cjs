@@ -78,3 +78,17 @@ test('reads the price column card markup without executing its embedded scripts'
     <small><img src="icon.png">2026-09-24</small><span><script>${' '.repeat(400)}throw new Error('never execute')</script>${title}</span></a>` : (await base.getText(url)).replace('发布日期：', '发文日期：');
   assert.equal((await monitor.collect({ getText, today: '2026-10-22' })).url, NOTICE);
 });
+
+test('湖南兼容全角日期及带日期的附件名，仍核对附件日期、格式和所属公告', async () => {
+  const load = (label, url) => monitor.collect({
+    today: '2026-09-25',
+    getText: async address => address === LIST ? list([NOTICE, '２０２６年９月２４日']) :
+      article({ xls: url }).replace('销售价格表.xls', label),
+  });
+  const xlsx = XLS + 'x';
+  assert.equal((await load('销售价格表0924.xls', XLS)).attachmentUrl, XLS);
+  assert.equal((await load('销售价格表.xlsx', xlsx)).attachmentUrl, xlsx);
+  await assert.rejects(load('销售价格表0925.xls', XLS), /链接缺失/);
+  await assert.rejects(load('销售价格表.xlsx', XLS), /扩展名/);
+  await assert.rejects(load('销售价格表.xlsx', xlsx.replace('/34071920/', '/34071921/')), /不是该公告/);
+});
