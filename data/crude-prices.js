@@ -2,7 +2,7 @@
 window.BESFUEL_CRUDE_DATA = {
   "version": 1,
   "usage": "third-party-reference",
-  "updatedAt": "2026-12-23T18:50:37.659Z",
+  "updatedAt": "2026-12-24T08:29:55.221Z",
   "series": {
     "wti": {
       "name": "WTI 原油",
@@ -12,12 +12,8 @@ window.BESFUEL_CRUDE_DATA = {
       "currency": "USD",
       "unit": "barrel",
       "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-12-23T18:50:37.659Z",
+      "fetchedAt": "2026-12-24T08:29:55.221Z",
       "history": [
-        {
-          "date": "2026-03-18",
-          "price": 99.05
-        },
         {
           "date": "2026-03-19",
           "price": 94.59
@@ -809,11 +805,15 @@ window.BESFUEL_CRUDE_DATA = {
         {
           "date": "2026-12-22",
           "price": 84.52
+        },
+        {
+          "date": "2026-12-23",
+          "price": 81.18
         }
       ],
       "intraday": {
-        "date": "2026-12-23",
-        "price": 81.15
+        "date": "2026-12-24",
+        "price": 80.86
       }
     },
     "brent": {
@@ -824,12 +824,8 @@ window.BESFUEL_CRUDE_DATA = {
       "currency": "USD",
       "unit": "barrel",
       "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-12-23T18:50:37.659Z",
+      "fetchedAt": "2026-12-24T08:29:55.221Z",
       "history": [
-        {
-          "date": "2026-03-18",
-          "price": 105.06
-        },
         {
           "date": "2026-03-19",
           "price": 103.07
@@ -1621,18 +1617,22 @@ window.BESFUEL_CRUDE_DATA = {
         {
           "date": "2026-12-22",
           "price": 91.43
+        },
+        {
+          "date": "2026-12-23",
+          "price": 88.26
         }
       ],
       "intraday": {
-        "date": "2026-12-23",
-        "price": 88.48
+        "date": "2026-12-24",
+        "price": 87.84
       }
     }
   },
   "collection": {
     "mode": "auto",
     "outcome": "updated",
-    "checkedAt": "2026-12-23T18:50:37.659Z",
+    "checkedAt": "2026-12-24T08:29:55.221Z",
     "activeProvider": "eastmoney",
     "attempts": [
       {

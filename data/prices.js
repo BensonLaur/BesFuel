@@ -1,12 +1,12 @@
 // Generated from data/prices.json; do not edit directly.
 window.BESFUEL_DATA = {
   "version": 2,
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "regions": {
     "guangdong": {
       "name": "广东",
       "priceScope": "广东省公布的全省最高销售价格；加油站实际成交价可能不同。",
-      "checkedAt": "2026-12-19",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "广东省发展和改革委员会",
         "url": "https://drc.gd.gov.cn/ywgg/content/post_4985529.html"
@@ -359,7 +359,7 @@ window.BESFUEL_DATA = {
     "beijing": {
       "name": "北京",
       "priceScope": "北京市汽、柴油最高零售价格（元/升）",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "北京市发展和改革委员会",
         "url": "https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/bwqtwj/202611/t20261126_4958701.htm"
@@ -781,7 +781,7 @@ window.BESFUEL_DATA = {
     "tianjin": {
       "name": "天津",
       "priceScope": "天津市成品油最高零售价格（元/升）",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "天津市发展和改革委员会",
         "url": "https://fzgg.tj.gov.cn/xxfb/tzggx/202611/t20261126_7664622.html"
@@ -1217,7 +1217,7 @@ window.BESFUEL_DATA = {
     "jilin": {
       "name": "吉林",
       "priceScope": "吉林省成品油最高零售价格（元/升）；92、95 号乙醇汽油和 0 号车用柴油",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "吉林省发展和改革委员会",
         "url": "https://jldrc.jl.gov.cn/ztzl/nyzyjg/202611/t20261126_3689512.html"
@@ -1353,7 +1353,7 @@ window.BESFUEL_DATA = {
     "shanghai": {
       "name": "上海",
       "priceScope": "上海市车用汽、柴油最高零售价格（元/升）",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "上海市发展和改革委员会",
         "url": "https://fgw.sh.gov.cn/fgw_jggl/20261126/3291edd514cd447a84c05750b46d1f58.html"
@@ -1789,7 +1789,7 @@ window.BESFUEL_DATA = {
     "fujian": {
       "name": "福建",
       "priceScope": "福建省汽、柴油最高零售价格（元/升）",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "福建省发展和改革委员会",
         "url": "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/202611/t20261126_7255441.htm"
@@ -4257,7 +4257,7 @@ window.BESFUEL_DATA = {
     "inner-mongolia-east": {
       "name": "内蒙古东部价区",
       "priceScope": "内蒙古自治区东部价区（呼伦贝尔市、兴安盟、通辽市、赤峰市、锡林郭勒盟）汽、柴油最高零售价格（元/升）；加油站实付价可能不同。",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "内蒙古自治区发展和改革委员会",
         "url": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202611/t20261126_2982890.html"
@@ -4519,7 +4519,7 @@ window.BESFUEL_DATA = {
     "inner-mongolia-west": {
       "name": "内蒙古西部价区",
       "priceScope": "内蒙古自治区西部价区（呼和浩特市、包头市、乌兰察布市、鄂尔多斯市、巴彦淖尔市、乌海市、阿拉善盟）汽、柴油最高零售价格（元/升）；加油站实付价可能不同。",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "内蒙古自治区发展和改革委员会",
         "url": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202611/t20261126_2982890.html"
@@ -4781,7 +4781,7 @@ window.BESFUEL_DATA = {
     "yunnan-kunming": {
       "name": "云南·昆明",
       "priceScope": "云南省昆明地区（第一价区）汽、柴油最高零售价格（元/升）",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "云南省发展和改革委员会",
         "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
@@ -5232,7 +5232,7 @@ window.BESFUEL_DATA = {
     "yunnan-zone2": {
       "name": "云南第二价区",
       "priceScope": "云南省第二价区（曲靖、楚雄、玉溪）汽、柴油最高零售价格（元/升）；县城及国省道加油站原则上执行同价区价格，乡镇站点可按规定地区差加价，实付价可能不同。",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "云南省发展和改革委员会",
         "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
@@ -5488,7 +5488,7 @@ window.BESFUEL_DATA = {
     "yunnan-zone4": {
       "name": "云南·普洱、保山、丽江",
       "priceScope": "云南省第四价区（普洱、保山、丽江）汽、柴油最高零售价格（元/升）",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "云南省发展和改革委员会",
         "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
@@ -5939,7 +5939,7 @@ window.BESFUEL_DATA = {
     "yunnan-zone5": {
       "name": "云南第五价区",
       "priceScope": "云南省第五价区（西双版纳、德宏、迪庆、怒江、临沧）汽、柴油最高零售价格（元/升）；加油站实付价可能不同。",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "云南省发展和改革委员会",
         "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
@@ -6195,7 +6195,7 @@ window.BESFUEL_DATA = {
     "yunnan-zone3": {
       "name": "云南·昭通、红河、文山、大理",
       "priceScope": "云南省发改委各地区汽柴油最高零售价格表中昭通、红河、文山、大理四州市所在价格组（元/升）；乡镇加价规则和加油站实付价以当地公告为准。",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "云南省发展和改革委员会",
         "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202611/t20261126_4394502.html"
@@ -8119,7 +8119,7 @@ window.BESFUEL_DATA = {
     "xizang-lhasa": {
       "name": "西藏拉萨价区",
       "priceScope": "西藏自治区拉萨价区（拉萨、日喀则、山南、林芝、那曲）汽、柴油最高零售价格（元/升）；加油站实付价可能不同。",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "西藏自治区发展和改革委员会",
         "url": "https://drc.xizang.gov.cn/zwgk_1941/tz/202611/t20261126_570766.html"
@@ -8375,7 +8375,7 @@ window.BESFUEL_DATA = {
     "anhui": {
       "name": "安徽",
       "priceScope": "安徽省汽、柴油最高零售价格（元/升）；省发改委统一发布全省价格表，加油站实付价可能不同。",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "安徽省发展和改革委员会",
         "url": "https://fzggw.ah.gov.cn/ywdt/tzgg/150746201.html"
@@ -8721,7 +8721,7 @@ window.BESFUEL_DATA = {
     "xizang-ngari": {
       "name": "西藏·阿里价区",
       "priceScope": "西藏自治区阿里价区（阿里地区）汽、柴油最高零售价格（元/升）；与拉萨、昌都价区分别定价，加油站实付价可能不同。",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "西藏自治区发展和改革委员会",
         "url": "https://drc.xizang.gov.cn/zwgk_1941/tz/202611/t20261126_570766.html"
@@ -8977,7 +8977,7 @@ window.BESFUEL_DATA = {
     "xizang-changdu": {
       "name": "西藏昌都价区",
       "priceScope": "西藏自治区发改委公布的昌都价区（昌都市）汽、柴油最高零售价格，单位元/升；加油站实际成交价可能不同。",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "西藏自治区发展和改革委员会",
         "url": "https://drc.xizang.gov.cn/zwgk_1941/tz/202611/t20261126_570766.html"
@@ -9549,7 +9549,7 @@ window.BESFUEL_DATA = {
     "shandong": {
       "name": "山东",
       "priceScope": "山东省公布的汽、柴油最高零售价格（元/升）；省级公告仅列全省一张价格表，未另列市县价区；加油站实付价可能不同。",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "威海市发展和改革委员会（山东省价表）",
         "url": "https://fgw.weihai.gov.cn/art/2026/11/26/art_53887_6770765.html"
@@ -9805,7 +9805,7 @@ window.BESFUEL_DATA = {
     "ningxia": {
       "name": "宁夏",
       "priceScope": "宁夏市场车用汽油、柴油最高零售价格（元/升）；加油站实付价可能不同。",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "宁夏回族自治区发展和改革委员会",
         "url": "https://fzggw.nx.gov.cn/tzgg/202611/t20261126_5417049.html"
@@ -10151,7 +10151,7 @@ window.BESFUEL_DATA = {
     "chongqing": {
       "name": "重庆",
       "priceScope": "重庆市公布的全市汽、柴油最高零售价格（元/升）；市发改委公告只有一张全市价表，未列区县价区；加油站实付价可能不同。",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "重庆市发展和改革委员会",
         "url": "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgzc/202611/t20261126_16478595.html"
@@ -11347,7 +11347,7 @@ window.BESFUEL_DATA = {
     "hainan": {
       "name": "海南",
       "priceScope": "海南省汽、柴油最高零售价格（元/升）。汽油每升含 1.05 元车辆通行附加费，0 号柴油未含车辆通行附加费。",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "source": {
         "name": "海南省发展和改革委员会",
         "url": "https://plan.hainan.gov.cn/sfgw/gzdt/202611/e8c80f942a17402f96a49e8857d7e8fb.shtml"
@@ -11574,27 +11574,18 @@ window.BESFUEL_DATA = {
   },
   "nationalAdjustment": {
     "nextAdjustment": {
-      "date": "2026-12-24",
-      "dateLabel": "预计 2026-12-24 24:00",
+      "date": "2027-01-08",
+      "dateLabel": "预计 2027-01-08 24:00",
       "sourceName": "国家发展改革委调价规则与国务院放假安排",
       "sourceUrl": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/201601/W020190905506573420251.pdf",
-      "holidaySourceUrl": "https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm",
+      "holidaySourceUrl": "https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm",
       "notice": {
-        "date": "2026-12-10",
-        "title": "2026年12月10日国内成品油价格不作调整",
-        "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261210_1410525.html",
-        "kind": "unchanged"
+        "date": "2026-12-24",
+        "title": "2026年12月24日国内成品油价格调整",
+        "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261224_1410806.html",
+        "kind": "adjusted"
       }
     },
-    "forecast": {
-      "direction": "down",
-      "amountPerLiter": 0.19,
-      "description": "预计下调约 0.19 元/升",
-      "sourceName": "团友网",
-      "sourceUrl": "https://www.tuanyou.net/yuanyou/bianhualv/872.html",
-      "updatedAt": "2026-12-23",
-      "windowDate": "2026-12-24",
-      "workday": 9
-    }
+    "forecast": {}
   }
 };
