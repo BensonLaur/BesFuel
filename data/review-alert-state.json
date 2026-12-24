@@ -2,14 +2,14 @@
   "version": 1,
   "entries": {
     "liaoning": {
-      "signature": "795174d8d48d5eac6f337d2e9d505c3d1c89ef970e433d1655b339cc40ea9510",
-      "consecutive": 47,
+      "signature": "41aa4a0dddf2100ce215ea7177f6012255cb567154eae6e337c7bec9fbba9e51",
+      "consecutive": 1,
       "alerted": true,
-      "lastRun": "51545677890",
+      "lastRun": "51638681681",
       "problem": {
         "type": "review",
         "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
-        "url": "https://fgw.ln.gov.cn/fgw/articleFileDir/2026-11/26/cf37a646aa434d8e9f4320d3ee8a59f3/2026112619020663309.pdf",
+        "url": "https://fgw.ln.gov.cn/fgw/articleFileDir/2026-12/24/b7a5d5b3ad7d43d4848d4d406da7acac/2026122417280814149.pdf",
         "immediate": true
       },
       "openIssue": true
@@ -18,171 +18,109 @@
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "fujian": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "guangxi": {
-      "signature": "05108321aa96858cee31ac9b73aeec108908d1898645ba1aaa41fe4bd5f97985",
-      "consecutive": 47,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "validation",
-        "detail": "广西油价：公告列表缺失：http://fgw.gxzf.gov.cn/xwzx/xwfb/",
-        "url": "",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "inner-mongolia-east": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "inner-mongolia-west": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "jiangsu": {
-      "signature": "50b72d24a98e49db1bdae95b588641c6af8e3b8502e6301203dedc48e6c1ab87",
-      "consecutive": 46,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "validation",
-        "detail": "江苏油价：公告标题或发布单位与列表不符：https://fzggw.jiangsu.gov.cn/art/2026/11/26/art_91435_11866223.html",
-        "url": "",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "shanghai": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "shanxi": {
-      "signature": "a87d19bd3c57edafc79ba06c630c173f6c66c440ce9f7f0b6120afc710a6b5b0",
-      "consecutive": 1,
+      "signature": null,
+      "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "network",
-        "detail": "官方来源持续访问失败（network）",
-        "url": "https://fgw.shanxi.gov.cn/tzgg/",
-        "immediate": false
-      }
+      "lastRun": "51638681681"
     },
     "sichuan-zone1": {
-      "signature": "23f360b80df136a69cc7ae96888c535da797d27eb3cd5cd704cba7055df04223",
-      "consecutive": 47,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "validation",
-        "detail": "四川第一价区：未知油价公告标题：四川省发展和改革委员会关于降低成品油价格的通知(川发改价格〔2026〕531号)",
-        "url": "",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "sichuan-zone3": {
-      "signature": "23f360b80df136a69cc7ae96888c535da797d27eb3cd5cd704cba7055df04223",
-      "consecutive": 47,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "validation",
-        "detail": "四川第一价区：未知油价公告标题：四川省发展和改革委员会关于降低成品油价格的通知(川发改价格〔2026〕531号)",
-        "url": "",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "tianjin": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "anhui": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "chongqing": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "guizhou-zone1": {
-      "signature": "0a55fd37ca962a14350cd0afdbb079ba8ee79e69b8b11c3c0a46401dedab75f3",
-      "consecutive": 47,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "review",
-        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
-        "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "guizhou-zone2": {
-      "signature": "0a55fd37ca962a14350cd0afdbb079ba8ee79e69b8b11c3c0a46401dedab75f3",
-      "consecutive": 47,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "review",
-        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
-        "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "guizhou-zone3": {
-      "signature": "0a55fd37ca962a14350cd0afdbb079ba8ee79e69b8b11c3c0a46401dedab75f3",
-      "consecutive": 47,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "review",
-        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
-        "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "hebei": {
-      "signature": "d4b44f3e2ad4fb3e241911c52d3682582c64a0c259f441d3434b059386e4f520",
-      "consecutive": 47,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "review",
-        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
-        "url": "https://hbdrc.hebei.gov.cn/gggs_980/202611/t20261126_142177.html",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "heilongjiang-north": {
       "signature": "95226890f3e5032182b2ab4da0d3059d577b9015092989217ea9aee6fb6abf2d",
-      "consecutive": 43,
+      "consecutive": 44,
       "alerted": true,
-      "lastRun": "51545677890",
+      "lastRun": "51638681681",
       "problem": {
         "type": "http",
         "detail": "官方来源持续访问失败（http 403）",
@@ -193,9 +131,9 @@
     },
     "heilongjiang-south": {
       "signature": "95226890f3e5032182b2ab4da0d3059d577b9015092989217ea9aee6fb6abf2d",
-      "consecutive": 43,
+      "consecutive": 44,
       "alerted": true,
-      "lastRun": "51545677890",
+      "lastRun": "51638681681",
       "problem": {
         "type": "http",
         "detail": "官方来源持续访问失败（http 403）",
@@ -205,310 +143,179 @@
       "openIssue": true
     },
     "henan": {
-      "signature": "eafd685da945360cea8339144017f1decca38a0c93107896ad894bd1bbe587ca",
-      "consecutive": 47,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "validation",
-        "detail": "河南油价公告：生效日或适用油品异常：https://fgw.henan.gov.cn/2026/11-26/3452362.html",
-        "url": "",
-        "immediate": true
-      },
-      "openIssue": true
-    },
-    "hunan": {
-      "signature": "406b3c52d62c338606466ce687c7b2f9e9bfa2a1eba7cab295b8186fb113c864",
-      "consecutive": 9,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "validation",
-        "detail": "湖南油价公告：未知油价公告标题：关于调整成品油价格的通知(2026年11月２６日)",
-        "url": "",
-        "immediate": true
-      },
-      "openIssue": true
-    },
-    "jilin": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
+    },
+    "hunan": {
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
+    },
+    "jilin": {
+      "signature": "44c76894c77cfcc3d734fe8331202b059405455a3d5156fd82b3ce8784ca9be9",
+      "consecutive": 1,
+      "alerted": false,
+      "lastRun": "51638681681",
+      "problem": {
+        "type": "timeout",
+        "detail": "官方来源持续访问失败（timeout）",
+        "url": "https://jldrc.jl.gov.cn/ztzl/nyzyjg/index.html",
+        "immediate": false
+      }
     },
     "ningxia": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "qinghai-zone1": {
-      "signature": "366dc17406d84af9467a07b90408ef75a8372e66019e326919c7d1567f6dee5b",
-      "consecutive": 47,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "review",
-        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
-        "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "qinghai-zone2": {
-      "signature": "366dc17406d84af9467a07b90408ef75a8372e66019e326919c7d1567f6dee5b",
-      "consecutive": 47,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "review",
-        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
-        "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "qinghai-zone3": {
-      "signature": "366dc17406d84af9467a07b90408ef75a8372e66019e326919c7d1567f6dee5b",
-      "consecutive": 47,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "review",
-        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
-        "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "shaanxi-midnorth": {
-      "signature": "6ce12ffe5f4f3ac54348d343915381a6b1de753daa65ed78df31a74c9549e998",
-      "consecutive": 2,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "validation",
-        "detail": "陕西中北部价区：官网列表没有可核验油价公告或结构已变化",
-        "url": "",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "shaanxi-south": {
-      "signature": "ba1a3f16f632b595ec02ace96e435285718373f1d74d9005b6e2430e4daf16ef",
-      "consecutive": 2,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "validation",
-        "detail": "陕西陕南价区：官网公示公告列表没有成品油价格通告",
-        "url": "",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "shaanxi-xian": {
-      "signature": "3710d6d88834e4925c6267914b906823bfe2fb0fceff5fb5968f260d702065a1",
-      "consecutive": 47,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "review",
-        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
-        "url": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261126_3728708.html",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "shandong": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "sichuan-zone2": {
-      "signature": "4cf40d0b0fdd2b6563a57f1a25b75b55363e04d4d6c8e67e9b1eef17f0b41df1",
-      "consecutive": 47,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "validation",
-        "detail": "sichuan: 对应的官方公告尚未通过检查",
-        "url": "",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "xinjiang-dushanzi": {
-      "signature": "451d075df10f95be6609ea40de66d16d61ec2d1907e277d7da339e3fd635f3b0",
-      "consecutive": 1,
+      "signature": null,
+      "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "network",
-        "detail": "官方来源持续访问失败（network）",
-        "url": "https://www.klmy.gov.cn/search/db9694580ad74929979e1981b8c534f9?page=1&_pageSize=100&_isAgg=true&_isJson=true&_template=index&_rangeTimeGte=&_channelName=",
-        "immediate": false
-      },
-      "openIssue": true
+      "lastRun": "51638681681"
     },
     "xinjiang-karamay-main": {
-      "signature": "b0a6ad7efdd57750725afea3639e45e040cb4d86cd8fb0ca42f10529dc322994",
-      "consecutive": 1,
+      "signature": null,
+      "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "network",
-        "detail": "官方来源持续访问失败（network）",
-        "url": "https://www.klmy.gov.cn/search/db9694580ad74929979e1981b8c534f9?page=1&_pageSize=30&_isAgg=true&_isJson=true&_template=index&_rangeTimeGte=&_channelName=",
-        "immediate": false
-      },
-      "openIssue": true
+      "lastRun": "51638681681"
     },
     "xizang-changdu": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "xizang-lhasa": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "xizang-ngari": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "yunnan-kunming": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "yunnan-zone2": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "yunnan-zone3": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "yunnan-zone4": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "yunnan-zone5": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "zhejiang": {
-      "signature": "42d3aaa7b539f98dc3a10b0832f7ec00bfaff88498cb2b5541dab70b3b06bb62",
-      "consecutive": 26,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "validation",
-        "detail": "zhejiang: 对应的官方公告尚未通过检查",
-        "url": "",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "hainan": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     },
     "jiangxi": {
-      "signature": "83d518cdd5d111f7e320406a66cf042a11f633ab6f805c6a82fd71aab417d3e2",
-      "consecutive": 2,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "validation",
-        "detail": "jiangxi: 官方首页没有完整油价公告列表",
-        "url": "",
-        "immediate": true
-      },
-      "openIssue": true
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "market-forecast": {
-      "signature": "817f6500ca11f9fabbf4eceff2d01150714bb5867530e558941f0b8d413dfaef",
-      "consecutive": 1,
-      "alerted": true,
-      "lastRun": "51545677890",
-      "problem": {
-        "type": "validation",
-        "detail": "forecast fields do not match the next window",
-        "url": "https://www.tuanyou.net/youjia/",
-        "immediate": true
-      }
+      "signature": null,
+      "consecutive": 0,
+      "alerted": false,
+      "lastRun": "51638681681"
     },
     "national-window": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51545677890"
+      "lastRun": "51638681681"
     }
   },
   "summary": {
-    "signature": "cee72a9f7e19a4d1750b8584167488c99560b471d3915fbdfce28da9b14d3546",
-    "sequence": 43,
+    "signature": "91a2ce18192b8d40c3264cb3b4b5ffac59ffc18f1c8cf7416ffae364dfd8caa4",
+    "sequence": 44,
     "published": true,
     "active": [
-      {
-        "id": "guangxi",
-        "signature": "05108321aa96858cee31ac9b73aeec108908d1898645ba1aaa41fe4bd5f97985",
-        "type": "validation",
-        "detail": "广西油价：公告列表缺失：http://fgw.gxzf.gov.cn/xwzx/xwfb/",
-        "url": "",
-        "immediate": true
-      },
-      {
-        "id": "guizhou-zone1",
-        "signature": "0a55fd37ca962a14350cd0afdbb079ba8ee79e69b8b11c3c0a46401dedab75f3",
-        "type": "review",
-        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
-        "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html",
-        "immediate": true
-      },
-      {
-        "id": "guizhou-zone2",
-        "signature": "0a55fd37ca962a14350cd0afdbb079ba8ee79e69b8b11c3c0a46401dedab75f3",
-        "type": "review",
-        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
-        "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html",
-        "immediate": true
-      },
-      {
-        "id": "guizhou-zone3",
-        "signature": "0a55fd37ca962a14350cd0afdbb079ba8ee79e69b8b11c3c0a46401dedab75f3",
-        "type": "review",
-        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
-        "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html",
-        "immediate": true
-      },
-      {
-        "id": "hebei",
-        "signature": "d4b44f3e2ad4fb3e241911c52d3682582c64a0c259f441d3434b059386e4f520",
-        "type": "review",
-        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
-        "url": "https://hbdrc.hebei.gov.cn/gggs_980/202611/t20261126_142177.html",
-        "immediate": true
-      },
       {
         "id": "heilongjiang-north",
         "signature": "95226890f3e5032182b2ab4da0d3059d577b9015092989217ea9aee6fb6abf2d",
@@ -526,12 +333,74 @@
         "immediate": false
       },
       {
+        "id": "liaoning",
+        "signature": "41aa4a0dddf2100ce215ea7177f6012255cb567154eae6e337c7bec9fbba9e51",
+        "type": "review",
+        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
+        "url": "https://fgw.ln.gov.cn/fgw/articleFileDir/2026-12/24/b7a5d5b3ad7d43d4848d4d406da7acac/2026122417280814149.pdf",
+        "immediate": true
+      }
+    ],
+    "recovered": [
+      {
+        "id": "guangxi",
+        "signature": "05108321aa96858cee31ac9b73aeec108908d1898645ba1aaa41fe4bd5f97985",
+        "type": "validation",
+        "detail": "广西油价：公告列表缺失：http://fgw.gxzf.gov.cn/xwzx/xwfb/",
+        "url": "",
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
+      },
+      {
+        "id": "guizhou-zone1",
+        "signature": "0a55fd37ca962a14350cd0afdbb079ba8ee79e69b8b11c3c0a46401dedab75f3",
+        "type": "review",
+        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
+        "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html",
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
+      },
+      {
+        "id": "guizhou-zone2",
+        "signature": "0a55fd37ca962a14350cd0afdbb079ba8ee79e69b8b11c3c0a46401dedab75f3",
+        "type": "review",
+        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
+        "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html",
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
+      },
+      {
+        "id": "guizhou-zone3",
+        "signature": "0a55fd37ca962a14350cd0afdbb079ba8ee79e69b8b11c3c0a46401dedab75f3",
+        "type": "review",
+        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
+        "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202611/t20261126_91144616.html",
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
+      },
+      {
+        "id": "hebei",
+        "signature": "d4b44f3e2ad4fb3e241911c52d3682582c64a0c259f441d3434b059386e4f520",
+        "type": "review",
+        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
+        "url": "https://hbdrc.hebei.gov.cn/gggs_980/202611/t20261126_142177.html",
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
+      },
+      {
         "id": "henan",
         "signature": "eafd685da945360cea8339144017f1decca38a0c93107896ad894bd1bbe587ca",
         "type": "validation",
         "detail": "河南油价公告：生效日或适用油品异常：https://fgw.henan.gov.cn/2026/11-26/3452362.html",
         "url": "",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "hunan",
@@ -539,7 +408,9 @@
         "type": "validation",
         "detail": "湖南油价公告：未知油价公告标题：关于调整成品油价格的通知(2026年11月２６日)",
         "url": "",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "jiangsu",
@@ -547,7 +418,9 @@
         "type": "validation",
         "detail": "江苏油价：公告标题或发布单位与列表不符：https://fzggw.jiangsu.gov.cn/art/2026/11/26/art_91435_11866223.html",
         "url": "",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "jiangxi",
@@ -555,15 +428,9 @@
         "type": "validation",
         "detail": "jiangxi: 官方首页没有完整油价公告列表",
         "url": "",
-        "immediate": true
-      },
-      {
-        "id": "liaoning",
-        "signature": "795174d8d48d5eac6f337d2e9d505c3d1c89ef970e433d1655b339cc40ea9510",
-        "type": "review",
-        "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
-        "url": "https://fgw.ln.gov.cn/fgw/articleFileDir/2026-11/26/cf37a646aa434d8e9f4320d3ee8a59f3/2026112619020663309.pdf",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "market-forecast",
@@ -571,7 +438,9 @@
         "type": "validation",
         "detail": "forecast fields do not match the next window",
         "url": "https://www.tuanyou.net/youjia/",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "qinghai-zone1",
@@ -579,7 +448,9 @@
         "type": "review",
         "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
         "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "qinghai-zone2",
@@ -587,7 +458,9 @@
         "type": "review",
         "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
         "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "qinghai-zone3",
@@ -595,7 +468,9 @@
         "type": "review",
         "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
         "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202611/t20261126_93120.html",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "shaanxi-midnorth",
@@ -603,7 +478,9 @@
         "type": "validation",
         "detail": "陕西中北部价区：官网列表没有可核验油价公告或结构已变化",
         "url": "",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "shaanxi-south",
@@ -611,7 +488,9 @@
         "type": "validation",
         "detail": "陕西陕南价区：官网公示公告列表没有成品油价格通告",
         "url": "",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "shaanxi-xian",
@@ -619,7 +498,9 @@
         "type": "review",
         "detail": "发现新的官方公告，现有解析规则尚不能确认完整价格",
         "url": "https://sndrc.shaanxi.gov.cn/zjww/jgcs/csxx/jgc/202611/t20261126_3728708.html",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "sichuan-zone1",
@@ -627,7 +508,9 @@
         "type": "validation",
         "detail": "四川第一价区：未知油价公告标题：四川省发展和改革委员会关于降低成品油价格的通知(川发改价格〔2026〕531号)",
         "url": "",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "sichuan-zone2",
@@ -635,7 +518,9 @@
         "type": "validation",
         "detail": "sichuan: 对应的官方公告尚未通过检查",
         "url": "",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "sichuan-zone3",
@@ -643,7 +528,9 @@
         "type": "validation",
         "detail": "四川第一价区：未知油价公告标题：四川省发展和改革委员会关于降低成品油价格的通知(川发改价格〔2026〕531号)",
         "url": "",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "xinjiang-dushanzi",
@@ -651,7 +538,9 @@
         "type": "validation",
         "detail": "独山子油价公告：生效时间、单位、署名或双价区表不符",
         "url": "",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "xinjiang-karamay-main",
@@ -659,7 +548,9 @@
         "type": "validation",
         "detail": "克拉玛依油价公告：升价表、单位或适用区缺失",
         "url": "",
-        "immediate": true
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
       },
       {
         "id": "zhejiang",
@@ -667,10 +558,10 @@
         "type": "validation",
         "detail": "zhejiang: 对应的官方公告尚未通过检查",
         "url": "",
-        "immediate": true
-      }
-    ],
-    "recovered": [
+        "immediate": true,
+        "recoveredAt": "2026-12-25",
+        "runKey": "51638681681"
+      },
       {
         "id": "jilin",
         "signature": "2e8e1a83a9536fff825cb531a16cd9ea79b9c9c91949d731a9fef2efc5901659",
@@ -743,16 +634,6 @@
       },
       {
         "id": "yunnan-zone4",
-        "signature": "4d2a314e8e5b561c026c43f8dd4f7f94b26a058bd3381cf45d8a8d65fd37a59e",
-        "type": "validation",
-        "detail": "yunnan: 对应的官方公告尚未通过检查",
-        "url": "",
-        "immediate": true,
-        "recoveredAt": "2026-10-31",
-        "runKey": "41193280342"
-      },
-      {
-        "id": "yunnan-zone5",
         "signature": "4d2a314e8e5b561c026c43f8dd4f7f94b26a058bd3381cf45d8a8d65fd37a59e",
         "type": "validation",
         "detail": "yunnan: 对应的官方公告尚未通过检查",
