@@ -9198,15 +9198,15 @@
     "xizang-lhasa": {
       "name": "西藏拉萨价区",
       "priceScope": "西藏自治区拉萨价区（拉萨、日喀则、山南、林芝、那曲）汽、柴油最高零售价格（元/升）；加油站实付价可能不同。",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "西藏自治区发展和改革委员会",
-        "url": "https://drc.xizang.gov.cn/zwgk_1941/tz/202611/t20261126_570766.html"
+        "url": "https://drc.xizang.gov.cn/zwgk_1941/tz/202612/t20261225_575108.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 8.89,
+          "price": 8.67,
           "history": [
             {
               "date": "2026-04-22",
@@ -9282,11 +9282,16 @@
               "date": "2026-11-27",
               "price": 8.89,
               "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202611/t20261126_570766.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.67,
+              "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202612/t20261225_575108.html"
             }
           ]
         },
         "95": {
-          "price": 9.4,
+          "price": 9.17,
           "history": [
             {
               "date": "2026-04-22",
@@ -9362,6 +9367,11 @@
               "date": "2026-11-27",
               "price": 9.4,
               "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202611/t20261126_570766.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 9.17,
+              "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202612/t20261225_575108.html"
             }
           ]
         },
@@ -9370,7 +9380,7 @@
           "history": []
         },
         "diesel": {
-          "price": 8.22,
+          "price": 8,
           "history": [
             {
               "date": "2026-04-22",
@@ -9446,6 +9456,11 @@
               "date": "2026-11-27",
               "price": 8.22,
               "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202611/t20261126_570766.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8,
+              "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202612/t20261225_575108.html"
             }
           ]
         }
@@ -9815,15 +9830,15 @@
     "xizang-ngari": {
       "name": "西藏·阿里价区",
       "priceScope": "西藏自治区阿里价区（阿里地区）汽、柴油最高零售价格（元/升）；与拉萨、昌都价区分别定价，加油站实付价可能不同。",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "西藏自治区发展和改革委员会",
-        "url": "https://drc.xizang.gov.cn/zwgk_1941/tz/202611/t20261126_570766.html"
+        "url": "https://drc.xizang.gov.cn/zwgk_1941/tz/202612/t20261225_575108.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 9.28,
+          "price": 9.06,
           "history": [
             {
               "date": "2026-04-22",
@@ -9899,11 +9914,16 @@
               "date": "2026-11-27",
               "price": 9.28,
               "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202611/t20261126_570766.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 9.06,
+              "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202612/t20261225_575108.html"
             }
           ]
         },
         "95": {
-          "price": 9.8,
+          "price": 9.57,
           "history": [
             {
               "date": "2026-04-22",
@@ -9979,6 +9999,11 @@
               "date": "2026-11-27",
               "price": 9.8,
               "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202611/t20261126_570766.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 9.57,
+              "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202612/t20261225_575108.html"
             }
           ]
         },
@@ -9987,7 +10012,7 @@
           "history": []
         },
         "diesel": {
-          "price": 8.63,
+          "price": 8.4,
           "history": [
             {
               "date": "2026-04-22",
@@ -10063,6 +10088,11 @@
               "date": "2026-11-27",
               "price": 8.63,
               "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202611/t20261126_570766.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.4,
+              "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202612/t20261225_575108.html"
             }
           ]
         }
@@ -10071,15 +10101,15 @@
     "xizang-changdu": {
       "name": "西藏昌都价区",
       "priceScope": "西藏自治区发改委公布的昌都价区（昌都市）汽、柴油最高零售价格，单位元/升；加油站实际成交价可能不同。",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "source": {
         "name": "西藏自治区发展和改革委员会",
-        "url": "https://drc.xizang.gov.cn/zwgk_1941/tz/202611/t20261126_570766.html"
+        "url": "https://drc.xizang.gov.cn/zwgk_1941/tz/202612/t20261225_575108.html"
       },
-      "effectiveLabel": "2026-11-26 24:00 起",
+      "effectiveLabel": "2026-12-24 24:00 起",
       "grades": {
         "92": {
-          "price": 9.08,
+          "price": 8.86,
           "history": [
             {
               "date": "2026-04-22",
@@ -10155,11 +10185,16 @@
               "date": "2026-11-27",
               "price": 9.08,
               "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202611/t20261126_570766.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.86,
+              "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202612/t20261225_575108.html"
             }
           ]
         },
         "95": {
-          "price": 9.58,
+          "price": 9.35,
           "history": [
             {
               "date": "2026-04-22",
@@ -10235,6 +10270,11 @@
               "date": "2026-11-27",
               "price": 9.58,
               "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202611/t20261126_570766.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 9.35,
+              "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202612/t20261225_575108.html"
             }
           ]
         },
@@ -10243,7 +10283,7 @@
           "history": []
         },
         "diesel": {
-          "price": 8.43,
+          "price": 8.2,
           "history": [
             {
               "date": "2026-04-22",
@@ -10319,6 +10359,11 @@
               "date": "2026-11-27",
               "price": 8.43,
               "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202611/t20261126_570766.html"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.2,
+              "sourceUrl": "https://drc.xizang.gov.cn/zwgk_1941/tz/202612/t20261225_575108.html"
             }
           ]
         }
