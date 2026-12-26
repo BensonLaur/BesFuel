@@ -18,19 +18,11 @@ const { recoverFailed, mergeHistory } = require("./recover-regions.cjs");
 const { updateNortheast } = require("./automatic-northeast.cjs");
 const { prepareNational, compareNational } = require("./retail-review.cjs");
 const { updateNational } = require("./national-adjustment.cjs");
+const { AUTOMATIC_MONITORS, recoverableRelayFailure } = require("./recovery-policy.cjs");
 const root = path.resolve(__dirname, "..");
 
-// Only these audited adapters already enforce the retail/litre column and all
-// three grades. Presence of arbitrary prices in a monitor is not authorization.
-const AUTOMATIC_MONITORS = Object.freeze(["anhui", "chongqing", "henan", "ningxia",
-  "shandong", "xinjiang-dushanzi", "xinjiang-karamay-main"]);
 function recordFor(id) {
   return JSON.parse(fs.readFileSync(path.join(root, "data/verified", `${id}.json`), "utf8"));
-}
-function recoverableRelayFailure(result) {
-  const failure = result?.failure;
-  return result?.ok === false && (["network", "timeout", "dns"].includes(failure?.category) ||
-    failure?.category === "http" && failure.status >= 500 && failure.status < 600);
 }
 function acceptMonitor(data, result, today) {
   assert.ok(result.ok && AUTOMATIC_MONITORS.includes(result.id), "公告未通过自动核价适配器");
@@ -153,7 +145,7 @@ async function runAutomatic({ bundle, initial, now = new Date(), today = chinaDa
       direct.push({ id, ok: true, automatic: true, transport: relay ? "FC" : "GitHub", count: notices.length, latest: notices.at(-1) });
     } catch (error) { direct.push(failureResult(id, error)); }
   }
-  const documents = bundle ? await applyDocuments(bundle, initial, data, replay.monitors) : { data, monitors: replay.monitors };
+  const documents = bundle ? await applyDocuments(bundle, initial, data, replay.monitors, { retryReader: recover ? reader : null }) : { data, monitors: replay.monitors };
   const result = { ...replay, ...documents, direct };
   if (bundle && recover) {
     await recoverFailed(result, bundle, chinaDate(new Date(bundle.startedAt)), reader, productionBundle(bundle));
@@ -191,8 +183,11 @@ async function main() {
   if (bundle) console.log(`采用 FC 地区快照：${bundle.generatedAt}；采集代码：${bundle.revision}`);
   reportHealth("FC 地区自动采集", result.sources);
   reportHealth("自动核价后的 FC 公告检查", result.monitors);
-  const hunan = result.monitors.find(item => item.id === "hunan");
-  if (hunan?.recovery) console.log(`湖南 FC 附件恢复：${hunan.ok ? "发布端重新下载并完整核验通过" : "恢复未通过，保留旧价格和核对日期"}。`);
+  const recovered = [...result.sources, ...result.monitors, ...result.direct].filter(item => item.recovery?.attempted);
+  for (const item of recovered) {
+    const outcome = item.ok ? (item.needsReview ? "公告已重取，仍需核价" : "官网补采核验通过") : "补采未通过，保留原记录";
+    console.log(`${item.id}（${item.recovery.failure?.category || "validation"}）：${outcome}`);
+  }
   reportHealth("海南、江西、湖北、甘肃政府价表", result.direct);
   const summary = ["matched", "reference", "backup", "unavailable"].map(mode =>
     comparisons.filter(r => r.mode === mode).length);

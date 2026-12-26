@@ -14,7 +14,20 @@ function Get-OfficialHtml([string]$url) {
     if ($url -notmatch '^https://drc\.gd\.gov\.cn/ywgg/(index\.html|content/post_\d+\.html)$') {
         throw "拒绝非广东省发改委公告地址：$url"
     }
-    return (Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 20 -ErrorAction Stop).Content
+    # 广东独立于 FC，只对短暂网络故障或服务端 5xx 重试一次。拒绝访问、证书和解析错误不重试。
+    for ($attempt = 1; $attempt -le 2; $attempt++) {
+        try {
+            return (Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 20 -ErrorAction Stop).Content
+        }
+        catch [System.Net.WebException] {
+            $errorStatus = $_.Exception.Status.ToString()
+            $httpStatus = [int]$_.Exception.Response.StatusCode
+            $transient = $errorStatus -in @('Timeout', 'NameResolutionFailure', 'ConnectFailure', 'ReceiveFailure', 'ConnectionClosed')
+            if ($attempt -gt 1 -or (-not $transient -and ($httpStatus -lt 500 -or $httpStatus -ge 600))) { throw }
+            Write-Warning "广东官网短暂访问失败（$errorStatus），重试同一公告地址。"
+            Start-Sleep -Milliseconds 500
+        }
+    }
 }
 
 function Get-NoticeLinks([string]$html) {

@@ -7,7 +7,8 @@ const { failureResult } = require("./source-errors.cjs");
 const { provinces, plans, pilot } = require("./sinopec-areas.cjs");
 const { sourceUrl, grades, cents, verifyPrice, collectSinopec, parseProvince } = require("./sinopec.cjs");
 const { xinjiang, xjURL, validateNational } = require("./national-sources.cjs");
-const { updateGovernments } = require("./regional-tables.cjs");
+const { recoverableRelayFailure } = require("./recovery-policy.cjs");
+const { updateGovernments, collectProvince } = require("./regional-tables.cjs");
 
 const city = "xinjiang-urumqi";
 const codes = Object.keys(provinces);
@@ -18,11 +19,23 @@ async function prepareNational(result, bundle, today) {
   const relay = bundle && validateNational(bundle);
   const fresh = relay?.today === today ? relay : null;
   const rows = fresh?.operator.results || [];
-  const missing = codes.filter(code => !rows.find(r => r.id === code)?.ok);
+  const missing = codes.filter(code => {
+    const row = rows.find(item => item.id === code);
+    return !row || recoverableRelayFailure(row);
+  });
+  // Preserve refused requests and invalid evidence. A fresh, successful
+  // government relay can still require a longer history after an outage.
+  const collect = (id, ...args) => {
+    const row = fresh?.governments.find(item => item.id === id);
+    if (row && !row.ok && !recoverableRelayFailure(row)) {
+      throw Object.assign(new Error(row.error), { details: row.failure });
+    }
+    return collectProvince(id, ...args);
+  };
   const [retry, tonnes] = await Promise.all([
     missing.length ? collectSinopec(missing) : null,
-    fresh?.xinjiang.ok ? fresh.xinjiang : xinjiang(today),
-    updateGovernments(result, today, fresh?.governments)
+    fresh && !recoverableRelayFailure(fresh.xinjiang) ? fresh.xinjiang : xinjiang(today),
+    updateGovernments(result, today, fresh?.governments, collect)
   ]);
   const raw = {};
   for (const code of codes) {

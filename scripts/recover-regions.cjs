@@ -2,6 +2,8 @@
 
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
 const { shift, requiredRounds } = require("./price-periods.cjs");
 const { validateNotices, mergeRegion } = require("./update-regions.cjs");
 const { validateSnapshot } = require("./validate-data.cjs");
@@ -9,8 +11,12 @@ const { readHunan } = require("./automatic-hunan.cjs");
 const { parseBinary, parseZhejiang } = require("./automatic-documents.cjs");
 const { collectTable } = require("./automatic-tables.cjs");
 const { failureResult } = require("./source-errors.cjs");
+const { loadModules } = require("./cloud-bundle.cjs");
+const { isValidDate } = require("./date-utils.cjs");
+const { checkMonitors, verifyReviewedImages, classifyMonitor } = require("./check-monitors.cjs");
+const { AUTOMATIC_MONITORS, IMAGE_MONITORS, recoverableRelayFailure, sharedReader } = require("./recovery-policy.cjs");
 
-const monitors = new Set(["henan", "hunan", "xinjiang-dushanzi", "xinjiang-karamay-main", "zhejiang"]);
+const monitors = new Set([...AUTOMATIC_MONITORS, "hunan", "zhejiang"]);
 // The deployed FC predates these specific format changes. During the
 // transition, re-run the upgraded official adapter only for its known failure.
 const legacyErrors = {
@@ -25,7 +31,10 @@ const legacyErrors = {
   "xinjiang-karamay-main": /升价表、单位/,
   zhejiang: /栏目、来源或日期|不调整结论或落款/,
 };
-const sources = new Set(["guangxi", "jiangsu", "sichuan-zone1", "sichuan-zone3"]);
+// Use the same reviewed source registry as the primary collector. Never
+// turn a region ID from an error message into a module path on its own.
+const sources = new Map(loadModules("sources").map(source => [source.id, source]));
+const tables = new Set(["hainan", "jiangxi"]);
 
 // A long interruption is safe to repair only when each intervening round is
 // accounted for. Missing dates, even when the two endpoints agree, are not
@@ -51,6 +60,15 @@ function mergeHistory(initial, record, rows, today) {
 
 async function documentRows(id, src, after, today) {
   const adapter = require("./monitors/" + id + ".cjs");
+  if (!adapter.history) {
+    assert.ok(AUTOMATIC_MONITORS.includes(id), "未授权的单期升价来源");
+    const latest = await adapter.collect({ ...src, today });
+    assert.ok(latest.prices && !latest.kind && latest.prices["95"] > latest.prices["92"],
+      id + "：未找到完整的当期零售升价");
+    // mergeHistory verifies every intervening window. A latest-only adapter
+    // cannot fill multiple missed adjustments or guess earlier price points.
+    return [latest];
+  }
   let history = await adapter.history({ ...src, after, today });
   if (!history.length) history = await adapter.history({ ...src, after: shift(after, -1), today });
   const rows = [];
@@ -92,22 +110,23 @@ async function sichuanRows(src, after, today) {
 }
 
 function supports(id) {
-  return sources.has(id) || monitors.has(id) || id === "sichuan-zone2" || id === "jiangxi";
+  return sources.has(id) || monitors.has(id) || id === "sichuan-zone2" || tables.has(id);
 }
 
 async function recoverRegion(initial, id, today, reader, expected) {
   assert.ok(supports(id), "未审核的恢复来源");
   const old = initial.regions[id];
   const after = old.grades["92"].history.at(-1).date;
-  const record = sources.has(id) ? require("./sources/" + id + ".cjs") : require("../data/verified/" + id + ".json");
+  const record = sources.get(id) || require("../data/verified/" + id + ".json");
   const src = reader(record.allowedHostnames);
   let rows;
   if (sources.has(id)) {
     const notices = await record.collect({ ...src, today, anchor: shift(after, -1) });
     rows = notices.filter(row => row.effectiveDate >= after);
+    if (notices.latestNotice) rows.latestNotice = notices.latestNotice;
   } else if (id === "sichuan-zone2") {
     rows = await sichuanRows(src, after, today);
-  } else if (id === "jiangxi") {
+  } else if (tables.has(id)) {
     rows = await collectTable(record, src, today);
   } else {
     rows = await documentRows(id, src, after, today);
@@ -140,35 +159,91 @@ async function recoverRegion(initial, id, today, reader, expected) {
   return { data, latest, notices: rows.filter(row => row.effectiveDate > after) };
 }
 
+function approvedImage(id, date, url) {
+  if (!isValidDate(date)) return null;
+  const file = path.join(__dirname, "../data/verified", id + "-" + date.replaceAll("-", "") + ".json");
+  if (!fs.existsSync(file)) return null;
+  const record = require(file);
+  assert.equal(record.id, id, "图片核验记录价区不符");
+  return record.notices.find(row => row.publishedDate === date && row.url === url && row.imageSha256);
+}
+
+// A lagging index (e.g. Xi'an) can use a parallel listing to rediscover
+// exactly the already signed-off bulletin. Never copy a sibling's prices.
+// Matching names, dates or even same-day prices alone are insufficient.
+async function confirmSharedImage(data, monitor, fresh, candidates, reader) {
+  const stored = data.regions[monitor.id];
+  const date = stored.effectiveLabel.slice(0, 10);
+  if (fresh.latest.publishedDate >= date) return fresh;
+  const proof = approvedImage(monitor.id, date, stored.source.url);
+  if (!proof || proof.dieselImageUrl) return fresh;
+  const sibling = candidates.find(item => item.ok && item.id !== monitor.id &&
+    IMAGE_MONITORS.includes(item.id) && item.latest?.url === stored.source.url &&
+    item.latest.publishedDate === date && item.latest.imageUrl === proof.imageUrl &&
+    !item.latest.prices && !item.confirmedBy);
+  if (!sibling) return fresh;
+  const latest = { url: stored.source.url, publishedDate: date, imageUrl: proof.imageUrl,
+    requiresManualPriceReview: true };
+  await verifyReviewedImages(monitor, latest, reader(monitor.allowedHostnames));
+  return { ...classifyMonitor(monitor, latest, data), confirmedBy: sibling.id };
+}
+
+async function recoverImages(result, reader, today) {
+  const failures = result.monitors.filter(i => IMAGE_MONITORS.includes(i.id) && !i.recovery && recoverableRelayFailure(i));
+  if (!failures.length) return;
+  const modules = failures.map(item => require("./monitors/" + item.id + ".cjs"));
+  const fresh = await checkMonitors({ modules, data: result.data, reader, today });
+  const candidates = [...result.monitors, ...fresh];
+  for (const [index, item] of failures.entries()) {
+    const recovery = { attempted: true, from: "FC", error: item.error, failure: item.failure, stage: "image" };
+    const { id } = item;
+    try {
+      const checked = fresh[index];
+      if (!checked.ok) throw Object.assign(new Error(checked.error), { details: checked.failure });
+      const old = result.data.regions[id];
+      assert.ok(old?.checkedAt <= today, id + "：图片核对日期回退");
+      const updated = await confirmSharedImage(result.data, modules[index], checked, candidates, reader);
+      const { latest } = updated;
+      assert.ok(isValidDate(latest.publishedDate) && latest.publishedDate >= old.effectiveLabel.slice(0, 10) &&
+        latest.publishedDate < today, id + "：图片公告日期回退或尚未生效");
+      const evidence = approvedImage(id, latest.publishedDate, latest.url);
+      // checkMonitors already ran verifyReviewedImages with this same record.
+      if (evidence && !updated.needsReview) {
+        assert.ok(evidence.effectiveDate === shift(latest.publishedDate, 1) &&
+          ["92", "95", "diesel"].every(grade => old.grades[grade].price === evidence.prices[grade] &&
+            old.grades[grade].history.at(-1).date === evidence.effectiveDate), id + "：已核图片与本地价表冲突");
+        assert.equal(requiredRounds(result.data, id, today).length, 0, id + "：尚未取得新一期图片");
+        old.checkedAt = today;
+        if (result.data.checkedAt < today) result.data.checkedAt = today;
+      } else {
+        updated.needsReview = true;
+      }
+      Object.assign(item, updated, { recovery, transport: "GitHub", automatic: false });
+      delete item.failure;
+      delete item.error;
+    } catch (error) {
+      const failed = failureResult(id, error);
+      if (failed.failure.category === "validation") Object.assign(item, failed);
+      item.recovery = { ...recovery, retryError: failed.error };
+    }
+  }
+}
+
 // Recovery is deliberately separate from offline replay. Never retry a refusal,
 // a certificate failure, a conflicting same-day value or a broken file digest.
 async function recoverFailed(result, bundle, today, reader, legacy) {
-  const readers = new Map();
-  function shared(hosts) {
-    const key = JSON.stringify([...hosts].sort());
-    if (!readers.has(key)) {
-      const src = reader(hosts);
-      const requests = new Map();
-      const cached = method => url => {
-        const identity = method + ":" + url;
-        if (!requests.has(identity)) requests.set(identity, src[method](url));
-        return requests.get(identity);
-      };
-      readers.set(key, { getText: cached("getText"), getBuffer: cached("getBuffer") });
-    }
-    return readers.get(key);
-  }
+  const shared = sharedReader(reader);
+  await recoverImages(result, shared, today);
   for (const item of [...result.sources, ...result.monitors, ...result.direct]) {
-    if (item.ok || !supports(item.id) || item.recovery) continue;
+    if (item.ok || item.recovery || !supports(item.id)) continue;
     const category = item.failure?.category;
-    const transient = ["timeout", "network", "dns"].includes(category) ||
-      (category === "http" && item.failure.status >= 500 && item.failure.status < 600);
+    const transient = recoverableRelayFailure(item);
     const gap = /中断，需补齐|无交集，需补齐/.test(item.error);
     const upgraded = legacy && legacyErrors[item.id]?.test(item.error);
     const emptyIndex = item.id === "jiangxi" && /官方首页没有完整油价公告列表|江西公告列表缺失/.test(item.error);
     if (!transient && !(category === "validation" && (gap || upgraded || emptyIndex))) continue;
     const relay = bundle.monitors.find(entry => entry.id === item.id);
-    const recovery = { attempted: true, error: item.error, failure: item.failure };
+    const recovery = { attempted: true, from: "FC", error: item.error, failure: item.failure };
     try {
       const repaired = await recoverRegion(result.data, item.id, today, shared, relay?.ok ? relay.latest : undefined);
       recovery.notices = repaired.notices;
@@ -186,4 +261,4 @@ async function recoverFailed(result, bundle, today, reader, legacy) {
   return result;
 }
 
-module.exports = { mergeHistory, recoverRegion, recoverFailed };
+module.exports = { mergeHistory, recoverRegion, recoverFailed, supports };

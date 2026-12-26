@@ -64,11 +64,16 @@ try {
         $noticeHtml += '<tr><td>' + $label + '</td><td>1</td><td>1</td><td>' + $price + '</td></tr>'
     }
     $noticeHtml += '</table>'
+    $probe = @{ requests = 0; failure = 'TrustFailure' }
     function Invoke-WebRequest {
         [CmdletBinding()]
         param([string]$Uri, [switch]$UseBasicParsing, [int]$TimeoutSec)
         if ($Uri -like '*index.html') {
             return [pscustomobject]@{ Content = '<a href="' + $noticeUrl + '">' + $title + '</a>' }
+        }
+        $probe.requests++
+        if ($probe.requests -eq 1) {
+            throw [Net.WebException]::new('mock transport', [Net.WebExceptionStatus]$probe.failure)
         }
         return [pscustomobject]@{ Content = $noticeHtml }
     }
@@ -81,8 +86,18 @@ try {
             default { throw "Unexpected script: $ScriptPath" }
         }
     }
+    try {
+        & (Join-Path $fixtureRoot 'scripts/update-guangdong.ps1') -MaxNotices 1
+        throw 'A certificate failure was not rejected.'
+    }
+    catch [Net.WebException] {
+        if ($probe.requests -ne 1) { throw 'A certificate failure must not trigger retries.' }
+    }
+    $probe.requests = 0
+    $probe.failure = 'Timeout'
     $nationalBefore = $data.nationalAdjustment | ConvertTo-Json -Depth 10 -Compress
     & (Join-Path $fixtureRoot 'scripts/update-guangdong.ps1') -MaxNotices 1
+    if ($probe.requests -ne 2) { throw 'A timeout should trigger exactly one retry.' }
     $accepted = Get-Content -LiteralPath $jsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
     if (($accepted.nationalAdjustment | ConvertTo-Json -Depth 10 -Compress) -ne $nationalBefore) {
         throw 'Guangdong updater changed the independent national cycle or forecast.'

@@ -85,3 +85,34 @@ test('rejects ambiguous effective dates in official metadata', async () => {
     /实施日期与正文生效时间不符/,
   );
 });
+
+test('publisher reuses the Beijing list and rejects a same-day conflict during recovery', async () => {
+  const { createSnapshot } = require('./helpers/snapshot.cjs');
+  const { recoverFailed } = require('../scripts/recover-regions.cjs');
+  const seed = createSnapshot('beijing');
+  const region = seed.regions.beijing;
+  region.checkedAt = '2026-09-12';
+  region.effectiveLabel = '2026-09-11 24:00 起';
+  region.source.url = new URL(earlierPath, base).href;
+  for (const [grade, price] of Object.entries({ 92: 8.29, 95: 8.83, diesel: 8.02 })) {
+    region.grades[grade] = { price, history: [{ date: '2026-09-12', price, sourceUrl: region.source.url }] };
+  }
+  for (const conflict of [false, true]) {
+    const item = { id: 'beijing', ok: false, error: 'offline', failure: { category: 'dns' } };
+    const data = structuredClone(seed);
+    if (conflict) {
+      data.regions.beijing.grades[92].price = 8.30;
+      data.regions.beijing.grades[92].history[0].price = 8.30;
+    }
+    const result = { sources: [item], monitors: [], direct: [], data };
+    await recoverFailed(result, { monitors: [] }, '2026-09-28', () => ({ getText: getText() }));
+    assert.equal(item.ok, !conflict, item.error);
+    if (conflict) {
+      assert.match(item.error, /同日/);
+      assert.equal(result.data.regions.beijing.checkedAt, '2026-09-12');
+    } else {
+      assert.equal(result.data.regions.beijing.grades[92].price, 8.61);
+      assert.equal(item.recovery.notices.length, 1);
+    }
+  }
+});

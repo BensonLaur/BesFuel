@@ -133,3 +133,18 @@ test("new images remain gated until audited backfill, preserve history and canno
   await deliver(repeated, { fetcher: async () => { requests++; throw new Error("Unexpected notification"); } });
   assert.equal(requests, 0);
 });
+
+test("publisher rediscovery cannot promote an unaudited image or a historical record without its hash", async () => {
+  const { recoverFailed } = require("../scripts/recover-regions.cjs");
+  const data = importVerified(createSnapshot(...ids), supplements[0]);
+  data.regions[ids[0]].checkedAt = "2026-10-30";
+  const before = structuredClone(data);
+  const result = { data, sources: [], direct: [], monitors: ids.map(id =>
+    ({ id, ok: false, error: "timeout", failure: { category: "timeout" } })) };
+  await recoverFailed(result, { monitors: [] }, today, () => reader());
+  for (const item of result.monitors) {
+    assert.ok(item.ok && item.needsReview && !item.automatic, item.error);
+    assert.equal(item.latest.url, current);
+  }
+  assert.deepEqual(result.data, before);
+});

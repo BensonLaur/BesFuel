@@ -6,10 +6,12 @@ const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const { execFile } = require("node:child_process");
 const { promisify } = require("node:util");
-const { GROUPS, decodeDocument, validateEvidence } = require("./cloud-evidence.cjs");
+const { recoverableRelayFailure, sharedReader } = require("./recovery-policy.cjs");
+const { isValidDate } = require("./date-utils.cjs");
+const { GROUPS, MAX_DOCUMENT_BYTES, plan, decodeDocument, validateEvidence } = require("./cloud-evidence.cjs");
 const { mergeRegion, chinaDate } = require("./update-regions.cjs");
 const { failureResult } = require("./source-errors.cjs");
-const { checkContinuity } = require("./price-periods.cjs");
+const { checkContinuity, requiredRounds } = require("./price-periods.cjs");
 const { validateSnapshot } = require("./validate-data.cjs");
 const compact = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
   .replace(/<[^>]*>/g, "").replace(/&(?:nbsp|ensp|emsp);|&#160;|\s/g, "");
@@ -112,20 +114,73 @@ function acceptDocument(initial, id, latest, parsed, today) {
   mergeRegion(data, record, [{ ...latest, effectiveDate: date, prices: parsed.prices }], today);
   return data;
 }
-async function applyDocuments(bundle, initial, current, monitors, { parse = parseBinary } = {}) {
+// A failed shared document cannot be repaired one zone at a time. Recheck
+// every index, including successful siblings, against the same official file.
+// Zhejiang and Sichuan keep their separate multi-period recovery adapters.
+const sharedGroups = ["yunnan", "jilin", "xizang"];
+function retryCause(bundle, group, relay) {
+  if (relay.ok || !sharedGroups.includes(group)) return null;
+  const failed = bundle.monitors.filter(item => GROUPS[group].includes(item.id) && !item.ok);
+  if (!failed.length) return recoverableRelayFailure(relay) ? relay : null;
+  // plan() reports a downstream validation failure when discovery failed.
+  // Never let a transient sibling obscure a refused or invalid bulletin.
+  if (!failed.every(recoverableRelayFailure)) return null;
+  const missingAnnouncement = relay.failure?.category === "validation" &&
+    relay.error === group + ": 对应的官方公告尚未通过检查";
+  return missingAnnouncement || recoverableRelayFailure(relay) ? failed[0] : null;
+}
+
+async function recoverDocument(bundle, group, today, reader) {
+  const ids = GROUPS[group];
+  const monitors = [];
+  for (const id of ids) {
+    const adapter = require("./monitors/" + id + ".cjs");
+    const latest = await adapter.collect({ ...reader(adapter.allowedHostnames), today });
+    assert.ok(isValidDate(latest.publishedDate) && latest.publishedDate < today &&
+      latest.effectiveDate === nextDay(latest.publishedDate), id + "：补采公告生效日异常");
+    const original = bundle.monitors.find(item => item.id === id);
+    if (original.ok) {
+      for (const field of ["url", "publishedDate", "effectiveDate", "pdfUrl"]) {
+        assert.equal(latest[field], original.latest[field], id + "：补采与 FC 公告或附件不一致");
+      }
+    }
+    monitors.push({ id, ok: true, latest });
+  }
+  const { urls, hosts, latest } = plan({ monitors }, group);
+  assert.ok(monitors.every(m => m.latest.pdfUrl === latest.pdfUrl), group + "：各价区 PDF 不一致");
+  const documents = [];
+  for (const url of urls) {
+    const { buffer } = await reader(hosts).getBuffer(url);
+    assert.ok(buffer.length && buffer.length <= MAX_DOCUMENT_BYTES, group + "：附件大小异常");
+    documents.push({ url, sha256: crypto.createHash("sha256").update(buffer).digest("hex"),
+      base64: buffer.toString("base64") });
+  }
+  return { monitors, relay: { id: group, ok: true, documents } };
+}
+
+async function applyDocuments(bundle, initial, current, monitors, { parse = parseBinary, retryReader } = {}) {
   const evidence = validateEvidence(bundle);
   if (!evidence) return { data: current, monitors }; // Old FC stays valid until the one-time code upload.
   let data = current;
   const results = monitors.map(item => structuredClone(item)), today = chinaDate(new Date(bundle.startedAt));
+  const reader = retryReader && sharedReader(retryReader);
   for (const [group, ids] of Object.entries(GROUPS)) {
-    const relay = evidence.get(group), first = bundle.monitors.find(item => item.id === ids[0]);
+    let relay = evidence.get(group), announcements = bundle.monitors;
+    const cause = reader && retryCause(bundle, group, relay);
+    const recovery = cause && { attempted: true, from: "FC", stage: group, error: cause.error, failure: cause.failure };
+    let first = announcements.find(item => item.id === ids[0]);
     const failed = (id, error) => {
       const result = failureResult(id, error);
       result.failure.url ||= first?.latest?.url || "";
       if (relay.ok) result.evidenceFingerprint = crypto.createHash("sha256").update(relay.documents.map(d => d.sha256).join("\n")).digest("hex");
+      if (recovery) result.recovery = { ...recovery, retryError: result.error };
       return { ...result, automatic: false };
     };
     try {
+      if (recovery) {
+        ({ relay, monitors: announcements } = await recoverDocument(bundle, group, today, reader));
+        first = announcements.find(item => item.id === ids[0]);
+      }
       if (!relay.ok) {
         // Preserve the original discovery error rather than replacing it with
         // the downstream message that no attachment could be downloaded.
@@ -136,12 +191,23 @@ async function applyDocuments(bundle, initial, current, monitors, { parse = pars
         group === "zhejiang" ? { zhejiang: parseZhejiang(decodeDocument(relay.documents[0]).toString("utf8"), first.latest) } :
         Object.fromEntries(Object.entries(await parse(group, relay.documents[1], first.latest)).map(([id, prices]) => [id, { prices }]));
       for (const id of ids) {
-        const result = results.find(item => item.id === id), latest = bundle.monitors.find(item => item.id === id).latest;
+        const result = results.find(item => item.id === id), latest = announcements.find(item => item.id === id).latest;
         try {
+          if (recovery) {
+            const after = initial.regions[id].grades["92"].history.at(-1).date;
+            assert.deepEqual(requiredRounds(initial, id, today), latest.effectiveDate > after ? [latest.publishedDate] : [],
+              id + "：补采公告与应有调价周期不符");
+          }
           const accepted = acceptDocument(initial, id, latest, parsed[id], today);
           data.regions[id] = accepted.regions[id];
           if (data.checkedAt < accepted.checkedAt) data.checkedAt = accepted.checkedAt;
-          Object.assign(result, { ok: true, needsReview: false, automatic: true, transport: "FC", evidence: relay.documents.map(({ url, sha256 }) => ({ url, sha256 })) });
+          Object.assign(result, { ok: true, latest, needsReview: false, automatic: true,
+            transport: recovery ? "GitHub" : "FC", evidence: relay.documents.map(({ url, sha256 }) => ({ url, sha256 })) });
+          if (recovery) {
+            result.recovery = recovery;
+            delete result.failure;
+            delete result.error;
+          }
         } catch (error) {
           data.regions[id] = structuredClone(initial.regions[id]);
           Object.assign(result, failed(id, error));
