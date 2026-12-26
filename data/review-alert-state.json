@@ -2,592 +2,1191 @@
   "version": 1,
   "entries": {
     "liaoning": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "be6f3c1cc481ee00a4a01c73a5742f64579cd2c14da943a2dd36fc83b74c52c9",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化辽宁查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "beijing": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "fujian": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "guangxi": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "inner-mongolia-east": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "inner-mongolia-west": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "jiangsu": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "shanghai": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "shanxi": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "sichuan-zone1": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "sichuan-zone3": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "tianjin": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "anhui": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "chongqing": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "guizhou-zone1": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "guizhou-zone2": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "guizhou-zone3": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "hebei": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "heilongjiang-north": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "heilongjiang-south": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "henan": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "hunan": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "jilin": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "ningxia": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "qinghai-zone1": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "qinghai-zone2": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "qinghai-zone3": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "shaanxi-midnorth": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "shaanxi-south": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "shaanxi-xian": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "shandong": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "sichuan-zone2": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "xinjiang-dushanzi": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "xinjiang-karamay-main": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "xizang-changdu": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "xizang-lhasa": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "xizang-ngari": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "yunnan-kunming": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "yunnan-zone2": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "yunnan-zone3": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "yunnan-zone4": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "yunnan-zone5": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "zhejiang": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "hainan": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "jiangxi": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "market-forecast": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "national-window": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "hubei": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "gansu": {
-      "signature": null,
-      "consecutive": 0,
+      "signature": "4809ebaf75e9eb761fca6c45d2756160a62325da752a1f8f3240dc528da56a73",
+      "consecutive": 1,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "timeout",
+        "detail": "官方来源持续访问失败（timeout）",
+        "url": "https://www.gsei.com.cn/html/1668/",
+        "immediate": false
+      }
     },
     "sinopec-beijing": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-tianjin": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-hebei": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-shanxi": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-inner-mongolia-west": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "sinopec-inner-mongolia-east": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "sinopec-liaoning": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-jilin": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-heilongjiang-south": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-heilongjiang-north": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-shanghai": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-jiangsu": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-zhejiang": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-anhui": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-fujian": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-jiangxi": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-shandong": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-henan": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-hubei": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-hunan": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-guangdong": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-guangxi": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "sinopec-hainan": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-chongqing": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-sichuan-zone1": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-sichuan-zone2": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-guizhou-zone1": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-guizhou-zone2": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-guizhou-zone3": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-yunnan-kunming": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-yunnan-zone2": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-yunnan-zone3": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-yunnan-zone4": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-yunnan-zone5": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-xizang-ngari": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-xizang-changdu": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-xizang-lhasa": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-shaanxi-xian": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-shaanxi-midnorth": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-shaanxi-south": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-gansu": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-qinghai-zone1": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-qinghai-zone2": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-qinghai-zone3": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     },
     "sinopec-ningxia": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "51945312701"
+      "lastRun": "51982715317"
     },
     "sinopec-xinjiang-urumqi": {
-      "signature": null,
-      "consecutive": 0,
-      "alerted": false,
-      "lastRun": "51945312701"
+      "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+      "consecutive": 1,
+      "alerted": true,
+      "lastRun": "51982715317",
+      "problem": {
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
     }
   },
   "summary": {
-    "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "sequence": 48,
+    "signature": "d62271c6fb1af3060272a414826f8e0c38cdcd43059fb6c37efa3de77ba9c429",
+    "sequence": 49,
     "published": true,
-    "active": [],
-    "recovered": [
+    "active": [
       {
         "id": "liaoning",
-        "signature": "019279cef55d20b8cb18fc035daaf7b02961de5660d799f149cc73b1dabcc3fd",
-        "type": "review",
-        "detail": "辽宁官方吨价已自动核验，仍缺官方升价或本省适用的吨升折算依据",
-        "url": "https://fgw.ln.gov.cn/fgw/articleFileDir/2026-12/24/b7a5d5b3ad7d43d4848d4d406da7acac/2026122417280814149.pdf",
-        "immediate": true,
-        "recoveredAt": "2026-12-26",
-        "runKey": "51928329033"
+        "signature": "be6f3c1cc481ee00a4a01c73a5742f64579cd2c14da943a2dd36fc83b74c52c9",
+        "type": "validation",
+        "detail": "中石化辽宁查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
       },
+      {
+        "id": "sinopec-anhui",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-beijing",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-chongqing",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-fujian",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-gansu",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-guangdong",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-guizhou-zone1",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-guizhou-zone2",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-guizhou-zone3",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-hainan",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-hebei",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-heilongjiang-north",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-heilongjiang-south",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-henan",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-hubei",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-hunan",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-jiangsu",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-jiangxi",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-jilin",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-liaoning",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-qinghai-zone1",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-qinghai-zone2",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-qinghai-zone3",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-shaanxi-midnorth",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-shaanxi-south",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-shaanxi-xian",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-shandong",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-shanghai",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-shanxi",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-sichuan-zone1",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-sichuan-zone2",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-tianjin",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-xinjiang-urumqi",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-xizang-changdu",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-xizang-lhasa",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-xizang-ngari",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-yunnan-kunming",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-yunnan-zone2",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-yunnan-zone3",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-yunnan-zone4",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-yunnan-zone5",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      },
+      {
+        "id": "sinopec-zhejiang",
+        "signature": "641483cbf43ff422ee549b59aa0b35dcf2cc059ae06b25611e5d0bc096ae2ffb",
+        "type": "validation",
+        "detail": "中石化查询日期过期或超前",
+        "url": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+        "immediate": true
+      }
+    ],
+    "recovered": [
       {
         "id": "market-forecast",
         "signature": "817f6500ca11f9fabbf4eceff2d01150714bb5867530e558941f0b8d413dfaef",
