@@ -2,7 +2,7 @@
 window.BESFUEL_CRUDE_DATA = {
   "version": 1,
   "usage": "third-party-reference",
-  "updatedAt": "2026-12-26T11:29:05.077Z",
+  "updatedAt": "2026-12-26T12:08:21.296Z",
   "series": {
     "wti": {
       "name": "WTI 原油",
@@ -12,7 +12,7 @@ window.BESFUEL_CRUDE_DATA = {
       "currency": "USD",
       "unit": "barrel",
       "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-12-26T11:29:05.077Z",
+      "fetchedAt": "2026-12-26T12:08:21.296Z",
       "history": [
         {
           "date": "2026-03-19",
@@ -825,7 +825,7 @@ window.BESFUEL_CRUDE_DATA = {
       "currency": "USD",
       "unit": "barrel",
       "basis": "continuous-futures-daily",
-      "fetchedAt": "2026-12-26T11:29:05.077Z",
+      "fetchedAt": "2026-12-26T12:08:21.296Z",
       "history": [
         {
           "date": "2026-03-19",
@@ -1634,7 +1634,7 @@ window.BESFUEL_CRUDE_DATA = {
   "collection": {
     "mode": "auto",
     "outcome": "updated",
-    "checkedAt": "2026-12-26T11:29:05.077Z",
+    "checkedAt": "2026-12-26T12:08:21.296Z",
     "activeProvider": "eastmoney",
     "attempts": [
       {
