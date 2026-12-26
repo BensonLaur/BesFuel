@@ -126,6 +126,71 @@ test("semantic comparison still rejects conflicting dates, workdays, direction, 
 const reader = (summary = risingHome, detail = risingArticle) => async url => url.endsWith("/youjia/") ? summary : detail;
 const alertReport = result => ({ version: 1, results: [result] });
 
+// The source switched to an unpadded next-window date at the 2026/2027
+// boundary. The prior round also occurs in the table, outside the target row.
+const newYearHome = '<table><tr><td>下轮油价预测</td></tr><tr><td>1.60%</td><td>涨0.06元/升</td>' +
+  '<td>1</td><td><a href="/yuanyou/bianhualv/874.html" target="_blank">2026年12月25日</a></td></tr>' +
+  '<tr><td>2026年12月24日24时 原油变化率为-4.91% 油价下调约0.22元/升</td></tr></table>' +
+  '<div class="xiaci">下次调价：2027-1-8</div>';
+const newYearArticle = '<title>2026年12月25日最新三地原油变化率</title>' +
+  '<meta name="description" content="12月25日，国内第1个工作日，折合成油价上涨约0.06元/升，调价详细时间为2027年1月8日24时开启。">';
+
+test("New Year forecast agrees with its article across padded, local and inline date formats", async () => {
+  for (const date of ["2027-1-8", "2027-01-8", "2027-1-08", "2027-01-08", "2027/1/08",
+    "2027.01.8", "2027年1月8日24时", "２０２７－１－８", "<b>2027</b> - 1 - 8 24:00"]) {
+    const summary = newYearHome.replace("下次调价：2027-1-8", "下次调价:&nbsp;" + date);
+    const { forecast, result } = await checkForecast("2027-01-08", "2026-12-26",
+      { readText: reader(summary, newYearArticle.replace("1月8日", "01月08日")) });
+    assert.equal(result.ok, true, date);
+    assert.equal(forecast.windowDate, "2027-01-08");
+    assert.equal(forecast.updatedAt, "2026-12-25");
+    assert.equal(forecast.workday, 1);
+    assert.equal(forecast.description, "预计上调约 0.06 元/升");
+  }
+});
+
+test("calculation day padding is independent of window padding, including leap days", () => {
+  const summary = newYearHome.replace("2026年12月25日", "2027年01月04日");
+  const detail = newYearArticle.replace("2026年12月25日", "2027年1月4日").replace("12月25日，", "01月04日，");
+  const forecast = parseHome(summary, "2027-01-08", "2027-01-04");
+  assert.equal(verifyArticle(detail, forecast).updatedAt, "2027-01-04");
+  assert.throws(() => verifyArticle(detail.replace("01月04日，", "2026年01月04日，"), forecast), /计算日期/);
+  const leap = newYearHome.replace("2027-1-8", "2028-2-29").replace("2026年12月25日", "2028年2月27日");
+  assert.equal(parseHome(leap, "2028-02-29", "2028-02-28").windowDate, "2028-02-29");
+});
+
+test("date tolerance never accepts an invalid, partial, duplicate or contradictory window", async () => {
+  for (const date of ["2027-01-080", "2027-2-29", "2027-1-8oops", "2027-1-824时", "2027-1/8", "2027-0-8", "2027-1-8 23:00",
+    "2027-1-8 / 2027-1-9", "2027-1-9", "2027-1-8</div><div>下次调价：2027-01-08",
+    "2027-1-8</div><div>下次调价：未知"]) {
+    const { result, forecast } = await checkForecast("2027-01-08", "2026-12-26", {
+      readText: reader(newYearHome.replace("2027-1-8", date), newYearArticle), grace: true, previousWindow: "2026-12-24"
+    });
+    assert.equal(result.ok, false, date);
+    assert.equal(result.failure.category, "validation");
+    assert.equal(forecast, undefined);
+  }
+  assert.throws(() => parseHome(newYearHome, "2027-1-8", "2026-12-26"), /invalid forecast dates/);
+  const forecast = parseHome(newYearHome, "2027-01-08", "2026-12-26");
+  assert.throws(() => verifyArticle(newYearArticle.replace("开启", "或2027年1月9日24时开启"), forecast), /调价窗口/);
+  assert.throws(() => verifyArticle(newYearArticle.replace("1月8日", "1月9日"), forecast), /调价窗口/);
+});
+
+test("only a unique linked forecast row is used and an unpadded previous period still gets grace", async () => {
+  const row = newYearHome.match(/<tr><td>1.60%.*?<\/tr>/)[0];
+  const duplicate = newYearHome.replace(row, row + row);
+  const unrelated = newYearHome.replace(/<a .*?<\/a>/,
+    '2026年12月25日 <a href="/yuanyou/bianhualv/874.html">2026年12月26日</a>');
+  for (const page of [duplicate, unrelated, newYearHome + newYearHome]) {
+    assert.throws(() => parseHome(page, "2027-01-08", "2026-12-26"), /预测行|原文链接|多个预测表/);
+  }
+  const old = await checkForecast("2027-01-22", "2027-01-09", {
+    readText: reader(newYearHome, newYearArticle), previousWindow: "2027-01-08", grace: true
+  });
+  assert.equal(old.result.pending, true);
+  assert.equal(old.forecast, undefined);
+});
+
 test("market validation failures alert once and a verified collection resolves the alert", async () => {
   const bad = await checkForecast("2026-10-29", "2026-10-28", { readText: reader(risingHome, risingArticle.replace("0.29", "0.30")) });
   assert.equal(bad.forecast, undefined);

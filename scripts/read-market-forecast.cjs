@@ -6,22 +6,54 @@ const { failureResult, requestError } = require("./source-errors.cjs");
 const homeUrl = "https://www.tuanyou.net/youjia/";
 const articleBase = "https://www.tuanyou.net";
 
+function sourceText(value) {
+  return value.replace(/&#(x[\da-f]+|\d+);/gi, (entity, code) => {
+    const number = code[0].toLowerCase() === "x" ? parseInt(code.slice(1), 16) : Number(code);
+    return number > 0 && number <= 0x10ffff ? String.fromCodePoint(number) : entity;
+  }).replace(/&nbsp;/gi, " ").replace(/[０-９：－／．％]/g, char => char.normalize("NFKC"));
+}
+
+function isoDate(year, month, day) {
+  return year + "-" + month.padStart(2, "0") + "-" + day.padStart(2, "0");
+}
+
+// Normalize the publisher's display format only. A single complete date is
+// required; a malformed or conflicting label cannot qualify for rollover grace.
+function windowFromHome(html) {
+  const text = sourceText(html
+    .replace(/\s+/g, " ").replace(/<\/?(?:div|p|li|td|tr|section|br)\b[^>]*>/gi, "\n")
+    .replace(/<[^>]*>/g, " "));
+  const fields = text.split(/下次调价\s*:/);
+  if (fields.length !== 2) throw new Error("市场估算缺少唯一的下次调价日期");
+  const field = fields[1].trimStart().split("\n", 1)[0].trim();
+  const value = field.replace(/(?:\s+|(?<=日))24\s*(?:时|:\s*00)$/, "");
+  const chinese = /^(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日$/.exec(value);
+  const numeric = /^(\d{4})\s*([-/.])\s*(\d{1,2})\s*\2\s*(\d{1,2})$/.exec(value);
+  const date = chinese ? isoDate(chinese[1], chinese[2], chinese[3]) :
+    numeric && isoDate(numeric[1], numeric[3], numeric[4]);
+  if (!isValidDate(date)) throw new Error("市场估算的下次调价日期格式或日历日期无效");
+  return date;
+}
+
 function parseHome(html, expectedWindow, today) {
   if (!isValidDate(expectedWindow) || !isValidDate(today)) throw new Error("invalid forecast dates");
-  const heading = html.indexOf("下轮油价预测");
-  const start = html.lastIndexOf("<table", heading);
-  const end = html.indexOf("</table>", heading);
+  const page = html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  const heading = page.indexOf("下轮油价预测");
+  if (heading !== page.lastIndexOf("下轮油价预测")) throw new Error("市场估算存在多个预测表");
+  const start = page.lastIndexOf("<table", heading);
+  const end = page.indexOf("</table>", heading);
   if (heading < 0 || start < 0 || end < 0) throw new Error("forecast table missing");
-  const table = html.slice(start, end + 8);
-  const plain = table.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
-  const row = plain.match(/(-?\d+(?:\.\d+)?)%\s*(涨|降)(\d+(?:\.\d{1,2})?)元\/升\s*(\d{1,2})\s*(\d{4})年(\d{1,2})月(\d{1,2})日/);
-  const link = table.match(/href="(\/yuanyou\/bianhualv\/\d+\.html)"[^>]*>\s*\d{4}年/);
-  const windows = [...html.matchAll(/下次调价：\s*(\d{4}-\d{2}-\d{2})/g)];
-  if (!row || !link || windows.length !== 1 || !isValidDate(windows[0][1])) {
-    throw new Error("forecast fields do not match the next window");
-  }
-  const sourceWindow = windows[0][1];
-  const updatedAt = `${row[5]}-${row[6].padStart(2, "0")}-${row[7].padStart(2, "0")}`;
+  const table = page.slice(start, end + 8);
+  const plain = sourceText(table.replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ");
+  const rows = [...plain.matchAll(/(-?\d+(?:\.\d+)?)%\s*(涨|降)\s*(\d+(?:\.\d{1,2})?)\s*元\s*\/\s*升\s*(\d{1,2})\s*(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/g)];
+  const links = [...table.matchAll(/<a\b[^>]*\shref\s*=\s*["'](\/yuanyou\/bianhualv\/\d+\.html)["'][^>]*>([\s\S]*?)<\/a>/gi)];
+  if (rows.length !== 1 || links.length !== 1) throw new Error("市场估算缺少唯一的预测行或原文链接");
+  const [row] = rows;
+  const [link] = links;
+  const updatedAt = isoDate(row[5], row[6], row[7]);
+  const linkedDate = normalizedText(link[2].replace(/<[^>]*>/g, "")).match(/^(\d{4})年(\d{1,2})月(\d{1,2})日$/);
+  if (!linkedDate || isoDate(...linkedDate.slice(1)) !== updatedAt) throw new Error("市场估算原文链接与计算日期不符");
+  const sourceWindow = windowFromHome(page);
   const amount = Number(row[3]);
   const workday = Number(row[4]);
   // Holidays can leave the current cycle's latest estimate older than two days.
@@ -31,7 +63,7 @@ function parseHome(html, expectedWindow, today) {
     throw new Error("forecast dates or values are outside safe bounds");
   }
   if (sourceWindow !== expectedWindow) {
-    const error = new Error("forecast fields do not match the next window");
+    const error = new Error("forecast fields do not match the next window (" + sourceWindow + " / " + expectedWindow + ")");
     if (updatedAt <= sourceWindow) error.sourceWindow = sourceWindow;
     throw error;
   }
@@ -48,10 +80,7 @@ function parseHome(html, expectedWindow, today) {
 }
 
 function normalizedText(value) {
-  return value.replace(/&#(x[\da-f]+|\d+);/gi, (entity, code) => {
-    const number = code[0].toLowerCase() === "x" ? parseInt(code.slice(1), 16) : Number(code);
-    return number > 0 && number <= 0x10ffff ? String.fromCodePoint(number) : entity;
-  }).replace(/&nbsp;|\s+/gi, "").replace(/年0(?=\d月)|月0(?=\d日)/g, match => match[0]);
+  return sourceText(value).replace(/\s+/g, "");
 }
 
 function verifyArticle(html, forecast) {
@@ -62,16 +91,18 @@ function verifyArticle(html, forecast) {
   });
   const description = descriptions.length === 1 ? descriptions[0] : "";
   const title = normalizedText(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "");
-  const chineseDate = value => value.replace(/-(\d+)-(\d+)$/, (_, month, day) => `年${Number(month)}月${Number(day)}日`);
-  const date = chineseDate(forecast.updatedAt);
-  const shortDate = date.slice(5);
-  const window = chineseDate(forecast.windowDate);
+  const titleDates = [...title.matchAll(/(?<!\d)(\d{4})年(\d{1,2})月(\d{1,2})日/g)];
+  const computed = /^(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日[，,]/.exec(description);
+  const windows = [...description.matchAll(/(?<!\d)(\d{4})年(\d{1,2})月(\d{1,2})日24时/g)];
   // The source uses both 上涨/上调 and the legacy unit 元升. Compare their
   // meaning and numeric value while keeping tonne prices out of this check.
   const amounts = [...description.matchAll(/(上调|上涨|下调|下跌|下降)约?(\d+(?:\.\d{1,2})?)元\/?升/g)];
   const mismatch = [];
-  if (!title.includes(date) || !description.startsWith(shortDate + "，")) mismatch.push("计算日期");
-  if (!description.includes(window + "24时")) mismatch.push("调价窗口");
+  if (titleDates.length !== 1 || isoDate(...titleDates[0].slice(1)) !== forecast.updatedAt ||
+      !computed || isoDate(computed[1] || forecast.updatedAt.slice(0, 4), computed[2], computed[3]) !== forecast.updatedAt) {
+    mismatch.push("计算日期");
+  }
+  if (windows.length !== 1 || isoDate(...windows[0].slice(1)) !== forecast.windowDate) mismatch.push("调价窗口");
   if (Number(description.match(/第(\d{1,2})个工作日/)?.[1]) !== forecast.workday) mismatch.push("工作日");
   if (amounts.length !== 1) mismatch.push("唯一的每升调幅");
   else {

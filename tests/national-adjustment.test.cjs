@@ -55,6 +55,18 @@ test("the adjusted round validates execution time, then rolls into the correct c
   assert.ok(result.windowResult.ok && !result.result.ok);
   assert.deepEqual(data.nationalAdjustment.forecast, {});
   assert.doesNotThrow(() => validateSnapshot(data));
+
+  // Recover on the first verified source update, even if the new window is in
+  // the next calendar year. Keep the calculation date across the weekend.
+  const firstDay = async url => url.endsWith("/youjia/") ?
+    '<table>下轮油价预测 1.60% 涨0.06元/升 1 <a href="/yuanyou/bianhualv/874.html">2026年12月25日</a></table>下次调价：2027-1-8' :
+    '<title>2026年12月25日最新三地原油变化率</title><meta name="description" content="12月25日，国内第1个工作日，油价上涨约0.06元/升，2027年1月8日24时开启。">';
+  const recovered = await updateNational(data, { today: "2026-12-26", readOfficial: reader, readMarket: firstDay });
+  assert.ok(recovered.result.ok && recovered.windowResult.ok);
+  assert.equal(data.nationalAdjustment.forecast.windowDate, next.date);
+  assert.equal(data.nationalAdjustment.forecast.updatedAt, "2026-12-25");
+  assert.equal(data.nationalAdjustment.forecast.description, "预计上调约 0.06 元/升");
+  assert.doesNotThrow(() => validateSnapshot(data));
 });
 
 test("ambiguous, future, expired, non-official and contradictory notices fail closed", async () => {
