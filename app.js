@@ -25,6 +25,7 @@
     supportSaveImage: $("support-save-image")
   };
   let manualTripPrice = false;
+  let showLiaoningTonnes = false;
   let hideHistoryPoint = () => {};
 
   function readPreference(key) {
@@ -35,18 +36,47 @@
     try { localStorage.setItem(key, value); } catch (_) { /* The page also works without storage. */ }
   }
 
-  // Keep tonne-only data out of the per-litre snapshot and calculator. This
-  // display-only entry participates in selection and history, never in grades.
+  // The operator supplies yuan per litre directly. The government publishes
+  // a separate ceiling per tonne, which must never populate calculator inputs.
+  function currentRetail(snapshot, tonneNotice) {
+    const ref = snapshot.retailReferences?.liaoning;
+    const latest = ref?.periods?.at(-1);
+    const decision = snapshot.nationalAdjustment?.nextAdjustment?.notice;
+    const today = chinaDate();
+    if (!latest || ref.suspended || ref.areaId !== 21000 || ref.unit !== "元/升" ||
+        ref.sourceUrl !== "https://cx.sinopecsales.com/yjkqiantai/core/initCpb" ||
+        ref.checkedAt !== snapshot.officialTonnes.liaoning.checkedAt || ref.checkedAt > today ||
+        !isCalendarDate(latest.validThrough) || latest.validThrough < today || latest.effectiveDate > today ||
+        (decision && decision.date > latest.publishedDate && decision.date < today)) return null;
+    const prices = ref.periods.filter(item => item.kind === "adjusted");
+    if (prices.at(-1)?.effectiveDate !== tonneNotice.effectiveDate) return null;
+
+    const grades = {};
+    for (const grade of ["92", "95", "diesel"]) {
+      const history = prices.map(row => ({ date: row.effectiveDate, price: row.prices[grade], sourceUrl: ref.sourceUrl }));
+      const price = history.at(-1).price;
+      if (!Number.isFinite(price) || price < 1 || price > 30 || price !== latest.prices[grade]) return null;
+      grades[grade] = { price, history };
+    }
+    return { name: "辽宁", grades, checkedAt: ref.checkedAt, hasRetail: true,
+      source: { name: "中国石化销售（请选择辽宁）", url: ref.sourceUrl },
+      effectiveLabel: tonneNotice.publishedDate + " 24:00 起",
+      priceScope: "中国石化在辽宁公布的参考价，实际成交价以油站为准。" };
+  }
+
   function displayRegions(snapshot) {
     const record = snapshot.officialTonnes?.liaoning;
     const latest = record?.notices?.at(-1);
     if (record?.unit !== "元/吨" || !latest?.requiresManualLiterReview ||
         !/^https:\/\/fgw\.ln\.gov\.cn\/fgw\/articleFileDir\/[\da-f/-]+\.pdf$/.test(latest.url)) return snapshot.regions;
+    const retail = currentRetail(snapshot, latest);
+    if (retail && !showLiaoningTonnes) return { ...snapshot.regions, liaoning: retail };
     return { ...snapshot.regions, liaoning: {
-      name: "辽宁", grades: {}, tonnes: record.notices, checkedAt: record.checkedAt,
+      name: "辽宁", grades: {}, tonnes: record.notices, checkedAt: record.checkedAt, hasRetail: Boolean(retail),
       source: { name: "辽宁省发展和改革委员会", url: latest.url },
       effectiveLabel: latest.publishedDate + " 24:00 起",
-      priceScope: "辽宁省公布的是最高零售吨价。尚缺官方升价或折算系数，计算油费请手动输入加油站每升实付价。"
+      priceScope: retail ? "辽宁省发改委公布的最高零售吨价。计算油费可切换到中石化升价。" :
+        "中石化当期升价待核验。这里显示省发改委最高零售吨价，计算油费请手动填写每升实付价。"
     } };
   }
   function selectedRegion() {
@@ -134,6 +164,13 @@
     }
 
     const historical = price !== null && stale;
+    const choices = $("liaoning-sources");
+    if (choices) {
+      choices.hidden = !region.hasRetail;
+      ui.priceKind.hidden = Boolean(region.hasRetail);
+      $("liaoning-retail").setAttribute("aria-pressed", String(!tonnes));
+      $("liaoning-tonnes").setAttribute("aria-pressed", String(Boolean(tonnes)));
+    }
     ui.priceKind.textContent = tonnes ? (historical ? "历史零售吨价" : "最高零售吨价") :
       (historical ? "历史参考油价" : "当地参考油价");
     ui.freshness.classList.toggle("stale", stale || price === null);
@@ -227,6 +264,8 @@
         "暂无这一油号的已核实参考价，请输入实际加油价。";
     } else if (regionalPriceCheck().stale) {
       ui.priceMode.textContent = "当前按历史参考价估算，建议改成实际加油价。";
+    } else if (selectedRegion().hasRetail) {
+      ui.priceMode.textContent = "按中石化辽宁参考价估算，可改成实际每升油价。";
     } else {
       ui.priceMode.textContent = "默认采用当地参考价，可改成实际加油价。";
     }
@@ -371,8 +410,10 @@
 
   function refresh(preserveTripPrice = false) {
     showPrice(); showAdjustment(); showHistory();
-    if (preserveTripPrice && manualTripPrice) showCalculation();
-    else syncTripPrice();
+    if (preserveTripPrice && manualTripPrice) {
+      ui.restorePrice.hidden = referencePrice() === null;
+      showCalculation();
+    } else syncTripPrice();
   }
 
   function populateRegions() {
@@ -383,7 +424,7 @@
       .sort(([leftKey, left], [rightKey, right]) =>
         (leftKey === "guangdong" ? -1 : rightKey === "guangdong" ? 1 :
           left.name.localeCompare(right.name, "zh-CN")))
-      .forEach(([key, region]) => ui.region.add(new Option(region.tonnes ? region.name + "（吨价）" : region.name, key)));
+      .forEach(([key, region]) => ui.region.add(new Option(region.tonnes && !region.hasRetail ? region.name + "（吨价）" : region.name, key)));
     if (regions[selected]) ui.region.value = selected;
   }
 
@@ -442,7 +483,16 @@
   if (savedRegion && displayRegions(data)[savedRegion]) ui.region.value = savedRegion;
   if (savedGrade && gradeNames[savedGrade]) ui.grade.value = savedGrade;
   if (savedConsumption !== null && calc.parseNonNegative(savedConsumption) !== null) ui.consumption.value = savedConsumption;
-  ui.region.addEventListener("change", () => { savePreference("besfuel-region", ui.region.value); refresh(); });
+  ui.region.addEventListener("change", () => {
+    showLiaoningTonnes = false;
+    savePreference("besfuel-region", ui.region.value);
+    refresh();
+  });
+  $("liaoning-sources")?.addEventListener("click", event => {
+    if (!["liaoning-retail", "liaoning-tonnes"].includes(event.target.id)) return;
+    showLiaoningTonnes = event.target.id === "liaoning-tonnes";
+    refresh(true);
+  });
   ui.grade.addEventListener("change", () => { savePreference("besfuel-grade", ui.grade.value); refresh(); });
   ui.distance.addEventListener("input", showCalculation);
   ui.consumption.addEventListener("input", () => { savePreference("besfuel-consumption", ui.consumption.value); showCalculation(); });

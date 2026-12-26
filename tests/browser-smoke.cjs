@@ -244,6 +244,29 @@ async function main() {
   const tonnes = snapshot.officialTonnes?.liaoning?.notices;
   if (tonnes) {
     await setValue("region", "liaoning", "change");
+    const retail = snapshot.retailReferences?.liaoning;
+    const current = retail?.periods.at(-1);
+    const hasRetail = current && !retail.suspended && current.validThrough >= todayIso && current.effectiveDate <= todayIso;
+    assert.equal(await evaluate("document.getElementById('liaoning-sources').hidden"), !hasRetail);
+    if (hasRetail) {
+      for (const grade of ["92", "95", "diesel"]) {
+        await setValue("grade", grade, "change");
+        const amount = current.prices[grade].toFixed(2);
+        assert.equal(await evaluate("document.getElementById('current-price').textContent"), amount);
+        assert.equal(await evaluate("document.getElementById('trip-price').value"), amount);
+        assert.equal(await evaluate("document.getElementById('price-source').href"), retail.sourceUrl);
+        assert.equal(await evaluate("document.querySelector('.main-price span').textContent"), "元 / 升");
+        assert.equal(await evaluate("document.querySelector('.chart-unit').textContent"), "元 / 升");
+        assert.equal(await evaluate("document.querySelectorAll('.chart-point').length"),
+          retail.periods.filter(item => item.kind === "adjusted").length);
+        assert.match(await evaluate("document.getElementById('price-detail').textContent"), /中国石化/);
+      }
+      await setValue("grade", "98", "change");
+      assert.equal(await evaluate("document.getElementById('trip-price').value"), "");
+      await setValue("grade", "92", "change");
+      await evaluate("document.getElementById('liaoning-tonnes').click()");
+      assert.equal(await evaluate("document.getElementById('trip-price').value"), "");
+    }
     for (const grade of ["92", "95", "diesel"]) {
       await setValue("grade", grade, "change");
       const price = tonnes.at(-1).retailPerTonne[grade];
@@ -261,12 +284,30 @@ async function main() {
     await setValue("distance", "9", "input");
     await setValue("trip-price", "7.75", "input");
     assert.equal(await evaluate("document.getElementById('trip-total').textContent"), expectedTotal(7.75));
+    if (hasRetail) {
+      await evaluate("document.getElementById('liaoning-retail').click()");
+      assert.equal(await evaluate("document.getElementById('trip-price').value"), "7.75");
+      await evaluate("document.getElementById('restore-price').click()");
+      assert.equal(await evaluate("document.getElementById('trip-price').value"), current.prices.diesel.toFixed(2));
+      await evaluate("document.getElementById('liaoning-tonnes').click()");
+    }
     await setValue("grade", "98", "change");
     assert.equal(await evaluate("document.getElementById('current-price').textContent"), "—");
     assert.equal(await evaluate("document.querySelectorAll('.chart-point').length"), 0);
     await setValue("grade", "92", "change");
+    if (hasRetail) {
+      await evaluate("document.getElementById('liaoning-retail').click()");
+      await evaluate("window.BESFUEL_DATA.retailReferences.liaoning.suspended = true");
+      await setValue("grade", "95", "change");
+      assert.equal(await evaluate("document.getElementById('liaoning-sources').hidden"), true);
+      assert.equal(await evaluate("document.querySelector('.main-price span').textContent"), "元 / 吨");
+      assert.equal(await evaluate("document.getElementById('trip-price').value"), "");
+      await evaluate("delete window.BESFUEL_DATA.retailReferences.liaoning.suspended");
+      await setValue("grade", "92", "change");
+    }
   }
   await setValue("region", "guangdong", "change");
+  assert.equal(await evaluate("document.getElementById('liaoning-sources').hidden"), true);
   assert.equal(await evaluate("document.querySelector('.main-price span').textContent"), "元 / 升");
   assert.equal(await evaluate("document.querySelector('.chart-unit').textContent"), "元 / 升");
   await setValue("distance", "9", "input");

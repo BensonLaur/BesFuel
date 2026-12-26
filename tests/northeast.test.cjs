@@ -9,6 +9,8 @@ const { coefficients, parseCoefficients, season, liaoningPrices } = require("../
 const { problem } = require("../scripts/review-alerts.cjs");
 const { requiredAfter } = require("../scripts/price-periods.cjs");
 const fixture = require("./fixtures/northeast/notices.json");
+const sinopec = require("./fixtures/northeast/sinopec.json");
+const { parseSinopec, readSinopec, validateRetail, sourceUrl } = require("../scripts/liaoning-retail.cjs");
 const south = "heilongjiang-south", north = "heilongjiang-north";
 const today = "2026-12-25";
 
@@ -53,9 +55,18 @@ function reader(fixtures) {
   });
 }
 
-async function run(initial, day = today, fixtures = fixture, monitors = []) {
+function retailSample() {
+  const { page, provinceCheck, current, history } = structuredClone(sinopec);
+  const province = { provinceCheck, provinceData: current, area: [] };
+  const toDay = "2026年12月25日";
+  return { page, selection: { data: structuredClone(province) }, current: { data: province, toDay },
+    history: { data: { provinceCheck: structuredClone(provinceCheck), provinceData: history, area: [] },
+      toDay, provinceId: "21" } };
+}
+
+async function run(initial, day = today, fixtures = fixture, monitors = [], readRetail = retailSample) {
   const result = { data: structuredClone(initial), monitors };
-  await updateNortheast(result, initial, { reader: reader(fixtures), today: day });
+  await updateNortheast(result, initial, { reader: reader(fixtures), today: day, readRetail });
   return result;
 }
 
@@ -81,7 +92,13 @@ test("province portal recovers both zones after FC 403 and verifies all interven
   assert.equal(data.regions.liaoning, undefined);
   const ln = result.monitors.find(item => item.id === "liaoning");
   assert.equal(ln.automatic, true);
-  assert.match(problem(ln).detail, /仍缺官方升价/);
+  assert.equal(problem(ln), null);
+  assert.equal(ln.needsReview, false);
+  assert.deepEqual(ln.retail.prices, { 92: 7.86, 95: 8.40, diesel: 7.35 });
+  assert.equal(ln.retail.validThrough, "2027-01-08");
+  assert.deepEqual(data.retailReferences.liaoning.periods.map(item => item.kind),
+    ["adjusted", "unchanged", "adjusted"]);
+  validateRetail(data);
   assert.deepEqual(ln.latest.retailPerTonne, { 89: 9675, 92: 10256, 95: 10836, diesel: 8635 });
   const again = await run(data);
   assert.ok(again.monitors.every(item => item.ok));
@@ -136,6 +153,126 @@ test("a missing issue or contradictory evidence never refreshes either zone", as
     publishedDate: "2026-11-12", effectiveDate: day, url: "https://drc.hlj.gov.cn/other.shtml" } }]);
   assert.match(conflict.monitors[0].error, /冲突/);
   assert.deepEqual(conflict.data.regions, initial.regions);
+});
+
+test("Liaoning keeps government tonnes during an operator outage and recovers without duplicate history", async () => {
+  const initial = (await run(snapshot())).data;
+  const outage = async () => { throw Object.assign(new Error("timeout"), { details: { category: "timeout" } }); };
+  const failed = await run(initial, "2026-12-26", fixture, [], outage);
+  const report = failed.monitors.find(row => row.id === "liaoning");
+  assert.equal(report.ok, false);
+  assert.equal(report.tonnesVerified, true);
+  assert.equal(problem(report).type, "timeout");
+  assert.equal(failed.data.officialTonnes.liaoning.checkedAt, "2026-12-26");
+  assert.equal(failed.data.retailReferences.liaoning.checkedAt, today);
+  assert.equal(failed.data.retailReferences.liaoning.suspended, true);
+  validateRetail(failed.data);
+  const recovered = await run(failed.data, "2026-12-26", fixture, [], () => {
+    const sample = retailSample();
+    sample.current.toDay = sample.history.toDay = "2026年12月26日";
+    return sample;
+  });
+  assert.equal(recovered.data.retailReferences.liaoning.suspended, undefined);
+  assert.equal(recovered.data.retailReferences.liaoning.checkedAt, "2026-12-26");
+  assert.deepEqual(recovered.data.retailReferences.liaoning.periods, initial.retailReferences.liaoning.periods);
+  assert.equal(problem(recovered.monitors.find(row => row.id === "liaoning")), null);
+  const conflict = await run(initial, today, { ...fixture, ln: "" });
+  assert.equal(conflict.data.retailReferences.liaoning.suspended, true);
+  assert.equal(conflict.monitors.find(row => row.id === "liaoning").ok, false);
+});
+
+test("operator and government dates, grade labels, units and price changes must agree", () => {
+  const data = snapshot();
+  data.officialTonnes.liaoning.checkedAt = today;
+  data.officialTonnes.liaoning.notices.push({ publishedDate: "2026-12-24", effectiveDate: today,
+    retailPerTonne: { 92: 10256, 95: 10836, diesel: 8635 } });
+  const parse = (input, old) => parseSinopec(input, data, today, old);
+  const original = parse(retailSample());
+  assert.equal(original.sourceUrl, sourceUrl);
+  assert.equal(original.periods[0].effectiveDate, "2026-11-27");
+  assert.equal(original.periods[1].kind, "unchanged");
+  assert.deepEqual(parse(retailSample(), original), original);
+  for (const change of [
+    s => { s.page = s.page.replace("元/升", "元/吨"); },
+    s => { s.page = s.page.replace("0号", "-10号"); },
+    s => { s.current.data.area.push({}); },
+    s => { s.history.data.provinceCheck.PROVINCE_NAME = "吉林"; },
+    s => { s.history.data.provinceCheck.AREA_ID = 21001; },
+    s => { s.current.data.provinceCheck.CHAI_0 = "N"; },
+    s => { s.selection.data.provinceData.GAS_92 = 7.88; },
+    s => { s.current.toDay = "2026年12月24日"; },
+    s => { s.history.data.provinceData[0].START_TIME = "2026-12-24 00:00:00"; },
+    s => { s.history.data.provinceData[0].END_TIME = "2027-01-09 23:59:59"; },
+    s => { s.history.data.provinceData[0].STATUS = "N"; },
+    s => { s.history.data.provinceData[0].GAS_95 += .01; },
+    s => { s.history.data.provinceData[0].CHECHAI_0_STATUS *= -1; },
+    s => { s.history.data.provinceData[0].GAS_92 = 0; },
+    s => { s.history.data.provinceData[0].CHECHAI_0 = 8635; },
+    s => { s.history.data.provinceData.splice(1, 1); },
+    s => { s.history.data.provinceData.splice(1, 0, s.history.data.provinceData[0]); }
+  ]) {
+    const sample = retailSample();
+    change(sample);
+    assert.throws(() => parse(sample), /中石化|辽宁/);
+  }
+  const altered = structuredClone(original);
+  altered.periods.at(-1).prices[92] += 0.01;
+  assert.throws(() => parse(retailSample(), altered), /同日/);
+  assert.throws(() => validateRetail({ ...data, retailReferences: { liaoning: altered } }), /调幅/);
+  data.officialTonnes.liaoning.notices.at(-1).retailPerTonne.diesel = 9500;
+  assert.throws(() => parse(retailSample()), /方向冲突/);
+  data.nationalAdjustment.unchangedNotices = [];
+  assert.throws(() => parse(retailSample()), /调价依据/);
+});
+
+test("a short new-year list must join the verified period without gaps or a recalculated price", () => {
+  const input = retailSample();
+  const data = snapshot();
+  const tonnes = data.officialTonnes.liaoning;
+  tonnes.checkedAt = today;
+  tonnes.notices.push({ publishedDate: "2026-12-24", effectiveDate: today,
+    retailPerTonne: { 92: 10256, 95: 10836, diesel: 8635 } });
+  const previous = parseSinopec(input, data, today);
+  tonnes.checkedAt = "2027-01-09";
+  data.nationalAdjustment.unchangedNotices.push({ date: "2027-01-08", kind: "unchanged" });
+  input.history.toDay = input.current.toDay = "2027年1月9日";
+  input.history.data.provinceData = [input.history.data.provinceData[0]];
+  const row = input.history.data.provinceData[0];
+  Object.assign(row, { PERIOD_ID: 179, STR_START_DATE: "2027-01-08", queryDate: "2027-01-09",
+    START_TIME: "2027-01-09 00:00:00", END_TIME: "2027-01-22 23:59:59",
+    GAS_92_STATUS: 0, GAS_95_STATUS: 0, CHECHAI_0_STATUS: 0 });
+  input.selection.data.provinceData = input.current.data.provinceData = row;
+  const result = parseSinopec(input, data, tonnes.checkedAt, previous);
+  assert.equal(result.periods.at(-1).kind, "unchanged");
+  assert.deepEqual(result.periods.at(-1).prices, previous.periods.at(-1).prices);
+  assert.throws(() => parseSinopec(input, data, tonnes.checkedAt), /调幅基准/);
+  row.GAS_92 += .01;
+  assert.throws(() => parseSinopec(input, data, tonnes.checkedAt, previous), /调幅/);
+});
+
+test("Sinopec uses a fresh public province selection, rejects redirects and keeps session data out of the snapshot", async () => {
+  const sample = retailSample();
+  const calls = [];
+  const fetcher = async (url, options) => {
+    assert.equal(new URL(url).origin, "https://cx.sinopecsales.com");
+    assert.equal(options.redirect, "error");
+    const name = url.split("/").at(-1);
+    calls.push(name);
+    if (name === "initCpb") return new Response(sample.page);
+    if (name === "switchProvince") {
+      assert.equal(options.method, "POST");
+      assert.deepEqual(JSON.parse(options.body), { provinceId: "21" });
+      assert.equal(options.headers.Cookie, undefined);
+      return Response.json(sample.selection, { headers: { "set-cookie": "SESSION=test-region; Path=/; Secure" } });
+    }
+    assert.equal(options.headers.Cookie, "SESSION=test-region");
+    return Response.json(name === "initMainData" ? sample.current : sample.history);
+  };
+  const input = await readSinopec(fetcher);
+  assert.deepEqual(input, sample);
+  assert.deepEqual(calls, ["initCpb", "switchProvince", "initMainData", "initOilPrice"]);
+  assert.doesNotMatch(JSON.stringify(input), /test-region/);
+  await assert.rejects(readSinopec(async () => new Response("denied", { status: 403 })), /403/);
 });
 
 test("calendar bounds and exact half-up cents", () => {

@@ -13138,5 +13138,100 @@ window.BESFUEL_DATA = {
         }
       ]
     }
+  },
+  "retailReferences": {
+    "liaoning": {
+      "sourceUrl": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+      "areaId": 21000,
+      "unit": "元/升",
+      "checkedAt": "2026-12-26",
+      "periods": [
+        {
+          "publishedDate": "2026-10-29",
+          "effectiveDate": "2026-10-30",
+          "validThrough": "2026-11-12",
+          "periodId": 149,
+          "prices": {
+            "92": 8.96,
+            "95": 9.58,
+            "diesel": 8.48
+          },
+          "changes": {
+            "92": 0.28,
+            "95": 0.29,
+            "diesel": 0.29
+          },
+          "kind": "adjusted"
+        },
+        {
+          "publishedDate": "2026-11-12",
+          "effectiveDate": "2026-11-13",
+          "validThrough": "2026-11-26",
+          "periodId": 150,
+          "prices": {
+            "92": 8.44,
+            "95": 9.02,
+            "diesel": 7.95
+          },
+          "changes": {
+            "92": -0.52,
+            "95": -0.56,
+            "diesel": -0.53
+          },
+          "kind": "adjusted"
+        },
+        {
+          "publishedDate": "2026-11-26",
+          "effectiveDate": "2026-11-27",
+          "validThrough": "2026-12-10",
+          "periodId": 151,
+          "prices": {
+            "92": 8.08,
+            "95": 8.64,
+            "diesel": 7.58
+          },
+          "changes": {
+            "92": -0.36,
+            "95": -0.38,
+            "diesel": -0.37
+          },
+          "kind": "adjusted"
+        },
+        {
+          "publishedDate": "2026-12-10",
+          "effectiveDate": "2026-12-11",
+          "validThrough": "2026-12-24",
+          "periodId": 152,
+          "prices": {
+            "92": 8.08,
+            "95": 8.64,
+            "diesel": 7.58
+          },
+          "changes": {
+            "92": 0,
+            "95": 0,
+            "diesel": 0
+          },
+          "kind": "unchanged"
+        },
+        {
+          "publishedDate": "2026-12-24",
+          "effectiveDate": "2026-12-25",
+          "validThrough": "2027-01-08",
+          "periodId": 178,
+          "prices": {
+            "92": 7.86,
+            "95": 8.4,
+            "diesel": 7.35
+          },
+          "changes": {
+            "92": -0.22,
+            "95": -0.24,
+            "diesel": -0.23
+          },
+          "kind": "adjusted"
+        }
+      ]
+    }
   }
 };

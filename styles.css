@@ -39,7 +39,10 @@ a { color: inherit; }
 .card { padding: 24px; border: 1px solid #dce8dd; background: #fff; }
 .price-card { padding: 26px 28px 23px; background: linear-gradient(145deg, #155e46, #0d4938); color: #f9fff9; }
 .card-topline, .section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.card-topline { align-items: center; }
+.card-topline { align-items: center; flex-wrap: wrap; }
+.price-sources:not([hidden]) { display: inline-flex; padding: 3px; border: 1px solid #acd2b86b; border-radius: 18px; }
+.price-sources button { padding: 6px 10px; background: transparent; border: 0; border-radius: 15px; color: #dff3e5; font-size: 12px; }
+.price-sources button[aria-pressed="true"] { background: #e5f6eb; color: #124836; font-weight: 650; }
 .price-card .card-kicker { color: #bce4ca; }
 .price-card h2 { margin: 8px 0 0; font-size: 18px; font-weight: 640; }
 #grade-label { display: inline-block; margin-left: 10px; padding-left: 10px; border-left: 1px solid #8fc8a780; color: #d6ecde; font-size: 14px; font-weight: 520; }

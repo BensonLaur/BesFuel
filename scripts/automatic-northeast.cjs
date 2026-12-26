@@ -4,6 +4,7 @@ const { mergeRegion, chinaDate, writeSnapshot } = require("./update-regions.cjs"
 const { isValidDate } = require("./date-utils.cjs");
 const { requiredAfter, shift } = require("./price-periods.cjs");
 const { publishingReader } = require("./publish-reader.cjs");
+const { sourceUrl, readSinopec, parseSinopec, validateRetail } = require("./liaoning-retail.cjs");
 const { failureResult } = require("./source-errors.cjs");
 const { heilongjiangPrices, liaoningPrices, coefficients, season } = require("./northeast-sources.cjs");
 
@@ -161,7 +162,27 @@ async function collect(data, initial, province, today, reader) {
   return issues.at(-1);
 }
 
-async function updateNortheast(result, initial, { today = chinaDate(), reader = publishingReader } = {}) {
+// The provincial PDF can be published even when the operator is unavailable.
+// Never derive an operator quote from the PDF, or promote it to a legal ceiling.
+async function checkLiaoning(data, latest, today, readRetail) {
+  const previous = data.retailReferences?.liaoning;
+  try {
+    const reference = parseSinopec(await readRetail(), data, today, previous);
+    const retailReferences = { ...data.retailReferences, liaoning: reference };
+    validateRetail({ ...data, retailReferences });
+    data.retailReferences = retailReferences;
+    return { id: "liaoning", ok: true, automatic: true, transport: "GitHub", needsReview: false,
+      latest, retail: { sourceUrl, ...reference.periods.at(-1) } };
+  } catch (error) {
+    if (previous) previous.suspended = true;
+    const failure = failureResult("liaoning", error);
+    failure.failure.url = sourceUrl;
+    return { ...failure, latest, tonnesVerified: true };
+  }
+}
+
+async function updateNortheast(result, initial, { today = chinaDate(), reader = publishingReader,
+  readRetail = readSinopec } = {}) {
   for (const [province, ids] of [["heilongjiang", zones], ["liaoning", ["liaoning"]]]) {
     const monitors = result.monitors.filter(item => ids.includes(item.id));
     let reports;
@@ -175,9 +196,12 @@ async function updateNortheast(result, initial, { today = chinaDate(), reader = 
             (!fc.imageUrl || fc.imageUrl === latest.imageUrl)), "FC 与发布端的生效公告冲突");
       }
       result.data = next;
-      reports = ids.map(id => ({ id, ok: true, latest, automatic: true, transport: "GitHub",
-        needsReview: province === "liaoning" }));
+      reports = province === "liaoning" ? [await checkLiaoning(next, latest, today, readRetail)] :
+        ids.map(id => ({ id, ok: true, latest, automatic: true, transport: "GitHub", needsReview: false }));
     } catch (error) {
+      if (province === "liaoning" && result.data.retailReferences?.liaoning) {
+        result.data.retailReferences.liaoning.suspended = true;
+      }
       reports = ids.map(id => failureResult(id, error));
       for (const id of ids) {
         if (initial.regions[id]) result.data.regions[id] = structuredClone(initial.regions[id]);
@@ -196,6 +220,9 @@ if (require.main === module) {
   const result = { data: structuredClone(initial), monitors: [] };
   updateNortheast(result, initial).then(() => {
     for (const item of result.monitors) console.log(item.id, item.ok ? item.latest.retailPerTonne : item.error);
+    const retail = result.monitors.find(item => item.id === "liaoning")?.retail;
+    if (retail) console.log("辽宁中石化参考价（元/升）", retail.prices, retail.effectiveDate);
+    validateRetail(result.data);
     if (process.argv.includes("--write")) writeSnapshot(result.data);
     if (result.monitors.some(item => !item.ok)) process.exitCode = 1;
   }).catch(error => { console.error(error.message); process.exitCode = 1; });
