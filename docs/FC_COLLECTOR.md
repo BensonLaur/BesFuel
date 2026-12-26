@@ -1,5 +1,11 @@
 # 阿里云 FC 地区采集与发布
 
+## 全国补充采集
+
+`nationalSources` 扩展包含中石化 31 个省级查询、湖北与甘肃政府价表，以及新疆的两期吨价证据。FC 的 `counts.nationwide` 共 34 项，仅代表采集状态，价区比对和备用启用情况以发布端 `automatic-review` 为准。甘肃附件由 FC 转交，发布端用锁定版本的 pdfplumber 读取。中石化仅传输展示单位片段及核价字段，不保存会话或人员信息。
+
+扩展单独计算规则摘要，打包须包含 `scripts/national-sources.cjs` 中登记的依赖。旧包无扩展、跨日或单省访问失败时，发布端可从公开来源重采。已有扩展摘要不符、缺省或重复必须拒绝，不能把旧包冒充新采集。验收时检查函数返回提交号、OSS 写入、Actions 采用的提交号、各价区核验状态以及线上 JSON 与浏览器副本。
+
 FC 在杭州采集 11 个自动来源、监测 32 个公告来源，将经过解析校验的公告、价表和逐项状态写入私有 OSS。GitHub Actions 下载最新结果，针对仓库当前快照再次校验并合并，随后执行测试和 Pages 发布。广东 PowerShell 采集、原油三源采集继续在原 Windows 发布任务中执行。
 
 2026-10-23 已完成正式接入：杭州 FC 写入私有 OSS，GitHub Actions 通过 OIDC 读取并校验结果，合并数据后发布 Pages。[首次完整发布验证](https://github.com/BensonLaur/BesFuel/actions/runs/39815255231)全部通过，线上数据与仓库提交 `bea1ff1` 的油价、原油 JSON 和浏览器数据文件逐字节一致。

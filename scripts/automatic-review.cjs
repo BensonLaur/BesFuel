@@ -16,6 +16,7 @@ const { GROUPS } = require("./cloud-evidence.cjs");
 const { checkContinuity, checkRegionalCoverage } = require("./price-periods.cjs");
 const { recoverFailed, mergeHistory } = require("./recover-regions.cjs");
 const { updateNortheast } = require("./automatic-northeast.cjs");
+const { prepareNational, compareNational } = require("./retail-review.cjs");
 const { updateNational } = require("./national-adjustment.cjs");
 const root = path.resolve(__dirname, "..");
 
@@ -173,8 +174,14 @@ async function main() {
   const today = chinaDate();
   const { windowResult, result: market } = await updateNational(result.data, { today });
   // Use the just-verified national no-change decisions to check regional continuity.
-  await updateNortheast(result, initial, { today });
+  const evidence = await prepareNational(result, bundle, today);
+  await updateNortheast(result, initial, { today, retailTransport: evidence.retried.includes("21") ? "GitHub" : "FC", readRetail: async () => {
+    const raw = evidence.raw["21"];
+    if (raw.ok === false) throw Object.assign(new Error(raw.error), { details: raw.failure });
+    return raw;
+  } });
   checkRegionalCoverage(result, initial, bundle ? chinaDate(new Date(bundle.startedAt)) : today);
+  const comparisons = compareNational(result, evidence, today);
   validateSnapshot(result.data);
   if (process.env.BESFUEL_FORECAST_REPORT) {
     fs.writeFileSync(process.env.BESFUEL_FORECAST_REPORT, JSON.stringify({ version: 1, checkedAt: today,
@@ -186,7 +193,11 @@ async function main() {
   reportHealth("自动核价后的 FC 公告检查", result.monitors);
   const hunan = result.monitors.find(item => item.id === "hunan");
   if (hunan?.recovery) console.log(`湖南 FC 附件恢复：${hunan.ok ? "发布端重新下载并完整核验通过" : "恢复未通过，保留旧价格和核对日期"}。`);
-  reportHealth("海南、江西官方价表自动采集", result.direct);
+  reportHealth("海南、江西、湖北、甘肃政府价表", result.direct);
+  const summary = ["matched", "reference", "backup", "unavailable"].map(mode =>
+    comparisons.filter(r => r.mode === mode).length);
+  const [matched, reference, backup, unavailable] = summary;
+  reportHealth(`中石化全国核价（同价 ${matched}、企业参考 ${reference}、备用 ${backup}、缺少可比当期价 ${unavailable}）`, comparisons);
   reportHealth("全国调价窗口和市场估算", [windowResult, market]);
   const documentIds = Object.values(GROUPS).flat();
   const automaticDocumentCount = result.monitors.filter(item => documentIds.includes(item.id) && item.automatic && item.ok).length;
@@ -195,7 +206,7 @@ async function main() {
   const reportFile = process.env.BESFUEL_REVIEW_REPORT || path.join(root, ".automatic-review.json");
   fs.writeFileSync(reportFile, JSON.stringify({ version: 1, checkedAt: today,
     documentEvidenceReceived: Boolean(bundle?.evidence), automaticDocumentCount,
-    results: [...result.sources, ...result.monitors, ...result.direct, windowResult, market] }, null, 2));
+    results: [...result.sources, ...result.monitors, ...result.direct, ...comparisons, windowResult, market] }, null, 2));
 }
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });
 module.exports = { AUTOMATIC_MONITORS, acceptMonitor, acceptParsedMonitors, runAutomatic, recoverableRelayFailure };

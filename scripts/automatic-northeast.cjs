@@ -182,7 +182,7 @@ async function checkLiaoning(data, latest, today, readRetail) {
 }
 
 async function updateNortheast(result, initial, { today = chinaDate(), reader = publishingReader,
-  readRetail = readSinopec } = {}) {
+  readRetail = readSinopec, retailTransport = "GitHub" } = {}) {
   for (const [province, ids] of [["heilongjiang", zones], ["liaoning", ["liaoning"]]]) {
     const monitors = result.monitors.filter(item => ids.includes(item.id));
     let reports;
@@ -208,6 +208,7 @@ async function updateNortheast(result, initial, { today = chinaDate(), reader = 
       }
     }
     for (const report of reports) {
+      if (report.retail) report.retailTransport = retailTransport;
       const index = result.monitors.findIndex(item => item.id === report.id);
       if (index < 0) result.monitors.push(report);
       else result.monitors[index] = { ...report, fc: result.monitors[index] };

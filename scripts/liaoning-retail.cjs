@@ -17,9 +17,9 @@ const grades = Object.keys(fields);
 const cents = value => Math.round(value * 100);
 const validAmount = value => Number.isFinite(value) && Math.abs(value * 100 - cents(value)) < 1e-8;
 
-// Select 辽宁 anonymously using the public site's province picker. Keep the
+// Select one province anonymously using the public site's province picker. Keep the
 // resulting region preference in memory for the two same-origin reads only.
-async function readSinopec(fetcher = fetchOfficial) {
+async function readSinopec(fetcher = fetchOfficial, provinceId = "21", sharedPage) {
   let session;
   async function read(path, post = false) {
     const headers = session ? { Cookie: session } : {};
@@ -27,7 +27,7 @@ async function readSinopec(fetcher = fetchOfficial) {
     if (post) {
       headers["Content-Type"] = "application/json";
       options.method = "POST";
-      options.body = JSON.stringify({ provinceId: "21" });
+      options.body = JSON.stringify({ provinceId });
     }
     const start = Date.now();
     let response, text;
@@ -52,23 +52,25 @@ async function readSinopec(fetcher = fetchOfficial) {
     if (post) {
       session = response.headers.getSetCookie().map(value => value.split(";")[0])
         .find(value => /^SESSION=[a-zA-Z0-9._%+=/-]+$/.test(value));
-      assert.ok(session, "中石化未建立辽宁价区会话");
+      assert.ok(session, "中石化未建立价区会话");
     }
     if (path === "core/initCpb") return text;
     try { return JSON.parse(text); }
     catch { throw new Error("中石化油价响应格式异常"); }
   }
-  const page = await read("core/initCpb");
+  const page = sharedPage ?? await read("core/initCpb");
   const selection = await read("data/switchProvince", true);
   const current = await read("data/initMainData");
   const history = await read("data/initOilPrice");
   return { page, selection, current, history };
 }
 
-function verifyPage(page) {
+function verifyPage(page, ethanol = false) {
   const cells = [...page.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map(item =>
     item[1].replace(/<[^>]*>|\s/g, "").normalize("NFKC"));
-  for (const { label, price } of Object.values(fields)) {
+  for (const [grade, field] of Object.entries(fields)) {
+    const { label, price } = ethanol && grade !== "diesel" ?
+      { label: "E" + field.label, price: "E" + grade } : field;
     const matches = cells.filter(cell => cell.startsWith(label) && cell.includes("oliprice." + price + "}}"));
     assert.ok(matches.length === 1 && matches[0].includes("(元/升)") && !matches[0].includes("元/吨"),
       "中石化油号或元/升单位未通过核验 " + label);
@@ -228,4 +230,4 @@ function validateRetail(data) {
   }
 }
 
-module.exports = { sourceUrl, readSinopec, parseSinopec, validateRetail };
+module.exports = { sourceUrl, verifyPage, readSinopec, parseSinopec, validateRetail };

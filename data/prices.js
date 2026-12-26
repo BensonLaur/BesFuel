@@ -12950,6 +12950,413 @@ window.BESFUEL_DATA = {
           ]
         }
       }
+    },
+    "hubei": {
+      "name": "湖北",
+      "priceScope": "湖北省汽、柴油最高零售价格（元/升），加油站实付价可能不同。",
+      "checkedAt": "2026-12-26",
+      "source": {
+        "name": "湖北省发展和改革委员会",
+        "url": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202612/t20261224_6153247.shtml"
+      },
+      "effectiveLabel": "2026-12-24 24:00 起",
+      "grades": {
+        "92": {
+          "price": 7.81,
+          "history": [
+            {
+              "date": "2026-01-21",
+              "price": 6.78,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202601/t20260120_5859901.shtml"
+            },
+            {
+              "date": "2026-02-04",
+              "price": 6.95,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202602/t20260203_5869463.shtml"
+            },
+            {
+              "date": "2026-02-25",
+              "price": 7.09,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202602/t20260224_5879580.shtml"
+            },
+            {
+              "date": "2026-03-10",
+              "price": 7.65,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202603/t20260309_5888344.shtml"
+            },
+            {
+              "date": "2026-03-24",
+              "price": 8.58,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202603/t20260323_5897460.shtml"
+            },
+            {
+              "date": "2026-04-08",
+              "price": 8.92,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202604/t20260407_5909008.shtml"
+            },
+            {
+              "date": "2026-04-22",
+              "price": 8.47,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202604/t20260421_5919209.shtml"
+            },
+            {
+              "date": "2026-05-09",
+              "price": 8.73,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202605/t20260508_5930305.shtml"
+            },
+            {
+              "date": "2026-05-22",
+              "price": 8.79,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202605/t20260521_5940925.shtml"
+            },
+            {
+              "date": "2026-06-05",
+              "price": 8.37,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202606/t20260604_5952068.shtml"
+            },
+            {
+              "date": "2026-06-19",
+              "price": 7.95,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202606/t20260618_5960881.shtml"
+            },
+            {
+              "date": "2026-07-04",
+              "price": 7.19,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202607/t20260703_5970305.shtml"
+            },
+            {
+              "date": "2026-07-18",
+              "price": 7.43,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202607/t20260717_5979214.shtml"
+            },
+            {
+              "date": "2026-08-01",
+              "price": 7.98,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202607/t20260731_5986992.shtml"
+            },
+            {
+              "date": "2026-08-15",
+              "price": 7.79,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202608/t20260814_5995146.shtml"
+            },
+            {
+              "date": "2026-08-29",
+              "price": 8.1,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202608/t20260828_6003203.shtml"
+            },
+            {
+              "date": "2026-09-12",
+              "price": 8.31,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202609/t20260911_6011956.shtml"
+            },
+            {
+              "date": "2026-09-25",
+              "price": 8.62,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202609/t20260924_6022277.shtml"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.9,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202610/t20261029_6043379.shtml"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.38,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202611/t20261112_6084273.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.03,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202611/t20261126_6135667.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.81,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202612/t20261224_6153247.shtml"
+            }
+          ]
+        },
+        "95": {
+          "price": 8.36,
+          "history": [
+            {
+              "date": "2026-01-21",
+              "price": 7.26,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202601/t20260120_5859901.shtml"
+            },
+            {
+              "date": "2026-02-04",
+              "price": 7.44,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202602/t20260203_5869463.shtml"
+            },
+            {
+              "date": "2026-02-25",
+              "price": 7.59,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202602/t20260224_5879580.shtml"
+            },
+            {
+              "date": "2026-03-10",
+              "price": 8.18,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202603/t20260309_5888344.shtml"
+            },
+            {
+              "date": "2026-03-24",
+              "price": 9.18,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202603/t20260323_5897460.shtml"
+            },
+            {
+              "date": "2026-04-08",
+              "price": 9.55,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202604/t20260407_5909008.shtml"
+            },
+            {
+              "date": "2026-04-22",
+              "price": 9.07,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202604/t20260421_5919209.shtml"
+            },
+            {
+              "date": "2026-05-09",
+              "price": 9.34,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202605/t20260508_5930305.shtml"
+            },
+            {
+              "date": "2026-05-22",
+              "price": 9.41,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202605/t20260521_5940925.shtml"
+            },
+            {
+              "date": "2026-06-05",
+              "price": 8.96,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202606/t20260604_5952068.shtml"
+            },
+            {
+              "date": "2026-06-19",
+              "price": 8.51,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202606/t20260618_5960881.shtml"
+            },
+            {
+              "date": "2026-07-04",
+              "price": 7.69,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202607/t20260703_5970305.shtml"
+            },
+            {
+              "date": "2026-07-18",
+              "price": 7.95,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202607/t20260717_5979214.shtml"
+            },
+            {
+              "date": "2026-08-01",
+              "price": 8.54,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202607/t20260731_5986992.shtml"
+            },
+            {
+              "date": "2026-08-15",
+              "price": 8.34,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202608/t20260814_5995146.shtml"
+            },
+            {
+              "date": "2026-08-29",
+              "price": 8.67,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202608/t20260828_6003203.shtml"
+            },
+            {
+              "date": "2026-09-12",
+              "price": 8.89,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202609/t20260911_6011956.shtml"
+            },
+            {
+              "date": "2026-09-25",
+              "price": 9.23,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202609/t20260924_6022277.shtml"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 9.53,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202610/t20261029_6043379.shtml"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.97,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202611/t20261112_6084273.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 8.59,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202611/t20261126_6135667.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 8.36,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202612/t20261224_6153247.shtml"
+            }
+          ]
+        },
+        "98": {
+          "price": null,
+          "history": []
+        },
+        "diesel": {
+          "price": 7.45,
+          "history": [
+            {
+              "date": "2026-01-21",
+              "price": 6.4,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202601/t20260120_5859901.shtml"
+            },
+            {
+              "date": "2026-02-04",
+              "price": 6.56,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202602/t20260203_5869463.shtml"
+            },
+            {
+              "date": "2026-02-25",
+              "price": 6.71,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202602/t20260224_5879580.shtml"
+            },
+            {
+              "date": "2026-03-10",
+              "price": 7.29,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202603/t20260309_5888344.shtml"
+            },
+            {
+              "date": "2026-03-24",
+              "price": 8.25,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202603/t20260323_5897460.shtml"
+            },
+            {
+              "date": "2026-04-08",
+              "price": 8.59,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202604/t20260407_5909008.shtml"
+            },
+            {
+              "date": "2026-04-22",
+              "price": 8.13,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202604/t20260421_5919209.shtml"
+            },
+            {
+              "date": "2026-05-09",
+              "price": 8.4,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202605/t20260508_5930305.shtml"
+            },
+            {
+              "date": "2026-05-22",
+              "price": 8.46,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202605/t20260521_5940925.shtml"
+            },
+            {
+              "date": "2026-06-05",
+              "price": 8.03,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202606/t20260604_5952068.shtml"
+            },
+            {
+              "date": "2026-06-19",
+              "price": 7.6,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202606/t20260618_5960881.shtml"
+            },
+            {
+              "date": "2026-07-04",
+              "price": 6.81,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202607/t20260703_5970305.shtml"
+            },
+            {
+              "date": "2026-07-18",
+              "price": 7.06,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202607/t20260717_5979214.shtml"
+            },
+            {
+              "date": "2026-08-01",
+              "price": 7.63,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202607/t20260731_5986992.shtml"
+            },
+            {
+              "date": "2026-08-15",
+              "price": 7.44,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202608/t20260814_5995146.shtml"
+            },
+            {
+              "date": "2026-08-29",
+              "price": 7.75,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202608/t20260828_6003203.shtml"
+            },
+            {
+              "date": "2026-09-12",
+              "price": 7.96,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202609/t20260911_6011956.shtml"
+            },
+            {
+              "date": "2026-09-25",
+              "price": 8.29,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202609/t20260924_6022277.shtml"
+            },
+            {
+              "date": "2026-10-30",
+              "price": 8.58,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202610/t20261029_6043379.shtml"
+            },
+            {
+              "date": "2026-11-13",
+              "price": 8.04,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202611/t20261112_6084273.shtml"
+            },
+            {
+              "date": "2026-11-27",
+              "price": 7.68,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202611/t20261126_6135667.shtml"
+            },
+            {
+              "date": "2026-12-25",
+              "price": 7.45,
+              "sourceUrl": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202612/t20261224_6153247.shtml"
+            }
+          ]
+        }
+      }
+    },
+    "gansu": {
+      "name": "甘肃",
+      "priceScope": "甘肃省汽、柴油最高零售价格（元/升），加油站实付价可能不同。",
+      "checkedAt": "2026-12-26",
+      "source": {
+        "name": "甘肃省发改委价格处（甘肃经济信息网转载）",
+        "url": "https://www.gsei.com.cn/attachment/cms/item/2026_12/25_09/dbea842ac18f449b.pdf"
+      },
+      "effectiveLabel": "2026-12-24 24:00 起",
+      "grades": {
+        "92": {
+          "price": 7.79,
+          "history": [
+            {
+              "date": "2026-12-25",
+              "price": 7.79,
+              "sourceUrl": "https://www.gsei.com.cn/attachment/cms/item/2026_12/25_09/dbea842ac18f449b.pdf"
+            }
+          ]
+        },
+        "95": {
+          "price": 8.32,
+          "history": [
+            {
+              "date": "2026-12-25",
+              "price": 8.32,
+              "sourceUrl": "https://www.gsei.com.cn/attachment/cms/item/2026_12/25_09/dbea842ac18f449b.pdf"
+            }
+          ]
+        },
+        "98": {
+          "price": null,
+          "history": []
+        },
+        "diesel": {
+          "price": 7.36,
+          "history": [
+            {
+              "date": "2026-12-25",
+              "price": 7.36,
+              "sourceUrl": "https://www.gsei.com.cn/attachment/cms/item/2026_12/25_09/dbea842ac18f449b.pdf"
+            }
+          ]
+        }
+      }
     }
   },
   "nationalAdjustment": {
@@ -13230,6 +13637,1244 @@ window.BESFUEL_DATA = {
             "diesel": -0.23
           },
           "kind": "adjusted"
+        }
+      ]
+    }
+  },
+  "sinopec": {
+    "version": 1,
+    "checkedAt": "2026-12-26",
+    "sourceUrl": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
+    "unit": "元/升",
+    "quotes": {
+      "beijing": {
+        "id": "beijing",
+        "code": "11",
+        "gas": 11000,
+        "diesel": 11000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.8,
+          "95": 8.3,
+          "diesel": 7.5
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.24
+        },
+        "previous": {
+          "92": 8.02,
+          "95": 8.54,
+          "diesel": 7.74
+        },
+        "mode": "matched"
+      },
+      "tianjin": {
+        "id": "tianjin",
+        "code": "12",
+        "gas": 12000,
+        "diesel": 12000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.79,
+          "95": 8.23,
+          "diesel": 7.46
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.01,
+          "95": 8.46,
+          "diesel": 7.69
+        },
+        "mode": "matched"
+      },
+      "hebei": {
+        "id": "hebei",
+        "code": "13",
+        "gas": 13000,
+        "diesel": 13000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.79,
+          "95": 8.23,
+          "diesel": 7.46
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.01,
+          "95": 8.46,
+          "diesel": 7.69
+        },
+        "mode": "matched"
+      },
+      "shanxi": {
+        "id": "shanxi",
+        "code": "14",
+        "gas": 14000,
+        "diesel": 14000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.74,
+          "95": 8.36,
+          "diesel": 7.52
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.24
+        },
+        "previous": {
+          "92": 7.96,
+          "95": 8.6,
+          "diesel": 7.76
+        },
+        "mode": "matched"
+      },
+      "inner-mongolia-west": {
+        "id": "inner-mongolia-west",
+        "code": "15",
+        "gas": 15002,
+        "diesel": 15002,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.8,
+          "95": 8.28,
+          "diesel": 7.31
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.02,
+          "95": 8.52,
+          "diesel": 7.54
+        },
+        "mode": "matched"
+      },
+      "inner-mongolia-east": {
+        "id": "inner-mongolia-east",
+        "code": "15",
+        "gas": 15001,
+        "diesel": 15001,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.85,
+          "95": 8.36,
+          "diesel": 7.32
+        },
+        "changes": {
+          "92": -0.23,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.08,
+          "95": 8.6,
+          "diesel": 7.55
+        },
+        "mode": "matched"
+      },
+      "liaoning": {
+        "id": "liaoning",
+        "code": "21",
+        "gas": 21000,
+        "diesel": 21000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.86,
+          "95": 8.4,
+          "diesel": 7.35
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.08,
+          "95": 8.64,
+          "diesel": 7.58
+        },
+        "mode": "reference"
+      },
+      "jilin": {
+        "id": "jilin",
+        "code": "22",
+        "gas": 22000,
+        "diesel": 22000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.76,
+          "95": 8.37,
+          "diesel": 7.37
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 7.98,
+          "95": 8.61,
+          "diesel": 7.6
+        },
+        "mode": "matched"
+      },
+      "heilongjiang-south": {
+        "id": "heilongjiang-south",
+        "code": "23",
+        "gas": 23002,
+        "diesel": 23002,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.82,
+          "95": 8.35,
+          "diesel": 7.3
+        },
+        "changes": {
+          "92": -0.23,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.05,
+          "95": 8.59,
+          "diesel": 7.53
+        },
+        "mode": "matched"
+      },
+      "heilongjiang-north": {
+        "id": "heilongjiang-north",
+        "code": "23",
+        "gas": 23001,
+        "diesel": 23001,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.86,
+          "95": 8.4,
+          "diesel": 7.32
+        },
+        "changes": {
+          "92": -0.23,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.09,
+          "95": 8.64,
+          "diesel": 7.55
+        },
+        "mode": "matched"
+      },
+      "shanghai": {
+        "id": "shanghai",
+        "code": "31",
+        "gas": 31000,
+        "diesel": 31000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.76,
+          "95": 8.26,
+          "diesel": 7.44
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 7.98,
+          "95": 8.49,
+          "diesel": 7.67
+        },
+        "mode": "matched"
+      },
+      "jiangsu": {
+        "id": "jiangsu",
+        "code": "32",
+        "gas": 32000,
+        "diesel": 32000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.77,
+          "95": 8.26,
+          "diesel": 7.42
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 7.99,
+          "95": 8.49,
+          "diesel": 7.65
+        },
+        "mode": "matched"
+      },
+      "zhejiang": {
+        "id": "zhejiang",
+        "code": "33",
+        "gas": 33000,
+        "diesel": 33000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.77,
+          "95": 8.26,
+          "diesel": 7.44
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 7.99,
+          "95": 8.49,
+          "diesel": 7.67
+        },
+        "mode": "matched"
+      },
+      "anhui": {
+        "id": "anhui",
+        "code": "34",
+        "gas": 34000,
+        "diesel": 34000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.75,
+          "95": 8.29,
+          "diesel": 7.49
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.24
+        },
+        "previous": {
+          "92": 7.97,
+          "95": 8.52,
+          "diesel": 7.73
+        },
+        "mode": "matched"
+      },
+      "fujian": {
+        "id": "fujian",
+        "code": "35",
+        "gas": 35000,
+        "diesel": 35000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.76,
+          "95": 8.29,
+          "diesel": 7.45
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 7.98,
+          "95": 8.52,
+          "diesel": 7.68
+        },
+        "mode": "matched"
+      },
+      "jiangxi": {
+        "id": "jiangxi",
+        "code": "36",
+        "gas": 36000,
+        "diesel": 36000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.76,
+          "95": 8.33,
+          "diesel": 7.5
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.24
+        },
+        "previous": {
+          "92": 7.98,
+          "95": 8.56,
+          "diesel": 7.74
+        },
+        "mode": "matched"
+      },
+      "shandong": {
+        "id": "shandong",
+        "code": "37",
+        "gas": 37000,
+        "diesel": 37000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.76,
+          "95": 8.32,
+          "diesel": 7.37
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 7.98,
+          "95": 8.56,
+          "diesel": 7.6
+        },
+        "mode": "matched"
+      },
+      "henan": {
+        "id": "henan",
+        "code": "41",
+        "gas": 41000,
+        "diesel": 41000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.8,
+          "95": 8.33,
+          "diesel": 7.44
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.02,
+          "95": 8.57,
+          "diesel": 7.67
+        },
+        "mode": "matched"
+      },
+      "hubei": {
+        "id": "hubei",
+        "code": "42",
+        "gas": 42000,
+        "diesel": 42000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.81,
+          "95": 8.36,
+          "diesel": 7.45
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.03,
+          "95": 8.59,
+          "diesel": 7.68
+        },
+        "mode": "matched"
+      },
+      "hunan": {
+        "id": "hunan",
+        "code": "43",
+        "gas": 43000,
+        "diesel": 43000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.75,
+          "95": 8.23,
+          "diesel": 7.52
+        },
+        "changes": {
+          "92": -0.21,
+          "95": -0.24,
+          "diesel": -0.24
+        },
+        "previous": {
+          "92": 7.96,
+          "95": 8.47,
+          "diesel": 7.76
+        },
+        "mode": "matched"
+      },
+      "guangdong": {
+        "id": "guangdong",
+        "code": "44",
+        "gas": 44000,
+        "diesel": 44000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.82,
+          "95": 8.47,
+          "diesel": 7.46
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.04,
+          "95": 8.71,
+          "diesel": 7.69
+        },
+        "mode": "matched"
+      },
+      "guangxi": {
+        "id": "guangxi",
+        "code": "45",
+        "gas": 45000,
+        "diesel": 45000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.85,
+          "95": 8.49,
+          "diesel": 7.51
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.07,
+          "95": 8.72,
+          "diesel": 7.74
+        },
+        "mode": "matched"
+      },
+      "hainan": {
+        "id": "hainan",
+        "code": "46",
+        "gas": 46000,
+        "diesel": 46000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 8.91,
+          "95": 9.46,
+          "diesel": 7.54
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 9.13,
+          "95": 9.7,
+          "diesel": 7.77
+        },
+        "mode": "matched"
+      },
+      "chongqing": {
+        "id": "chongqing",
+        "code": "50",
+        "gas": 50000,
+        "diesel": 50000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.86,
+          "95": 8.3,
+          "diesel": 7.52
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.08,
+          "95": 8.53,
+          "diesel": 7.75
+        },
+        "mode": "matched"
+      },
+      "sichuan-zone1": {
+        "id": "sichuan-zone1",
+        "code": "51",
+        "gas": 51003,
+        "diesel": 51003,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.89,
+          "95": 8.43,
+          "diesel": 7.5
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.11,
+          "95": 8.67,
+          "diesel": 7.73
+        },
+        "mode": "matched"
+      },
+      "sichuan-zone2": {
+        "id": "sichuan-zone2",
+        "code": "51",
+        "gas": 51002,
+        "diesel": 51002,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.97,
+          "95": 8.51,
+          "diesel": 7.59
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.19,
+          "95": 8.74,
+          "diesel": 7.82
+        },
+        "mode": "matched"
+      },
+      "guizhou-zone1": {
+        "id": "guizhou-zone1",
+        "code": "52",
+        "gas": 52003,
+        "diesel": 52003,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.93,
+          "95": 8.37,
+          "diesel": 7.56
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.15,
+          "95": 8.61,
+          "diesel": 7.79
+        },
+        "mode": "matched"
+      },
+      "guizhou-zone2": {
+        "id": "guizhou-zone2",
+        "code": "52",
+        "gas": 52002,
+        "diesel": 52002,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.96,
+          "95": 8.41,
+          "diesel": 7.59
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.18,
+          "95": 8.64,
+          "diesel": 7.82
+        },
+        "mode": "matched"
+      },
+      "guizhou-zone3": {
+        "id": "guizhou-zone3",
+        "code": "52",
+        "gas": 52001,
+        "diesel": 52001,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.99,
+          "95": 8.44,
+          "diesel": 7.62
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.21,
+          "95": 8.68,
+          "diesel": 7.85
+        },
+        "mode": "matched"
+      },
+      "yunnan-kunming": {
+        "id": "yunnan-kunming",
+        "code": "53",
+        "gas": 53005,
+        "diesel": 53005,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.94,
+          "95": 8.52,
+          "diesel": 7.53
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.16,
+          "95": 8.76,
+          "diesel": 7.76
+        },
+        "mode": "matched"
+      },
+      "yunnan-zone2": {
+        "id": "yunnan-zone2",
+        "code": "53",
+        "gas": 53004,
+        "diesel": 53004,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 8.02,
+          "95": 8.6,
+          "diesel": 7.61
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.24,
+          "95": 8.84,
+          "diesel": 7.84
+        },
+        "mode": "matched"
+      },
+      "yunnan-zone3": {
+        "id": "yunnan-zone3",
+        "code": "53",
+        "gas": 53003,
+        "diesel": 53003,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 8.09,
+          "95": 8.68,
+          "diesel": 7.7
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.31,
+          "95": 8.92,
+          "diesel": 7.93
+        },
+        "mode": "matched"
+      },
+      "yunnan-zone4": {
+        "id": "yunnan-zone4",
+        "code": "53",
+        "gas": 53002,
+        "diesel": 53002,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 8.17,
+          "95": 8.76,
+          "diesel": 7.78
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.39,
+          "95": 8.99,
+          "diesel": 8.01
+        },
+        "mode": "matched"
+      },
+      "yunnan-zone5": {
+        "id": "yunnan-zone5",
+        "code": "53",
+        "gas": 53001,
+        "diesel": 53001,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 8.23,
+          "95": 8.82,
+          "diesel": 7.85
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.45,
+          "95": 9.05,
+          "diesel": 8.08
+        },
+        "mode": "matched"
+      },
+      "xizang-ngari": {
+        "id": "xizang-ngari",
+        "code": "54",
+        "gas": 54003,
+        "diesel": 54003,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 9.06,
+          "95": 9.57,
+          "diesel": 8.4
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 9.28,
+          "95": 9.8,
+          "diesel": 8.63
+        },
+        "mode": "matched"
+      },
+      "xizang-changdu": {
+        "id": "xizang-changdu",
+        "code": "54",
+        "gas": 54002,
+        "diesel": 54002,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 8.86,
+          "95": 9.35,
+          "diesel": 8.2
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 9.08,
+          "95": 9.58,
+          "diesel": 8.43
+        },
+        "mode": "matched"
+      },
+      "xizang-lhasa": {
+        "id": "xizang-lhasa",
+        "code": "54",
+        "gas": 54001,
+        "diesel": 54001,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 8.67,
+          "95": 9.17,
+          "diesel": 8
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.22
+        },
+        "previous": {
+          "92": 8.89,
+          "95": 9.4,
+          "diesel": 8.22
+        },
+        "mode": "matched"
+      },
+      "shaanxi-xian": {
+        "id": "shaanxi-xian",
+        "code": "61",
+        "gas": 61008,
+        "diesel": 61006,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.68,
+          "95": 8.11,
+          "diesel": 7.35
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 7.9,
+          "95": 8.35,
+          "diesel": 7.58
+        },
+        "mode": "matched"
+      },
+      "shaanxi-midnorth": {
+        "id": "shaanxi-midnorth",
+        "code": "61",
+        "gas": 61008,
+        "diesel": 61005,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.68,
+          "95": 8.11,
+          "diesel": 7.52
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 7.9,
+          "95": 8.35,
+          "diesel": 7.75
+        },
+        "mode": "matched"
+      },
+      "shaanxi-south": {
+        "id": "shaanxi-south",
+        "code": "61",
+        "gas": 61007,
+        "diesel": 61005,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.76,
+          "95": 8.2,
+          "diesel": 7.52
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 7.98,
+          "95": 8.43,
+          "diesel": 7.75
+        },
+        "mode": "matched"
+      },
+      "gansu": {
+        "id": "gansu",
+        "code": "62",
+        "gas": 62000,
+        "diesel": 62000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.79,
+          "95": 8.32,
+          "diesel": 7.36
+        },
+        "changes": {
+          "92": -0.23,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.02,
+          "95": 8.56,
+          "diesel": 7.59
+        },
+        "mode": "matched"
+      },
+      "qinghai-zone1": {
+        "id": "qinghai-zone1",
+        "code": "63",
+        "gas": 63003,
+        "diesel": 63003,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.75,
+          "95": 8.31,
+          "diesel": 7.38
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 7.97,
+          "95": 8.55,
+          "diesel": 7.61
+        },
+        "mode": "matched"
+      },
+      "qinghai-zone2": {
+        "id": "qinghai-zone2",
+        "code": "63",
+        "gas": 63002,
+        "diesel": 63002,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.84,
+          "95": 8.41,
+          "diesel": 7.47
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.06,
+          "95": 8.64,
+          "diesel": 7.7
+        },
+        "mode": "matched"
+      },
+      "qinghai-zone3": {
+        "id": "qinghai-zone3",
+        "code": "63",
+        "gas": 63001,
+        "diesel": 63001,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.95,
+          "95": 8.52,
+          "diesel": 7.58
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.17,
+          "95": 8.76,
+          "diesel": 7.81
+        },
+        "mode": "matched"
+      },
+      "ningxia": {
+        "id": "ningxia",
+        "code": "64",
+        "gas": 64000,
+        "diesel": 64000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.7,
+          "95": 8.13,
+          "diesel": 7.34
+        },
+        "changes": {
+          "92": -0.21,
+          "95": -0.23,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 7.91,
+          "95": 8.36,
+          "diesel": 7.57
+        },
+        "mode": "matched"
+      },
+      "xinjiang-urumqi": {
+        "id": "xinjiang-urumqi",
+        "code": "65",
+        "gas": 65000,
+        "diesel": 65000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.62,
+          "95": 8.15,
+          "diesel": 7.24
+        },
+        "changes": {
+          "92": -0.2,
+          "95": -0.21,
+          "diesel": -0.22
+        },
+        "previous": {
+          "92": 7.82,
+          "95": 8.36,
+          "diesel": 7.46
+        },
+        "mode": "reference"
+      }
+    },
+    "urumqiHistory": [
+      {
+        "date": "2026-12-25",
+        "prices": {
+          "92": 7.62,
+          "95": 8.15,
+          "diesel": 7.24
+        }
+      }
+    ],
+    "xinjiang": {
+      "id": "xinjiang",
+      "ok": true,
+      "notices": [
+        {
+          "url": "https://xjdrc.xinjiang.gov.cn/xjfgw/c108396/202612/cb4df4c210634b4b9edd797abc25272f.shtml",
+          "date": "2026-12-24",
+          "tonnes": {
+            "92": 10022,
+            "95": 10590,
+            "diesel": 8530
+          }
+        },
+        {
+          "url": "https://xjdrc.xinjiang.gov.cn/xjfgw/c108396/202611/caf3f0ae07994ad686b4c8d4d4731714.shtml",
+          "date": "2026-11-26",
+          "tonnes": {
+            "92": 10314,
+            "95": 10898,
+            "diesel": 8800
+          }
         }
       ]
     }

@@ -1,0 +1,16 @@
+{
+  "id": "gansu",
+  "name": "甘肃",
+  "sourceName": "甘肃省发改委价格处（甘肃经济信息网转载）",
+  "priceScope": "甘肃省汽、柴油最高零售价格（元/升），加油站实付价可能不同。",
+  "allowedHostnames": [
+    "www.gsei.com.cn",
+    "fzgg.gansu.gov.cn"
+  ],
+  "unit": "元/升",
+  "checkedAt": "2026-12-26",
+  "review": {
+    "method": "按价格处公告、PDF 最高零售升价表及表内生效日核对，2026 年 12 月 25 日三项升价与中石化一致。",
+    "updateMode": "逐期读取政府价表，保留历史和来源，缺期或冲突时暂停合并。"
+  }
+}

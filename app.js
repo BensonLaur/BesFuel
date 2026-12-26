@@ -64,14 +64,59 @@
       priceScope: "中国石化在辽宁公布的参考价，实际成交价以油站为准。" };
   }
 
+  const operatorUrl = "https://cx.sinopecsales.com/yjkqiantai/core/initCpb";
+  const urumqi = "xinjiang-urumqi";
+  const pilotAreas = { beijing: 11000, tianjin: 12000, shanghai: 31000, jiangsu: 32000,
+    zhejiang: 33000, fujian: 35000, shandong: 37000, guangdong: 44000 };
+
+  function operatorRegion(snapshot, id) {
+    const report = snapshot.sinopec;
+    const quote = report?.quotes?.[id];
+    const city = id === urumqi;
+    const area = city ? 65000 : pilotAreas[id];
+    const official = snapshot.regions[id];
+    const today = chinaDate();
+    const notice = snapshot.nationalAdjustment?.nextAdjustment?.notice;
+    const name = city ? "新疆·乌鲁木齐" : official?.name;
+    const fallback = city ? { name, grades: {}, checkedAt: report?.checkedAt, operator: true,
+      source: { name: "中国石化销售（新疆）", url: operatorUrl },
+      priceScope: "仅适用乌鲁木齐。中石化当期参考价待核验，请按实际加油价计算。" } : official;
+    if (!area || !quote || !name || quote.id !== id || quote.gas !== area || quote.diesel !== area ||
+        quote.mode !== (city ? "reference" : "backup") || report.version !== 1 ||
+        report.sourceUrl !== operatorUrl || report.unit !== "元/升" ||
+        !isCalendarDate(report.checkedAt) || report.checkedAt > today || daysBetween(report.checkedAt, today) > 3 ||
+        !isCalendarDate(quote.effectiveDate) || !isCalendarDate(quote.validThrough) ||
+        quote.effectiveDate > report.checkedAt || quote.validThrough < today ||
+        !notice || (notice.date !== quote.publishedDate && notice.date !== today) ||
+        (!city && official.grades["92"].history.at(-1).date >= quote.effectiveDate)) return fallback;
+    const grades = {};
+    for (const grade of ["92", "95", "diesel"]) {
+      const price = quote.prices?.[grade];
+      if (!Number.isFinite(price) || price < 1 || price > 30) return fallback;
+      const history = city ? (report.urumqiHistory || []).map(row =>
+        ({ date: row.date, price: row.prices[grade], sourceUrl: operatorUrl })) :
+        [{ date: quote.effectiveDate, price, sourceUrl: operatorUrl }];
+      if (history.at(-1)?.price !== price) return fallback;
+      grades[grade] = { price, history };
+    }
+    if (grades["95"].price <= grades["92"].price) return fallback;
+    return { name, grades, operator: true, checkedAt: report.checkedAt, official,
+      source: { name: "中国石化销售（" + (city ? "新疆" : name) + "）", url: operatorUrl },
+      effectiveLabel: quote.effectiveDate + " 起",
+      priceScope: city ? "仅适用乌鲁木齐，实际成交价以加油站为准。" :
+        "当期政府限价待核验，暂用中石化参考价。历史图保留政府限价。" };
+  }
+
   function displayRegions(snapshot) {
+    const regions = { ...snapshot.regions };
+    if (snapshot.sinopec) regions[urumqi] = operatorRegion(snapshot, urumqi);
     const record = snapshot.officialTonnes?.liaoning;
     const latest = record?.notices?.at(-1);
     if (record?.unit !== "元/吨" || !latest?.requiresManualLiterReview ||
-        !/^https:\/\/fgw\.ln\.gov\.cn\/fgw\/articleFileDir\/[\da-f/-]+\.pdf$/.test(latest.url)) return snapshot.regions;
+        !/^https:\/\/fgw\.ln\.gov\.cn\/fgw\/articleFileDir\/[\da-f/-]+\.pdf$/.test(latest.url)) return regions;
     const retail = currentRetail(snapshot, latest);
-    if (retail && !showLiaoningTonnes) return { ...snapshot.regions, liaoning: retail };
-    return { ...snapshot.regions, liaoning: {
+    if (retail && !showLiaoningTonnes) return { ...regions, liaoning: retail };
+    return { ...regions, liaoning: {
       name: "辽宁", grades: {}, tonnes: record.notices, checkedAt: record.checkedAt, hasRetail: Boolean(retail),
       source: { name: "辽宁省发展和改革委员会", url: latest.url },
       effectiveLabel: latest.publishedDate + " 24:00 起",
@@ -81,6 +126,7 @@
   }
   function selectedRegion() {
     const id = ui.region.value;
+    if (id === urumqi || pilotAreas[id]) return operatorRegion(data, id);
     return data.regions[id] || displayRegions(data)[id];
   }
   function selectedGrade() { return selectedRegion()?.grades?.[ui.grade.value]; }
@@ -134,12 +180,19 @@
     ui.gradeLabel.textContent = gradeNames[ui.grade.value];
     ui.price.textContent = price === null ? "—" : price.toFixed(tonnes ? 0 : 2);
     ui.effective.textContent = expired ? "折算系数待复核" : price === null ? "暂无已核实报价" : region.effectiveLabel;
-    ui.priceDetail.textContent = price === null
+    ui.priceDetail.textContent = region.operator && !region.grades["92"] ? region.priceScope : price === null
       ? expired ? "本价区的季节折算系数已到期，请等待重新核价；仍可手动输入实际加油价。" :
         "这一油号暂无可核实的官方参考价，仍可在下方手动输入实际加油价。"
       : region.priceScope;
     ui.source.href = region.source.url;
     ui.source.textContent = region.source.name + " ↗";
+    const previous = region.official?.grades[ui.grade.value]?.history.at(-1);
+    const priorLink = $("previous-government");
+    priorLink.hidden = !previous;
+    if (previous) {
+      priorLink.href = region.official.source.url;
+      priorLink.textContent = "最近政府价 " + previous.price.toFixed(2) + " 元/升（" + previous.date + "）↗";
+    }
     ui.conversionSource.hidden = !region.conversionSource;
     if (region.conversionSource) ui.conversionSource.href = region.conversionSource.url;
     const { checkedAt, stale, pending } = regionalPriceCheck();
@@ -171,7 +224,7 @@
       $("liaoning-retail").setAttribute("aria-pressed", String(!tonnes));
       $("liaoning-tonnes").setAttribute("aria-pressed", String(Boolean(tonnes)));
     }
-    ui.priceKind.textContent = tonnes ? (historical ? "历史零售吨价" : "最高零售吨价") :
+    ui.priceKind.textContent = region.operator ? "中石化参考价" : tonnes ? (historical ? "历史零售吨价" : "最高零售吨价") :
       (historical ? "历史参考油价" : "当地参考油价");
     ui.freshness.classList.toggle("stale", stale || price === null);
     if (price === null) {
@@ -264,6 +317,8 @@
         "暂无这一油号的已核实参考价，请输入实际加油价。";
     } else if (regionalPriceCheck().stale) {
       ui.priceMode.textContent = "当前按历史参考价估算，建议改成实际加油价。";
+    } else if (selectedRegion().operator) {
+      ui.priceMode.textContent = "按中石化参考价估算，可改成实际每升油价。";
     } else if (selectedRegion().hasRetail) {
       ui.priceMode.textContent = "按中石化辽宁参考价估算，可改成实际每升油价。";
     } else {
@@ -290,7 +345,7 @@
   }
 
   function showHistory() {
-    const { points: history, priceCount, noticeCount } = window.BesFuelHistory.buildHistory(selectedRegion(), ui.grade.value, chinaDate());
+    const { points: history, priceCount, noticeCount } = window.BesFuelHistory.buildHistory(selectedRegion().official || selectedRegion(), ui.grade.value, chinaDate());
     const historyGaps = selectedRegion().historyGaps || [];
     const tonnes = Boolean(selectedRegion().tonnes);
     const decimals = tonnes ? 0 : 2;

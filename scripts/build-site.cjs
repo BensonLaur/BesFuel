@@ -2,6 +2,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { validateComparisons } = require("./retail-review.cjs");
 const { validateRetail } = require("./liaoning-retail.cjs");
 const { validateTonnes } = require("./automatic-northeast.cjs");
 const prices = require("./validate-data.cjs");
@@ -18,6 +19,7 @@ function validateSiteData(directory) {
   const data = prices.validateFiles(path.join(directory, "data/prices.json"), path.join(directory, "data/prices.js"));
   validateTonnes(data);
   validateRetail(data);
+  validateComparisons(data);
   crude.validateFiles(path.join(directory, "data/crude-prices.json"), path.join(directory, "data/crude-prices.js"));
 }
 function buildSite(destination = path.join(root, "public")) {

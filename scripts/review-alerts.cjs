@@ -59,7 +59,9 @@ async function main() {
   if (process.env.GITHUB_ACTIONS === "true") {
     const prices = JSON.parse(fs.readFileSync(path.join(root, "data/prices.json"), "utf8"));
     const delivery = await deliver(plan, { token: process.env.GITHUB_TOKEN, repository: process.env.GITHUB_REPOSITORY,
-      names: { liaoning: "辽宁", ...Object.fromEntries(Object.entries(prices.regions).map(([id, region]) => [id, region.name])) },
+      names: { liaoning: "辽宁", "sinopec-liaoning": "中石化辽宁", "sinopec-xinjiang-urumqi": "中石化乌鲁木齐",
+        ...Object.fromEntries(Object.entries(prices.regions).flatMap(([id, region]) =>
+          [[id, region.name], ["sinopec-" + id, "中石化 · " + region.name]])) },
       runUrl: `https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` });
     if (delivery.issueNumber) plan.state.summary.issueNumber = delivery.issueNumber;
     else if (previous?.summary?.issueNumber) plan.state.summary.issueNumber = previous.summary.issueNumber;

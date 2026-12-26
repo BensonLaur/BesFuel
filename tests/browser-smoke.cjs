@@ -21,6 +21,14 @@ const dateParts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit"
 }).formatToParts(new Date()).map(part => [part.type, part.value]));
 const todayIso = `${dateParts.year}-${dateParts.month}-${dateParts.day}`;
+function activeOperator(id, mode) {
+  const report = snapshot.sinopec;
+  const q = report?.quotes?.[id];
+  return q?.mode === mode && report.checkedAt <= todayIso && todayIso <= q.validThrough &&
+    Date.parse(todayIso) - Date.parse(report.checkedAt) <= 3 * 86400000 ? q : null;
+}
+const gdBackup = activeOperator("guangdong", "backup");
+const gdPrice = grade => gdBackup?.prices[grade] ?? guangdong.grades[grade].price;
 const forecastAge = (Date.parse(`${todayIso}T00:00:00Z`) - Date.parse(`${national.forecast.updatedAt}T00:00:00Z`)) / 86400000;
 const windowFresh = Boolean(national.nextAdjustment.date && national.nextAdjustment.date >= todayIso);
 const forecastVisible = Boolean(windowFresh && national.forecast.description &&
@@ -98,7 +106,7 @@ async function main() {
   await send("Page.navigate", { url: pathToFileURL(path.join(root, "index.html")).href });
   await send("Page.bringToFront");
   for (let attempt = 0; attempt < 50; attempt++) {
-    if (await evaluate("document.getElementById('current-price')?.textContent") === guangdong.grades["92"].price.toFixed(2)) break;
+    if (await evaluate("document.getElementById('current-price')?.textContent") === gdPrice("92").toFixed(2)) break;
     await delay(100);
   }
   async function checkFirstScreen(widths) {
@@ -144,7 +152,7 @@ async function main() {
   assert.equal(await evaluate("document.querySelector('.brand-name > span').textContent"), "BesFuel");
   await checkFirstScreen([320, 360, 390, 430, 480, 640, 800, 801, 1024]);
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 1500, deviceScaleFactor: 1, mobile: true });
-  assert.equal(await evaluate("document.getElementById('current-price').textContent"), guangdong.grades["92"].price.toFixed(2));
+  assert.equal(await evaluate("document.getElementById('current-price').textContent"), gdPrice("92").toFixed(2));
   const windowLabel = await evaluate("document.getElementById('next-window').textContent");
   if (windowFresh) {
     assert.equal(await evaluate("document.getElementById('next-window').title"), national.nextAdjustment.dateLabel);
@@ -162,8 +170,8 @@ async function main() {
   assert.equal(await evaluate("document.getElementById('window-rule-source').hidden"), !windowFresh);
   assert.equal(await evaluate("document.getElementById('region-label').textContent"), "广东");
   assert.equal(await evaluate("document.getElementById('region').selectedOptions[0].textContent"), "广东");
-  assert.equal(await evaluate("document.getElementById('latest-notice').hidden"), !guangdong.latestNotice);
-  if (guangdong.latestNotice) {
+  assert.equal(await evaluate("document.getElementById('latest-notice').hidden"), Boolean(gdBackup) || !guangdong.latestNotice);
+  if (guangdong.latestNotice && !gdBackup) {
     assert.equal(await evaluate("document.getElementById('latest-notice-source').href"), guangdong.latestNotice.sourceUrl);
     assert.ok(await evaluate(`document.getElementById('latest-notice-source').textContent.includes(${JSON.stringify(guangdong.latestNotice.date)})`));
   }
@@ -237,9 +245,46 @@ async function main() {
     await setValue("region", key, "change");
     assert.equal(await evaluate("document.getElementById('region-label').textContent"), region.name);
     const available = region.grades["92"].price !== null && (!region.priceValidThrough || region.priceValidThrough >= todayIso);
-    assert.equal(await evaluate("document.getElementById('current-price').textContent"), available ? region.grades["92"].price.toFixed(2) : "—");
+    assert.equal(await evaluate("document.getElementById('current-price').textContent"), available ? (activeOperator(key, "backup")?.prices[92] ?? region.grades["92"].price).toFixed(2) : "—");
     assert.equal(await evaluate("document.querySelectorAll('.chart-point').length"), buildHistory(region, "92", todayIso).points.length);
     assert.equal(await evaluate("document.getElementById('next-window').textContent"), windowLabel);
+  }
+  if (snapshot.sinopec) {
+    const city = activeOperator("xinjiang-urumqi", "reference");
+    await setValue("region", "xinjiang-urumqi", "change");
+    assert.equal(await evaluate("document.getElementById('current-price').textContent"), city ? city.prices[92].toFixed(2) : "—");
+    assert.equal(await evaluate("document.getElementById('price-kind').textContent"), "中石化参考价");
+    assert.equal(await evaluate("document.getElementById('trip-price').value"), city ? city.prices[92].toFixed(2) : "");
+    if (city) {
+      await evaluate("window.BESFUEL_DATA.sinopec.quotes['xinjiang-urumqi'].validThrough = '2000-01-01'");
+      await setValue("grade", "95", "change");
+      assert.equal(await evaluate("document.getElementById('trip-price').value"), "");
+      assert.equal(await evaluate("document.getElementById('current-price').textContent"), "—");
+      await evaluate(`window.BESFUEL_DATA.sinopec.quotes['xinjiang-urumqi'].validThrough = '${city.validThrough}'`);
+    }
+    await setValue("grade", "92", "change");
+    // Simulate a missed government bulletin without touching on-disk history.
+    const yesterday = new Date(Date.parse(todayIso) - 86400000).toISOString().slice(0, 10);
+    await evaluate(`(() => {
+      const data = window.BESFUEL_DATA;
+      window.savedRetail = structuredClone([data.sinopec, data.regions.beijing, data.nationalAdjustment.nextAdjustment]);
+      data.sinopec.checkedAt = '${todayIso}';
+      data.nationalAdjustment.nextAdjustment.notice = { kind: "adjusted", date: '${yesterday}' };
+      data.regions.beijing.grades["92"].history.at(-1).date = "2020-01-01";
+      data.sinopec.quotes.beijing = { id: "beijing", mode: "backup", gas: 11000, diesel: 11000,
+        publishedDate: '${yesterday}', effectiveDate: '${todayIso}', validThrough: '${todayIso}',
+        prices: { 92: 8.11, 95: 8.56, diesel: 7.8 } };
+    })()`);
+    await setValue("region", "beijing", "change");
+    assert.equal(await evaluate("document.getElementById('trip-price').value"), "8.11");
+    assert.equal(await evaluate("document.getElementById('previous-government').hidden"), false);
+    assert.equal(await evaluate("document.getElementById('price-kind').textContent"), "中石化参考价");
+    await evaluate(`(() => {
+      const data = window.BESFUEL_DATA;
+      [data.sinopec, data.regions.beijing, data.nationalAdjustment.nextAdjustment] = window.savedRetail;
+    })()`);
+    await setValue("region", "beijing", "change");
+    assert.equal(await evaluate("document.getElementById('previous-government').hidden"), !activeOperator("beijing", "backup"));
   }
   const tonnes = snapshot.officialTonnes?.liaoning?.notices;
   if (tonnes) {
@@ -311,12 +356,12 @@ async function main() {
   assert.equal(await evaluate("document.querySelector('.main-price span').textContent"), "元 / 升");
   assert.equal(await evaluate("document.querySelector('.chart-unit').textContent"), "元 / 升");
   await setValue("distance", "9", "input");
-  assert.equal(await evaluate("document.getElementById('per-km').textContent"), calculate("9", "9", String(guangdong.grades["92"].price)).perKm.toFixed(2));
-  assert.equal(await evaluate("document.getElementById('trip-total').textContent"), expectedTotal(guangdong.grades["92"].price));
+  assert.equal(await evaluate("document.getElementById('per-km').textContent"), calculate("9", "9", String(gdPrice("92"))).perKm.toFixed(2));
+  assert.equal(await evaluate("document.getElementById('trip-total').textContent"), expectedTotal(gdPrice("92")));
   await setValue("grade", "95", "change");
-  assert.equal(await evaluate("document.getElementById('current-price').textContent"), guangdong.grades["95"].price.toFixed(2));
+  assert.equal(await evaluate("document.getElementById('current-price').textContent"), gdPrice("95").toFixed(2));
   assert.ok(await evaluate("document.querySelector('.chart-latest-line').getAttribute('y1') === [...document.querySelectorAll('.chart-point')].at(-1).getAttribute('cy')"), "latest price line must follow the selected grade");
-  assert.equal(await evaluate("document.getElementById('trip-total').textContent"), expectedTotal(guangdong.grades["95"].price));
+  assert.equal(await evaluate("document.getElementById('trip-total').textContent"), expectedTotal(gdPrice("95")));
   await evaluate("document.querySelectorAll('.chart-hit')[0].focus()");
   assert.ok(await evaluate(`document.querySelector('.chart-tooltip').textContent.includes(${JSON.stringify(guangdong.grades["95"].history[0].price.toFixed(2))})`));
   await setValue("grade", "98", "change");
@@ -710,7 +755,8 @@ async function main() {
     }
     if (pathname === "/data/prices.json") {
       const snapshot = JSON.parse(fs.readFileSync(path.join(root, "data", "prices.json"), "utf8"));
-      snapshot.regions.guangdong.grades["92"].price = Number((guangdong.grades["92"].price + .07).toFixed(2));
+      delete snapshot.sinopec?.quotes?.guangdong;
+      snapshot.regions.guangdong.grades["92"].price = Number((gdPrice("92") + .07).toFixed(2));
       response.setHeader("Content-Type", "application/json; charset=utf-8");
       setTimeout(() => response.end(JSON.stringify(snapshot)), 700);
       return;
@@ -725,17 +771,17 @@ async function main() {
   await send("Network.emulateNetworkConditions", { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   await send("Page.navigate", { url: `http://127.0.0.1:${server.address().port}/` });
   for (let attempt = 0; attempt < 50; attempt++) {
-    if (await evaluate("document.getElementById('current-price')?.textContent") === guangdong.grades["92"].price.toFixed(2)) break;
+    if (await evaluate("document.getElementById('current-price')?.textContent") === gdPrice("92").toFixed(2)) break;
     await delay(50);
   }
-  assert.equal(await evaluate("document.getElementById('current-price').textContent"), guangdong.grades["92"].price.toFixed(2));
+  assert.equal(await evaluate("document.getElementById('current-price').textContent"), gdPrice("92").toFixed(2));
   await setValue("distance", "9", "input");
   await setValue("trip-price", "10", "input");
   for (let attempt = 0; attempt < 50; attempt++) {
-    if (await evaluate("document.getElementById('current-price').textContent") === (guangdong.grades["92"].price + .07).toFixed(2)) break;
+    if (await evaluate("document.getElementById('current-price').textContent") === (gdPrice("92") + .07).toFixed(2)) break;
     await delay(50);
   }
-  assert.equal(await evaluate("document.getElementById('current-price').textContent"), (guangdong.grades["92"].price + .07).toFixed(2));
+  assert.equal(await evaluate("document.getElementById('current-price').textContent"), (gdPrice("92") + .07).toFixed(2));
   assert.equal(await evaluate("document.getElementById('sync-note').textContent"), "");
   assert.equal(await evaluate("document.getElementById('trip-price').value"), "10");
   assert.equal(await evaluate("document.getElementById('trip-total').textContent"), "8.10");

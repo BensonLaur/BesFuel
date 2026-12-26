@@ -1,0 +1,15 @@
+{
+  "id": "hubei",
+  "name": "湖北",
+  "sourceName": "湖北省发展和改革委员会",
+  "priceScope": "湖北省汽、柴油最高零售价格（元/升），加油站实付价可能不同。",
+  "allowedHostnames": [
+    "fgw.hubei.gov.cn"
+  ],
+  "unit": "元/升",
+  "checkedAt": "2026-12-26",
+  "review": {
+    "method": "按公告生效日与最高零售价升价列核对，2026 年前 22 期调价与中石化逐项相符。",
+    "updateMode": "逐期读取政府价表，保留历史和来源，缺期或冲突时暂停合并。"
+  }
+}

@@ -6,10 +6,12 @@ const { collectBundle } = require("../../scripts/cloud-bundle.cjs");
 const { createStore } = require("../../scripts/cloud-storage.cjs");
 const { collectExtras } = require("../../scripts/cloud-extra.cjs");
 const { collectEvidence } = require("../../scripts/cloud-evidence.cjs");
+const { collectNational } = require("../../scripts/national-sources.cjs");
 const { counts } = require("../../scripts/source-health.cjs");
 
 async function execute(event, context, { store, collect = collectBundle,
   collectExtra = collect === collectBundle ? collectExtras : null,
+  collectNationwide = collect === collectBundle ? collectNational : null,
   collectDocuments = collect === collectBundle ? collectEvidence : null, revision } = {}) {
   if (Buffer.isBuffer(event) || typeof event === "string") event = JSON.parse(String(event));
   if (!event || typeof event !== "object" || Array.isArray(event)) throw new Error("无效的 FC 事件");
@@ -25,13 +27,16 @@ async function execute(event, context, { store, collect = collectBundle,
     bundle.extra = await collectExtra(bundle);
   }
   if (collectDocuments) bundle.evidence = await collectDocuments(bundle);
-  if (collectExtra || collectDocuments) bundle.generatedAt = new Date().toISOString();
+  if (collectNationwide) bundle.nationalSources = await collectNationwide(bundle);
+  if (collectExtra || collectDocuments || collectNationwide) bundle.generatedAt = new Date().toISOString();
   const stored = await destination.publish(bundle);
   const extraCounts = bundle.extra ? counts(bundle.extra.results) : null;
   const evidenceCounts = bundle.evidence ? counts(bundle.evidence.results) : null;
-  const result = { generatedAt: bundle.generatedAt,
-    counts: { ...bundle.counts, ...(extraCounts ? { extra: extraCounts } : {}), ...(evidenceCounts ? { evidence: evidenceCounts } : {}) },
-    healthy: !bundle.counts.sources.failed && !bundle.counts.monitors.failed && !extraCounts?.failed && !evidenceCounts?.failed, storage: stored };
+  const national = bundle.nationalSources;
+  const nationwide = national ? counts([...national.operator.results, ...national.governments, national.xinjiang]) : null;
+  const result = { revision: buildRevision, generatedAt: bundle.generatedAt,
+    counts: { ...bundle.counts, ...(nationwide ? { nationwide } : {}), ...(extraCounts ? { extra: extraCounts } : {}), ...(evidenceCounts ? { evidence: evidenceCounts } : {}) },
+    healthy: !nationwide?.failed && !bundle.counts.sources.failed && !bundle.counts.monitors.failed && !extraCounts?.failed && !evidenceCounts?.failed, storage: stored };
   // A partial collection is still a useful complete report. The consumer keeps
   // failed regions unchanged and emits their errors, without rerunning every site.
   console.log(JSON.stringify(result));
