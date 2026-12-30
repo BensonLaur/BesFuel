@@ -1,12 +1,12 @@
 // Generated from data/prices.json; do not edit directly.
 window.BESFUEL_DATA = {
   "version": 2,
-  "checkedAt": "2026-12-30",
+  "checkedAt": "2026-12-31",
   "regions": {
     "guangdong": {
       "name": "广东",
       "priceScope": "广东省公布的全省最高销售价格；加油站实际成交价可能不同。",
-      "checkedAt": "2026-12-30",
+      "checkedAt": "2026-12-31",
       "source": {
         "name": "广东省发展和改革委员会",
         "url": "https://drc.gd.gov.cn/ywgg/content/post_5009413.html"
@@ -2676,7 +2676,7 @@ window.BESFUEL_DATA = {
     "heilongjiang-south": {
       "name": "黑龙江南区",
       "priceScope": "黑龙江省南区（哈尔滨、牡丹江、大庆、鸡西、七台河、绥芬河）汽、柴油最高零售吨价按官方当季系数折算为元/升；实际成交价可能更低。",
-      "checkedAt": "2026-12-30",
+      "checkedAt": "2026-12-31",
       "source": {
         "name": "黑龙江省发展和改革委员会",
         "url": "https://drc.hlj.gov.cn/drc/c111486/202612/c00_32007853.shtml"
@@ -2953,7 +2953,7 @@ window.BESFUEL_DATA = {
     "heilongjiang-north": {
       "name": "黑龙江北区",
       "priceScope": "黑龙江省北区（齐齐哈尔、佳木斯、双鸭山、伊春、黑河、鹤岗、绥化、大兴安岭、抚远）汽、柴油最高零售吨价按官方当季系数折算为元/升；实际成交价可能更低。",
-      "checkedAt": "2026-12-30",
+      "checkedAt": "2026-12-31",
       "source": {
         "name": "黑龙江省发展和改革委员会",
         "url": "https://drc.hlj.gov.cn/drc/c111486/202612/c00_32007853.shtml"
@@ -12954,7 +12954,7 @@ window.BESFUEL_DATA = {
     "hubei": {
       "name": "湖北",
       "priceScope": "湖北省汽、柴油最高零售价格（元/升），加油站实付价可能不同。",
-      "checkedAt": "2026-12-30",
+      "checkedAt": "2026-12-31",
       "source": {
         "name": "湖北省发展和改革委员会",
         "url": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202612/t20261224_6153247.shtml"
@@ -13399,7 +13399,7 @@ window.BESFUEL_DATA = {
   "officialTonnes": {
     "heilongjiang": {
       "unit": "元/吨",
-      "checkedAt": "2026-12-30",
+      "checkedAt": "2026-12-31",
       "notices": [
         {
           "publishedDate": "2026-10-29",
@@ -13638,12 +13638,13 @@ window.BESFUEL_DATA = {
           },
           "kind": "adjusted"
         }
-      ]
+      ],
+      "suspended": true
     }
   },
   "sinopec": {
     "version": 1,
-    "checkedAt": "2026-12-30",
+    "checkedAt": "2026-12-31",
     "sourceUrl": "https://cx.sinopecsales.com/yjkqiantai/core/initCpb",
     "unit": "元/升",
     "quotes": {
@@ -13802,32 +13803,6 @@ window.BESFUEL_DATA = {
           "diesel": 7.55
         },
         "mode": "matched"
-      },
-      "liaoning": {
-        "id": "liaoning",
-        "code": "21",
-        "gas": 21000,
-        "diesel": 21000,
-        "publishedDate": "2026-12-24",
-        "effectiveDate": "2026-12-25",
-        "validThrough": "2027-01-08",
-        "periodId": 178,
-        "prices": {
-          "92": 7.86,
-          "95": 8.4,
-          "diesel": 7.35
-        },
-        "changes": {
-          "92": -0.22,
-          "95": -0.24,
-          "diesel": -0.23
-        },
-        "previous": {
-          "92": 8.08,
-          "95": 8.64,
-          "diesel": 7.58
-        },
-        "mode": "reference"
       },
       "jilin": {
         "id": "jilin",
@@ -14840,6 +14815,34 @@ window.BESFUEL_DATA = {
           "92": 7.82,
           "95": 8.36,
           "diesel": 7.46
+        },
+        "mode": "reference"
+      }
+    },
+    "anchors": {
+      "liaoning": {
+        "id": "liaoning",
+        "code": "21",
+        "gas": 21000,
+        "diesel": 21000,
+        "publishedDate": "2026-12-24",
+        "effectiveDate": "2026-12-25",
+        "validThrough": "2027-01-08",
+        "periodId": 178,
+        "prices": {
+          "92": 7.86,
+          "95": 8.4,
+          "diesel": 7.35
+        },
+        "changes": {
+          "92": -0.22,
+          "95": -0.24,
+          "diesel": -0.23
+        },
+        "previous": {
+          "92": 8.08,
+          "95": 8.64,
+          "diesel": 7.58
         },
         "mode": "reference"
       }
