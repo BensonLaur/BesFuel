@@ -5,283 +5,284 @@
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "beijing": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "fujian": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "guangxi": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "inner-mongolia-east": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "inner-mongolia-west": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "jiangsu": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "shanghai": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "shanxi": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sichuan-zone1": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sichuan-zone3": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "tianjin": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "anhui": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "chongqing": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "guizhou-zone1": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "guizhou-zone2": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "guizhou-zone3": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "hebei": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "heilongjiang-north": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "heilongjiang-south": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "henan": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "hunan": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "jilin": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "ningxia": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "qinghai-zone1": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "qinghai-zone2": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "qinghai-zone3": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "shaanxi-midnorth": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "shaanxi-south": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "shaanxi-xian": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "shandong": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sichuan-zone2": {
       "signature": "444879ed54c47e3c4fe670da1f7478abda018614f4efcaeb1f27214397568b9a",
-      "consecutive": 1,
+      "consecutive": 2,
       "alerted": true,
-      "lastRun": "53026819554",
+      "lastRun": "53119384557",
       "problem": {
         "type": "validation",
         "detail": "四川二价区公告：缺少省发改委通知公告列表",
         "url": "",
         "immediate": true
-      }
+      },
+      "openIssue": true
     },
     "xinjiang-dushanzi": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "xinjiang-karamay-main": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "xizang-changdu": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "xizang-lhasa": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "xizang-ngari": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "yunnan-kunming": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "yunnan-zone2": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "yunnan-zone3": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "yunnan-zone4": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "yunnan-zone5": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "zhejiang": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "hainan": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "jiangxi": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "market-forecast": {
       "signature": "8622ef2de8becf170608816f0500f159abe2924e521e52d8b67c05c7dd029eea",
-      "consecutive": 2,
+      "consecutive": 3,
       "alerted": true,
-      "lastRun": "53026819554",
+      "lastRun": "53119384557",
       "problem": {
         "type": "validation",
         "detail": "市场估算缺少唯一的预测行或原文链接",
@@ -294,301 +295,295 @@
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "hubei": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "gansu": {
-      "signature": "4809ebaf75e9eb761fca6c45d2756160a62325da752a1f8f3240dc528da56a73",
-      "consecutive": 1,
+      "signature": null,
+      "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554",
-      "problem": {
-        "type": "timeout",
-        "detail": "官方来源持续访问失败（timeout）",
-        "url": "https://www.gsei.com.cn/html/1668/",
-        "immediate": false
-      }
+      "lastRun": "53119384557"
     },
     "sinopec-beijing": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-tianjin": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-hebei": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-shanxi": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-inner-mongolia-west": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-inner-mongolia-east": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-liaoning": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-jilin": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-heilongjiang-south": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-heilongjiang-north": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-shanghai": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-jiangsu": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-zhejiang": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-anhui": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-fujian": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-jiangxi": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-shandong": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-henan": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-hubei": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-hunan": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-guangdong": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-guangxi": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-hainan": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-chongqing": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-sichuan-zone1": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-sichuan-zone2": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-guizhou-zone1": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-guizhou-zone2": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-guizhou-zone3": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-yunnan-kunming": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-yunnan-zone2": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-yunnan-zone3": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-yunnan-zone4": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-yunnan-zone5": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-xizang-ngari": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-xizang-changdu": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-xizang-lhasa": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-shaanxi-xian": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-shaanxi-midnorth": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-shaanxi-south": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-gansu": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-qinghai-zone1": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-qinghai-zone2": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-qinghai-zone3": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-ningxia": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     },
     "sinopec-xinjiang-urumqi": {
       "signature": null,
       "consecutive": 0,
       "alerted": false,
-      "lastRun": "53026819554"
+      "lastRun": "53119384557"
     }
   },
   "summary": {
